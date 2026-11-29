@@ -1,5 +1,18 @@
 [
   {
+    "id": "29 Nov 2026 22:18:57 WIB",
+    "tanggal": "29 Nov 2026",
+    "jam": "22:18:57 WIB",
+    "magnitude": 5.1,
+    "wilayah": "32 km Tenggara BOLAANGUKI-BOLSEL-SULUT",
+    "potensi": "Tidak berpotensi tsunami",
+    "kedalaman": "10 km",
+    "koordinat": "0.10,124.09",
+    "dirasakan": null,
+    "shakemap": "20261129222145.mmi.jpg",
+    "detectedAt": "2026-11-29T16:36:52.557Z"
+  },
+  {
     "id": "29 Nov 2026 08:30:49 WIB",
     "tanggal": "29 Nov 2026",
     "jam": "08:30:49 WIB",
@@ -180,18 +193,5 @@
     "dirasakan": "II - III Kota Padang, II - III Pesisir Selatan, I - II Solok",
     "shakemap": "20261122025218.mmi.jpg",
     "detectedAt": "2026-11-21T21:45:21.631Z"
-  },
-  {
-    "id": "21 Nov 2026 16:42:11 WIB",
-    "tanggal": "21 Nov 2026",
-    "jam": "16:42:11 WIB",
-    "magnitude": 7.2,
-    "wilayah": "Pusat gempa berada di laut 43 km barat laut Maluku Barat Daya",
-    "potensi": "Gempa ini dirasakan untuk diteruskan pada masyarakat",
-    "kedalaman": "125 km",
-    "koordinat": "-7.88,127.51",
-    "dirasakan": "IV Tiakur, III Saumlaki, III Waingapu, II-III Kupang, III Kab. Alor, IV Romang, IV Pulau Babar, II-III Kota Kupang, II-III Kab. Kupang, II-III Kab. Timur Tengah Utara, II-III Kab. Malaka, II-III Kab. Melu, II-III Kab. Lembata",
-    "shakemap": "20261121164211.mmi.jpg",
-    "detectedAt": "2026-11-21T16:24:54.031Z"
   }
 ]
