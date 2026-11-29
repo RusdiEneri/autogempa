@@ -1,5 +1,18 @@
 [
   {
+    "id": "29 Nov 2026 04:03:26 WIB",
+    "tanggal": "29 Nov 2026",
+    "jam": "04:03:26 WIB",
+    "magnitude": 5.1,
+    "wilayah": "114 km Tenggara MELONGUANE-SULUT",
+    "potensi": "Tidak berpotensi tsunami",
+    "kedalaman": "10 km",
+    "koordinat": "2.98,126.81",
+    "dirasakan": null,
+    "shakemap": "20261129040623.mmi.jpg",
+    "detectedAt": "2026-11-29T00:33:39.931Z"
+  },
+  {
     "id": "28 Nov 2026 15:30:40 WIB",
     "tanggal": "28 Nov 2026",
     "jam": "15:30:40 WIB",
@@ -180,18 +193,5 @@
     "dirasakan": "II - III Kab. Manggarai",
     "shakemap": "20261121093718.mmi.jpg",
     "detectedAt": "2026-11-21T08:47:23.805Z"
-  },
-  {
-    "id": "21 Nov 2026 00:50:26 WIB",
-    "tanggal": "21 Nov 2026",
-    "jam": "00:50:26 WIB",
-    "magnitude": 4.6,
-    "wilayah": "Pusat gempa berada di laut 66 km selatan Kota Sukabumi",
-    "potensi": "Gempa ini dirasakan untuk diteruskan pada masyarakat",
-    "kedalaman": "17 km",
-    "koordinat": "-7.51,106.85",
-    "dirasakan": "III Lengkong, III Pabuaran, III Ciemas, III Cidolog, II - III Palabuanratu, II - III Nagrak, II Kota Cimahi, II Ciparay, II Pangalengan, II Kab. Bandung",
-    "shakemap": "20261121005026.mmi.jpg",
-    "detectedAt": "2026-11-20T20:40:11.670Z"
   }
 ]
