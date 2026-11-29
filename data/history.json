@@ -1,5 +1,18 @@
 [
   {
+    "id": "29 Nov 2026 08:30:49 WIB",
+    "tanggal": "29 Nov 2026",
+    "jam": "08:30:49 WIB",
+    "magnitude": 5.2,
+    "wilayah": "111 km Tenggara MELONGUANE-SULUT",
+    "potensi": "Tidak berpotensi tsunami",
+    "kedalaman": "10 km",
+    "koordinat": "3.00,126.76",
+    "dirasakan": null,
+    "shakemap": "20261129083332.mmi.jpg",
+    "detectedAt": "2026-11-29T07:54:09.808Z"
+  },
+  {
     "id": "29 Nov 2026 04:03:26 WIB",
     "tanggal": "29 Nov 2026",
     "jam": "04:03:26 WIB",
@@ -180,18 +193,5 @@
     "dirasakan": "IV Tiakur, III Saumlaki, III Waingapu, II-III Kupang, III Kab. Alor, IV Romang, IV Pulau Babar, II-III Kota Kupang, II-III Kab. Kupang, II-III Kab. Timur Tengah Utara, II-III Kab. Malaka, II-III Kab. Melu, II-III Kab. Lembata",
     "shakemap": "20261121164211.mmi.jpg",
     "detectedAt": "2026-11-21T16:24:54.031Z"
-  },
-  {
-    "id": "21 Nov 2026 09:37:18 WIB",
-    "tanggal": "21 Nov 2026",
-    "jam": "09:37:18 WIB",
-    "magnitude": 4,
-    "wilayah": "Pusat gempa berada di laut 52 km utara Ruteng, Manggarai",
-    "potensi": "Gempa ini dirasakan untuk diteruskan pada masyarakat",
-    "kedalaman": "5 km",
-    "koordinat": "-8.14,120.46",
-    "dirasakan": "II - III Kab. Manggarai",
-    "shakemap": "20261121093718.mmi.jpg",
-    "detectedAt": "2026-11-21T08:47:23.805Z"
   }
 ]

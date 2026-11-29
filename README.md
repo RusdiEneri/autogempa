@@ -2,7 +2,7 @@
 
 > Monitor gempa bumi real-time untuk wilayah Indonesia. Data diambil otomatis dari **BMKG** setiap 5 menit oleh GitHub Actions, lalu ditampilkan lengkap di README ini beserta peta guncangannya (shakemap).
 
-🕒 **Update otomatis terakhir:** Minggu, 29 November 2026 pukul 07.33.40
+🕒 **Update otomatis terakhir:** Minggu, 29 November 2026 pukul 14.54.10
 
 ---
 
@@ -10,10 +10,10 @@
 
 | Parameter | Detail |
 | --- | --- |
-| 📊 **Magnitudo** | M 5.1 |
-| 📍 **Wilayah** | 114 km Tenggara MELONGUANE-SULUT |
-| 🕒 **Waktu** | 29 Nov 2026, 04:03:26 WIB |
-| 🧭 **Koordinat** | 2.98,126.81 |
+| 📊 **Magnitudo** | M 5.2 |
+| 📍 **Wilayah** | 111 km Tenggara MELONGUANE-SULUT |
+| 🕒 **Waktu** | 29 Nov 2026, 08:30:49 WIB |
+| 🧭 **Koordinat** | 3.00,126.76 |
 | 📏 **Kedalaman** | 10 km |
 | 🌊 **Potensi** | Tidak berpotensi tsunami |
 | 🔗 **Sumber** | [BMKG — InfoGempa Realtime](https://www.bmkg.go.id/gempabumi) |
@@ -28,6 +28,7 @@
 
 | Waktu | Magnitudo | Wilayah | Kedalaman | Potensi |
 | --- | --- | --- | --- | --- |
+| 29 Nov 2026 08:30:49 WIB | **M 5.2** | 111 km Tenggara MELONGUANE-SULUT | 10 km | Tidak berpotensi tsunami |
 | 29 Nov 2026 04:03:26 WIB | **M 5.1** | 114 km Tenggara MELONGUANE-SULUT | 10 km | Tidak berpotensi tsunami |
 | 28 Nov 2026 15:30:40 WIB | **M 4.6** | Pusat gempa berada di laut 125 km barat Jantho-Aceh Besar | 11 km | Gempa ini dirasakan untuk diteruskan pada masyarakat |
 | 28 Nov 2026 02:28:05 WIB | **M 4.3** | Pusat gempa berada di darat 62 km Timur Laut Luwu Utara | 4 km | Gempa ini dirasakan untuk diteruskan pada masyarakat |
@@ -42,7 +43,6 @@
 | 22 Nov 2026 06:16:01 WIB | **M 4.8** | Pusat gempa berada di laut 35 km barat laut Sentani | 6 km | Gempa ini dirasakan untuk diteruskan pada masyarakat |
 | 22 Nov 2026 02:52:18 WIB | **M 4.2** | Pusat gempa berada di laut 34 km Barat Pesisir Selatan | 55 km | Gempa ini dirasakan untuk diteruskan pada masyarakat |
 | 21 Nov 2026 16:42:11 WIB | **M 7.2** | Pusat gempa berada di laut 43 km barat laut Maluku Barat Daya | 125 km | Gempa ini dirasakan untuk diteruskan pada masyarakat |
-| 21 Nov 2026 09:37:18 WIB | **M 4** | Pusat gempa berada di laut 52 km utara Ruteng, Manggarai | 5 km | Gempa ini dirasakan untuk diteruskan pada masyarakat |
 
 ---
 
