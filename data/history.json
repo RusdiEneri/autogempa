@@ -1,5 +1,18 @@
 [
   {
+    "id": "30 Nov 2026 19:28:04 WIB",
+    "tanggal": "30 Nov 2026",
+    "jam": "19:28:04 WIB",
+    "magnitude": 4.1,
+    "wilayah": "Pusat gempa berada di darat 19 km barat laut Tanggamus",
+    "potensi": "Gempa ini dirasakan untuk diteruskan pada masyarakat",
+    "kedalaman": "4 km",
+    "koordinat": "-5.34,104.59",
+    "dirasakan": "II - III Tanggamus",
+    "shakemap": "20261130192804.mmi.jpg",
+    "detectedAt": "2026-11-30T14:34:38.986Z"
+  },
+  {
     "id": "30 Nov 2026 08:39:06 WIB",
     "tanggal": "30 Nov 2026",
     "jam": "08:39:06 WIB",
@@ -180,18 +193,5 @@
     "dirasakan": "II Tahuna",
     "shakemap": "20261122145439.mmi.jpg",
     "detectedAt": "2026-11-22T08:48:04.025Z"
-  },
-  {
-    "id": "22 Nov 2026 06:16:01 WIB",
-    "tanggal": "22 Nov 2026",
-    "jam": "06:16:01 WIB",
-    "magnitude": 4.8,
-    "wilayah": "Pusat gempa berada di laut 35 km barat laut Sentani",
-    "potensi": "Gempa ini dirasakan untuk diteruskan pada masyarakat",
-    "kedalaman": "6 km",
-    "koordinat": "-2.29,140.30",
-    "dirasakan": "II - III Kota Jayapura, II - III Kab. Jayapura",
-    "shakemap": "20261122061601.mmi.jpg",
-    "detectedAt": "2026-11-22T01:38:33.612Z"
   }
 ]
