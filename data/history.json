@@ -1,5 +1,18 @@
 [
   {
+    "id": "30 Nov 2026 08:39:06 WIB",
+    "tanggal": "30 Nov 2026",
+    "jam": "08:39:06 WIB",
+    "magnitude": 4.3,
+    "wilayah": "Pusat gempa berada di laut 98 km tenggara Sumbawa Barat",
+    "potensi": "Gempa ini dirasakan untuk diteruskan pada masyarakat",
+    "kedalaman": "10 km",
+    "koordinat": "-9.54,117.26",
+    "dirasakan": "II - III Kab. Sumbawa Barat, II - III Kab. Sumbawa",
+    "shakemap": "20261130083906.mmi.jpg",
+    "detectedAt": "2026-11-30T03:47:41.062Z"
+  },
+  {
     "id": "29 Nov 2026 22:18:57 WIB",
     "tanggal": "29 Nov 2026",
     "jam": "22:18:57 WIB",
@@ -180,18 +193,5 @@
     "dirasakan": "II - III Kota Jayapura, II - III Kab. Jayapura",
     "shakemap": "20261122061601.mmi.jpg",
     "detectedAt": "2026-11-22T01:38:33.612Z"
-  },
-  {
-    "id": "22 Nov 2026 02:52:18 WIB",
-    "tanggal": "22 Nov 2026",
-    "jam": "02:52:18 WIB",
-    "magnitude": 4.2,
-    "wilayah": "Pusat gempa berada di laut 34 km Barat Pesisir Selatan",
-    "potensi": "Gempa ini dirasakan untuk diteruskan pada masyarakat",
-    "kedalaman": "55 km",
-    "koordinat": "-1.27,100.28",
-    "dirasakan": "II - III Kota Padang, II - III Pesisir Selatan, I - II Solok",
-    "shakemap": "20261122025218.mmi.jpg",
-    "detectedAt": "2026-11-21T21:45:21.631Z"
   }
 ]
