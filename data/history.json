@@ -1,5 +1,18 @@
 [
   {
+    "id": "01 Des 2026 05:18:01 WIB",
+    "tanggal": "01 Des 2026",
+    "jam": "05:18:01 WIB",
+    "magnitude": 4.1,
+    "wilayah": "Pusat gempa berada di darat 33 timur Kota Jayapura",
+    "potensi": "Gempa ini dirasakan untuk diteruskan pada masyarakat",
+    "kedalaman": "16 km",
+    "koordinat": "-2.61,140.99",
+    "dirasakan": "II - III Kota Jayapura",
+    "shakemap": "20261201051801.mmi.jpg",
+    "detectedAt": "2026-12-01T04:58:52.610Z"
+  },
+  {
     "id": "30 Nov 2026 19:28:04 WIB",
     "tanggal": "30 Nov 2026",
     "jam": "19:28:04 WIB",
@@ -180,18 +193,5 @@
     "dirasakan": null,
     "shakemap": "20261123143908.mmi.jpg",
     "detectedAt": "2026-11-23T11:05:46.199Z"
-  },
-  {
-    "id": "22 Nov 2026 14:54:39 WIB",
-    "tanggal": "22 Nov 2026",
-    "jam": "14:54:39 WIB",
-    "magnitude": 5.4,
-    "wilayah": "Pusat gempa berada di laut 98 km BaratDaya Melonguane",
-    "potensi": "Gempa ini dirasakan untuk diteruskan pada masyarakat",
-    "kedalaman": "10 km",
-    "koordinat": "3.12,126.57",
-    "dirasakan": "II Tahuna",
-    "shakemap": "20261122145439.mmi.jpg",
-    "detectedAt": "2026-11-22T08:48:04.025Z"
   }
 ]

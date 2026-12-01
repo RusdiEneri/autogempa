@@ -2,7 +2,7 @@
 
 > Monitor gempa bumi real-time untuk wilayah Indonesia. Data diambil otomatis dari **BMKG** setiap 5 menit oleh GitHub Actions, lalu ditampilkan lengkap di README ini beserta peta guncangannya (shakemap).
 
-🕒 **Update otomatis terakhir:** Senin, 30 November 2026 pukul 21.34.39
+🕒 **Update otomatis terakhir:** Selasa, 01 Desember 2026 pukul 11.58.52
 
 ---
 
@@ -11,12 +11,12 @@
 | Parameter | Detail |
 | --- | --- |
 | 📊 **Magnitudo** | M 4.1 |
-| 📍 **Wilayah** | Pusat gempa berada di darat 19 km barat laut Tanggamus |
-| 🕒 **Waktu** | 30 Nov 2026, 19:28:04 WIB |
-| 🧭 **Koordinat** | -5.34,104.59 |
-| 📏 **Kedalaman** | 4 km |
+| 📍 **Wilayah** | Pusat gempa berada di darat 33 timur Kota Jayapura |
+| 🕒 **Waktu** | 01 Des 2026, 05:18:01 WIB |
+| 🧭 **Koordinat** | -2.61,140.99 |
+| 📏 **Kedalaman** | 16 km |
 | 🌊 **Potensi** | Gempa ini dirasakan untuk diteruskan pada masyarakat |
-| 📡 **Dirasakan** | II - III Tanggamus |
+| 📡 **Dirasakan** | II - III Kota Jayapura |
 | 🔗 **Sumber** | [BMKG — InfoGempa Realtime](https://www.bmkg.go.id/gempabumi) |
 
 ### 🗺️ Peta Guncangan (Shakemap)
@@ -29,6 +29,7 @@
 
 | Waktu | Magnitudo | Wilayah | Kedalaman | Potensi |
 | --- | --- | --- | --- | --- |
+| 01 Des 2026 05:18:01 WIB | **M 4.1** | Pusat gempa berada di darat 33 timur Kota Jayapura | 16 km | Gempa ini dirasakan untuk diteruskan pada masyarakat |
 | 30 Nov 2026 19:28:04 WIB | **M 4.1** | Pusat gempa berada di darat 19 km barat laut Tanggamus | 4 km | Gempa ini dirasakan untuk diteruskan pada masyarakat |
 | 30 Nov 2026 08:39:06 WIB | **M 4.3** | Pusat gempa berada di laut 98 km tenggara Sumbawa Barat | 10 km | Gempa ini dirasakan untuk diteruskan pada masyarakat |
 | 29 Nov 2026 22:18:57 WIB | **M 5.1** | 32 km Tenggara BOLAANGUKI-BOLSEL-SULUT | 10 km | Tidak berpotensi tsunami |
@@ -43,7 +44,6 @@
 | 25 Nov 2026 12:33:27 WIB | **M 4** | Pusat gempa berada di laut 53 km utara Ruteng-Manggarai | 5 km | Gempa ini dirasakan untuk diteruskan pada masyarakat |
 | 23 Nov 2026 18:24:32 WIB | **M 5.3** | 241 km TimurLaut RAJAAMPAT-PAPUABRTDY | 10 km | Tidak berpotensi tsunami |
 | 23 Nov 2026 14:36:24 WIB | **M 5.4** | 87 km TimurLaut MALUKUBRTDAYA | 141 km | Tidak berpotensi tsunami |
-| 22 Nov 2026 14:54:39 WIB | **M 5.4** | Pusat gempa berada di laut 98 km BaratDaya Melonguane | 10 km | Gempa ini dirasakan untuk diteruskan pada masyarakat |
 
 ---
 
