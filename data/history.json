@@ -1,5 +1,18 @@
 [
   {
+    "id": "02 Des 2026 20:17:44 WIB",
+    "tanggal": "02 Des 2026",
+    "jam": "20:17:44 WIB",
+    "magnitude": 5.5,
+    "wilayah": "Pusat gempa berada di laut 50 km barat Pariaman",
+    "potensi": "Gempa ini dirasakan untuk diteruskan pada masyarakat",
+    "kedalaman": "55 km",
+    "koordinat": "-0.76,99.71",
+    "dirasakan": "III Kota Padang, III Padang Panjang, III Bukittinggi, III Pasaman, III Bonjol, III Painan",
+    "shakemap": "20261202201744.mmi.jpg",
+    "detectedAt": "2026-12-02T18:27:19.617Z"
+  },
+  {
     "id": "02 Des 2026 04:46:19 WIB",
     "tanggal": "02 Des 2026",
     "jam": "04:46:19 WIB",
@@ -180,18 +193,5 @@
     "dirasakan": "II Kab. Manggarai",
     "shakemap": "20261125123327.mmi.jpg",
     "detectedAt": "2026-11-25T10:44:43.068Z"
-  },
-  {
-    "id": "23 Nov 2026 18:24:32 WIB",
-    "tanggal": "23 Nov 2026",
-    "jam": "18:24:32 WIB",
-    "magnitude": 5.3,
-    "wilayah": "241 km TimurLaut RAJAAMPAT-PAPUABRTDY",
-    "potensi": "Tidak berpotensi tsunami",
-    "kedalaman": "10 km",
-    "koordinat": "1.44,131.96",
-    "dirasakan": null,
-    "shakemap": "20261123182716.mmi.jpg",
-    "detectedAt": "2026-11-23T22:34:15.597Z"
   }
 ]

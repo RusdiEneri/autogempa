@@ -2,7 +2,7 @@
 
 > Monitor gempa bumi real-time untuk wilayah Indonesia. Data diambil otomatis dari **BMKG** setiap 5 menit oleh GitHub Actions, lalu ditampilkan lengkap di README ini beserta peta guncangannya (shakemap).
 
-🕒 **Update otomatis terakhir:** Rabu, 02 Desember 2026 pukul 06.34.12
+🕒 **Update otomatis terakhir:** Kamis, 03 Desember 2026 pukul 01.27.19
 
 ---
 
@@ -10,13 +10,13 @@
 
 | Parameter | Detail |
 | --- | --- |
-| 📊 **Magnitudo** | M 3.2 |
-| 📍 **Wilayah** | Pusat gempa berada di laut 20 km barat laut Lombok Barat |
-| 🕒 **Waktu** | 02 Des 2026, 04:46:19 WIB |
-| 🧭 **Koordinat** | -8.53,116.04 |
-| 📏 **Kedalaman** | 12 km |
+| 📊 **Magnitudo** | M 5.5 |
+| 📍 **Wilayah** | Pusat gempa berada di laut 50 km barat Pariaman |
+| 🕒 **Waktu** | 02 Des 2026, 20:17:44 WIB |
+| 🧭 **Koordinat** | -0.76,99.71 |
+| 📏 **Kedalaman** | 55 km |
 | 🌊 **Potensi** | Gempa ini dirasakan untuk diteruskan pada masyarakat |
-| 📡 **Dirasakan** | III Kota Mataram , III Kab. Lombok Barat |
+| 📡 **Dirasakan** | III Kota Padang, III Padang Panjang, III Bukittinggi, III Pasaman, III Bonjol, III Painan |
 | 🔗 **Sumber** | [BMKG — InfoGempa Realtime](https://www.bmkg.go.id/gempabumi) |
 
 ### 🗺️ Peta Guncangan (Shakemap)
@@ -29,6 +29,7 @@
 
 | Waktu | Magnitudo | Wilayah | Kedalaman | Potensi |
 | --- | --- | --- | --- | --- |
+| 02 Des 2026 20:17:44 WIB | **M 5.5** | Pusat gempa berada di laut 50 km barat Pariaman | 55 km | Gempa ini dirasakan untuk diteruskan pada masyarakat |
 | 02 Des 2026 04:46:19 WIB | **M 3.2** | Pusat gempa berada di laut 20 km barat laut Lombok Barat | 12 km | Gempa ini dirasakan untuk diteruskan pada masyarakat |
 | 01 Des 2026 05:18:01 WIB | **M 4.1** | Pusat gempa berada di darat 33 timur Kota Jayapura | 16 km | Gempa ini dirasakan untuk diteruskan pada masyarakat |
 | 30 Nov 2026 19:28:04 WIB | **M 4.1** | Pusat gempa berada di darat 19 km barat laut Tanggamus | 4 km | Gempa ini dirasakan untuk diteruskan pada masyarakat |
@@ -43,7 +44,6 @@
 | 26 Nov 2026 16:08:39 WIB | **M 5.6** | 230 km Tenggara SUMBAWABARAT-NTB | 10 km | Tidak berpotensi tsunami |
 | 25 Nov 2026 20:28:30 WIB | **M 3.5** | Pusat gempa berada di darat 29 km Utara Ruteng, Manggarai | 5 km | Gempa ini dirasakan untuk diteruskan pada masyarakat |
 | 25 Nov 2026 12:33:27 WIB | **M 4** | Pusat gempa berada di laut 53 km utara Ruteng-Manggarai | 5 km | Gempa ini dirasakan untuk diteruskan pada masyarakat |
-| 23 Nov 2026 18:24:32 WIB | **M 5.3** | 241 km TimurLaut RAJAAMPAT-PAPUABRTDY | 10 km | Tidak berpotensi tsunami |
 
 ---
 
