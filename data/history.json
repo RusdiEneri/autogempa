@@ -1,5 +1,18 @@
 [
   {
+    "id": "03 Des 2026 19:03:16 WIB",
+    "tanggal": "03 Des 2026",
+    "jam": "19:03:16 WIB",
+    "magnitude": 4.4,
+    "wilayah": "Pusat gempa berada di laut 66 km selatan Kuta Selatan",
+    "potensi": "Gempa ini dirasakan untuk diteruskan pada masyarakat",
+    "kedalaman": "20 km",
+    "koordinat": "-9.39,115.20",
+    "dirasakan": "II Kuta, II Denpasar",
+    "shakemap": "20261203190316.mmi.jpg",
+    "detectedAt": "2026-12-03T19:48:51.144Z"
+  },
+  {
     "id": "02 Des 2026 20:17:44 WIB",
     "tanggal": "02 Des 2026",
     "jam": "20:17:44 WIB",
@@ -180,18 +193,5 @@
     "dirasakan": "II - III Kab. Manggarai",
     "shakemap": "20261125202830.mmi.jpg",
     "detectedAt": "2026-11-25T20:13:23.108Z"
-  },
-  {
-    "id": "25 Nov 2026 12:33:27 WIB",
-    "tanggal": "25 Nov 2026",
-    "jam": "12:33:27 WIB",
-    "magnitude": 4,
-    "wilayah": "Pusat gempa berada di laut 53 km utara Ruteng-Manggarai",
-    "potensi": "Gempa ini dirasakan untuk diteruskan pada masyarakat",
-    "kedalaman": "5 km",
-    "koordinat": "-8.14,120.49",
-    "dirasakan": "II Kab. Manggarai",
-    "shakemap": "20261125123327.mmi.jpg",
-    "detectedAt": "2026-11-25T10:44:43.068Z"
   }
 ]
