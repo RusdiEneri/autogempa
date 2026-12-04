@@ -1,5 +1,18 @@
 [
   {
+    "id": "04 Des 2026 09:18:12 WIB",
+    "tanggal": "04 Des 2026",
+    "jam": "09:18:12 WIB",
+    "magnitude": 3,
+    "wilayah": "Pusat gempa berada di laut 20 km barat laut Lombok Barat",
+    "potensi": "Gempa ini dirasakan untuk diteruskan pada masyarakat",
+    "kedalaman": "14 km",
+    "koordinat": "-8.52,116.06",
+    "dirasakan": "III Mataram, II - III Kab. Lombok Barat",
+    "shakemap": "20261204091812.mmi.jpg",
+    "detectedAt": "2026-12-04T10:00:20.422Z"
+  },
+  {
     "id": "03 Des 2026 19:03:16 WIB",
     "tanggal": "03 Des 2026",
     "jam": "19:03:16 WIB",
@@ -180,18 +193,5 @@
     "dirasakan": null,
     "shakemap": "20261126161117.mmi.jpg",
     "detectedAt": "2026-11-26T11:33:34.618Z"
-  },
-  {
-    "id": "25 Nov 2026 20:28:30 WIB",
-    "tanggal": "25 Nov 2026",
-    "jam": "20:28:30 WIB",
-    "magnitude": 3.5,
-    "wilayah": "Pusat gempa berada di darat 29 km Utara Ruteng, Manggarai",
-    "potensi": "Gempa ini dirasakan untuk diteruskan pada masyarakat",
-    "kedalaman": "5 km",
-    "koordinat": "-8.36,120.52",
-    "dirasakan": "II - III Kab. Manggarai",
-    "shakemap": "20261125202830.mmi.jpg",
-    "detectedAt": "2026-11-25T20:13:23.108Z"
   }
 ]
