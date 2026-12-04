@@ -1,5 +1,18 @@
 [
   {
+    "id": "04 Des 2026 17:07:59 WIB",
+    "tanggal": "04 Des 2026",
+    "jam": "17:07:59 WIB",
+    "magnitude": 4.4,
+    "wilayah": "Pusat gempa berada di laut 73 km barat Seluma",
+    "potensi": "Gempa ini dirasakan untuk diteruskan pada masyarakat",
+    "kedalaman": "25 km",
+    "koordinat": "-4.32,101.96",
+    "dirasakan": "II - III Kota Bengkulu",
+    "shakemap": "20261204170759.mmi.jpg",
+    "detectedAt": "2026-12-04T18:53:05.073Z"
+  },
+  {
     "id": "04 Des 2026 09:18:12 WIB",
     "tanggal": "04 Des 2026",
     "jam": "09:18:12 WIB",
@@ -180,18 +193,5 @@
     "dirasakan": "II-III Manokwari",
     "shakemap": "20261126224036.mmi.jpg",
     "detectedAt": "2026-11-26T20:29:17.306Z"
-  },
-  {
-    "id": "26 Nov 2026 16:08:39 WIB",
-    "tanggal": "26 Nov 2026",
-    "jam": "16:08:39 WIB",
-    "magnitude": 5.6,
-    "wilayah": "230 km Tenggara SUMBAWABARAT-NTB",
-    "potensi": "Tidak berpotensi tsunami",
-    "kedalaman": "10 km",
-    "koordinat": "-10.79,117.26",
-    "dirasakan": null,
-    "shakemap": "20261126161117.mmi.jpg",
-    "detectedAt": "2026-11-26T11:33:34.618Z"
   }
 ]
