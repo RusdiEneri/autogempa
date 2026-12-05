@@ -2,7 +2,7 @@
 
 > Monitor gempa bumi real-time untuk wilayah Indonesia. Data diambil otomatis dari **BMKG** setiap 5 menit oleh GitHub Actions, lalu ditampilkan lengkap di README ini beserta peta guncangannya (shakemap).
 
-🕒 **Update otomatis terakhir:** Sabtu, 05 Desember 2026 pukul 01.53.05
+🕒 **Update otomatis terakhir:** Minggu, 06 Desember 2026 pukul 01.20.37
 
 ---
 
@@ -10,13 +10,13 @@
 
 | Parameter | Detail |
 | --- | --- |
-| 📊 **Magnitudo** | M 4.4 |
-| 📍 **Wilayah** | Pusat gempa berada di laut 73 km barat Seluma |
-| 🕒 **Waktu** | 04 Des 2026, 17:07:59 WIB |
-| 🧭 **Koordinat** | -4.32,101.96 |
-| 📏 **Kedalaman** | 25 km |
+| 📊 **Magnitudo** | M 3.9 |
+| 📍 **Wilayah** | Pusat gempa berada di laut 65 km utara Ruteng-Manggarai |
+| 🕒 **Waktu** | 05 Des 2026, 18:50:26 WIB |
+| 🧭 **Koordinat** | -8.07,120.67 |
+| 📏 **Kedalaman** | 3 km |
 | 🌊 **Potensi** | Gempa ini dirasakan untuk diteruskan pada masyarakat |
-| 📡 **Dirasakan** | II - III Kota Bengkulu |
+| 📡 **Dirasakan** | II Kab. Manggarai |
 | 🔗 **Sumber** | [BMKG — InfoGempa Realtime](https://www.bmkg.go.id/gempabumi) |
 
 ### 🗺️ Peta Guncangan (Shakemap)
@@ -29,6 +29,7 @@
 
 | Waktu | Magnitudo | Wilayah | Kedalaman | Potensi |
 | --- | --- | --- | --- | --- |
+| 05 Des 2026 18:50:26 WIB | **M 3.9** | Pusat gempa berada di laut 65 km utara Ruteng-Manggarai | 3 km | Gempa ini dirasakan untuk diteruskan pada masyarakat |
 | 04 Des 2026 17:07:59 WIB | **M 4.4** | Pusat gempa berada di laut 73 km barat Seluma | 25 km | Gempa ini dirasakan untuk diteruskan pada masyarakat |
 | 04 Des 2026 09:18:12 WIB | **M 3** | Pusat gempa berada di laut 20 km barat laut Lombok Barat | 14 km | Gempa ini dirasakan untuk diteruskan pada masyarakat |
 | 03 Des 2026 19:03:16 WIB | **M 4.4** | Pusat gempa berada di laut 66 km selatan Kuta Selatan | 20 km | Gempa ini dirasakan untuk diteruskan pada masyarakat |
@@ -43,7 +44,6 @@
 | 28 Nov 2026 15:30:40 WIB | **M 4.6** | Pusat gempa berada di laut 125 km barat Jantho-Aceh Besar | 11 km | Gempa ini dirasakan untuk diteruskan pada masyarakat |
 | 28 Nov 2026 02:28:05 WIB | **M 4.3** | Pusat gempa berada di darat 62 km Timur Laut Luwu Utara | 4 km | Gempa ini dirasakan untuk diteruskan pada masyarakat |
 | 27 Nov 2026 10:59:44 WIB | **M 2.6** | Pusat gempa berada di darat 13 km barat Bener Meriah | 3 km | Gempa ini dirasakan untuk diteruskan pada masyarakat |
-| 26 Nov 2026 22:40:36 WIB | **M 4.2** | Pusat gempa berada di laut 34 km utara Ransiki | 14 km | Gempa ini dirasakan untuk diteruskan pada masyarakat |
 
 ---
 

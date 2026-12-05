@@ -1,5 +1,18 @@
 [
   {
+    "id": "05 Des 2026 18:50:26 WIB",
+    "tanggal": "05 Des 2026",
+    "jam": "18:50:26 WIB",
+    "magnitude": 3.9,
+    "wilayah": "Pusat gempa berada di laut 65 km utara Ruteng-Manggarai",
+    "potensi": "Gempa ini dirasakan untuk diteruskan pada masyarakat",
+    "kedalaman": "3 km",
+    "koordinat": "-8.07,120.67",
+    "dirasakan": "II Kab. Manggarai",
+    "shakemap": "20261205185026.mmi.jpg",
+    "detectedAt": "2026-12-05T18:20:37.384Z"
+  },
+  {
     "id": "04 Des 2026 17:07:59 WIB",
     "tanggal": "04 Des 2026",
     "jam": "17:07:59 WIB",
@@ -180,18 +193,5 @@
     "dirasakan": "II - III Bener Meriah",
     "shakemap": "20261127105944.mmi.jpg",
     "detectedAt": "2026-11-27T12:04:29.577Z"
-  },
-  {
-    "id": "26 Nov 2026 22:40:36 WIB",
-    "tanggal": "26 Nov 2026",
-    "jam": "22:40:36 WIB",
-    "magnitude": 4.2,
-    "wilayah": "Pusat gempa berada di laut 34 km utara Ransiki",
-    "potensi": "Gempa ini dirasakan untuk diteruskan pada masyarakat",
-    "kedalaman": "14 km",
-    "koordinat": "-1.22,134.27",
-    "dirasakan": "II-III Manokwari",
-    "shakemap": "20261126224036.mmi.jpg",
-    "detectedAt": "2026-11-26T20:29:17.306Z"
   }
 ]
