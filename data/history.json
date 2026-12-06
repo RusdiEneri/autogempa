@@ -1,5 +1,18 @@
 [
   {
+    "id": "06 Des 2026 13:03:18 WIB",
+    "tanggal": "06 Des 2026",
+    "jam": "13:03:18 WIB",
+    "magnitude": 5.1,
+    "wilayah": "Pusat gempa berada di laut 89 km timur laut Bangkalan",
+    "potensi": "Gempa ini dirasakan untuk diteruskan pada masyarakat",
+    "kedalaman": "595 km",
+    "koordinat": "-6.25,113.07",
+    "dirasakan": "III Kab. Badung, II Kota Denpasar",
+    "shakemap": "20261206130318.mmi.jpg",
+    "detectedAt": "2026-12-06T07:47:46.519Z"
+  },
+  {
     "id": "05 Des 2026 18:50:26 WIB",
     "tanggal": "05 Des 2026",
     "jam": "18:50:26 WIB",
@@ -180,18 +193,5 @@
     "dirasakan": "III Pendolo",
     "shakemap": "20261128022805.mmi.jpg",
     "detectedAt": "2026-11-27T21:05:32.249Z"
-  },
-  {
-    "id": "27 Nov 2026 10:59:44 WIB",
-    "tanggal": "27 Nov 2026",
-    "jam": "10:59:44 WIB",
-    "magnitude": 2.6,
-    "wilayah": "Pusat gempa berada di darat 13 km barat Bener Meriah",
-    "potensi": "Gempa ini dirasakan untuk diteruskan pada masyarakat",
-    "kedalaman": "3 km",
-    "koordinat": "4.74,96.74",
-    "dirasakan": "II - III Bener Meriah",
-    "shakemap": "20261127105944.mmi.jpg",
-    "detectedAt": "2026-11-27T12:04:29.577Z"
   }
 ]
