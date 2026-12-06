@@ -1,5 +1,18 @@
 [
   {
+    "id": "07 Des 2026 00:33:58 WIB",
+    "tanggal": "07 Des 2026",
+    "jam": "00:33:58 WIB",
+    "magnitude": 5.3,
+    "wilayah": "74 km BaratLaut ROTENDAO-NTT",
+    "potensi": "Tidak berpotensi tsunami",
+    "kedalaman": "28 km",
+    "koordinat": "-10.36,122.57",
+    "dirasakan": null,
+    "shakemap": "20261207003648.mmi.jpg",
+    "detectedAt": "2026-12-06T22:55:28.539Z"
+  },
+  {
     "id": "06 Des 2026 13:03:18 WIB",
     "tanggal": "06 Des 2026",
     "jam": "13:03:18 WIB",
@@ -180,18 +193,5 @@
     "dirasakan": "II - III Banda Aceh, II - III Aceh Besar",
     "shakemap": "20261128153040.mmi.jpg",
     "detectedAt": "2026-11-28T11:51:20.827Z"
-  },
-  {
-    "id": "28 Nov 2026 02:28:05 WIB",
-    "tanggal": "28 Nov 2026",
-    "jam": "02:28:05 WIB",
-    "magnitude": 4.3,
-    "wilayah": "Pusat gempa berada di darat 62 km Timur Laut Luwu Utara",
-    "potensi": "Gempa ini dirasakan untuk diteruskan pada masyarakat",
-    "kedalaman": "4 km",
-    "koordinat": "-2.06,120.62",
-    "dirasakan": "III Pendolo",
-    "shakemap": "20261128022805.mmi.jpg",
-    "detectedAt": "2026-11-27T21:05:32.249Z"
   }
 ]

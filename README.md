@@ -2,7 +2,7 @@
 
 > Monitor gempa bumi real-time untuk wilayah Indonesia. Data diambil otomatis dari **BMKG** setiap 5 menit oleh GitHub Actions, lalu ditampilkan lengkap di README ini beserta peta guncangannya (shakemap).
 
-🕒 **Update otomatis terakhir:** Minggu, 06 Desember 2026 pukul 14.47.46
+🕒 **Update otomatis terakhir:** Senin, 07 Desember 2026 pukul 05.55.28
 
 ---
 
@@ -10,13 +10,12 @@
 
 | Parameter | Detail |
 | --- | --- |
-| 📊 **Magnitudo** | M 5.1 |
-| 📍 **Wilayah** | Pusat gempa berada di laut 89 km timur laut Bangkalan |
-| 🕒 **Waktu** | 06 Des 2026, 13:03:18 WIB |
-| 🧭 **Koordinat** | -6.25,113.07 |
-| 📏 **Kedalaman** | 595 km |
-| 🌊 **Potensi** | Gempa ini dirasakan untuk diteruskan pada masyarakat |
-| 📡 **Dirasakan** | III Kab. Badung, II Kota Denpasar |
+| 📊 **Magnitudo** | M 5.3 |
+| 📍 **Wilayah** | 74 km BaratLaut ROTENDAO-NTT |
+| 🕒 **Waktu** | 07 Des 2026, 00:33:58 WIB |
+| 🧭 **Koordinat** | -10.36,122.57 |
+| 📏 **Kedalaman** | 28 km |
+| 🌊 **Potensi** | Tidak berpotensi tsunami |
 | 🔗 **Sumber** | [BMKG — InfoGempa Realtime](https://www.bmkg.go.id/gempabumi) |
 
 ### 🗺️ Peta Guncangan (Shakemap)
@@ -29,6 +28,7 @@
 
 | Waktu | Magnitudo | Wilayah | Kedalaman | Potensi |
 | --- | --- | --- | --- | --- |
+| 07 Des 2026 00:33:58 WIB | **M 5.3** | 74 km BaratLaut ROTENDAO-NTT | 28 km | Tidak berpotensi tsunami |
 | 06 Des 2026 13:03:18 WIB | **M 5.1** | Pusat gempa berada di laut 89 km timur laut Bangkalan | 595 km | Gempa ini dirasakan untuk diteruskan pada masyarakat |
 | 05 Des 2026 18:50:26 WIB | **M 3.9** | Pusat gempa berada di laut 65 km utara Ruteng-Manggarai | 3 km | Gempa ini dirasakan untuk diteruskan pada masyarakat |
 | 04 Des 2026 17:07:59 WIB | **M 4.4** | Pusat gempa berada di laut 73 km barat Seluma | 25 km | Gempa ini dirasakan untuk diteruskan pada masyarakat |
@@ -43,7 +43,6 @@
 | 29 Nov 2026 08:30:49 WIB | **M 5.2** | 111 km Tenggara MELONGUANE-SULUT | 10 km | Tidak berpotensi tsunami |
 | 29 Nov 2026 04:03:26 WIB | **M 5.1** | 114 km Tenggara MELONGUANE-SULUT | 10 km | Tidak berpotensi tsunami |
 | 28 Nov 2026 15:30:40 WIB | **M 4.6** | Pusat gempa berada di laut 125 km barat Jantho-Aceh Besar | 11 km | Gempa ini dirasakan untuk diteruskan pada masyarakat |
-| 28 Nov 2026 02:28:05 WIB | **M 4.3** | Pusat gempa berada di darat 62 km Timur Laut Luwu Utara | 4 km | Gempa ini dirasakan untuk diteruskan pada masyarakat |
 
 ---
 
