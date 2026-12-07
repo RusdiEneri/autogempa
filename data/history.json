@@ -1,5 +1,18 @@
 [
   {
+    "id": "07 Des 2026 14:10:25 WIB",
+    "tanggal": "07 Des 2026",
+    "jam": "14:10:25 WIB",
+    "magnitude": 4.7,
+    "wilayah": "Pusat gempa berada di 77 km Selatan Bone Bolango",
+    "potensi": "Gempa ini dirasakan untuk diteruskan pada masyarakat",
+    "kedalaman": "95 km",
+    "koordinat": "-0.16,123.12",
+    "dirasakan": "II Kota Gorontalo, II Bone Bolango",
+    "shakemap": "20261207141025.mmi.jpg",
+    "detectedAt": "2026-12-07T14:37:34.075Z"
+  },
+  {
     "id": "07 Des 2026 07:49:06 WIB",
     "tanggal": "07 Des 2026",
     "jam": "07:49:06 WIB",
@@ -180,18 +193,5 @@
     "dirasakan": null,
     "shakemap": "20261129083332.mmi.jpg",
     "detectedAt": "2026-11-29T07:54:09.808Z"
-  },
-  {
-    "id": "29 Nov 2026 04:03:26 WIB",
-    "tanggal": "29 Nov 2026",
-    "jam": "04:03:26 WIB",
-    "magnitude": 5.1,
-    "wilayah": "114 km Tenggara MELONGUANE-SULUT",
-    "potensi": "Tidak berpotensi tsunami",
-    "kedalaman": "10 km",
-    "koordinat": "2.98,126.81",
-    "dirasakan": null,
-    "shakemap": "20261129040623.mmi.jpg",
-    "detectedAt": "2026-11-29T00:33:39.931Z"
   }
 ]
