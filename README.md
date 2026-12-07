@@ -2,7 +2,7 @@
 
 > Monitor gempa bumi real-time untuk wilayah Indonesia. Data diambil otomatis dari **BMKG** setiap 5 menit oleh GitHub Actions, lalu ditampilkan lengkap di README ini beserta peta guncangannya (shakemap).
 
-🕒 **Update otomatis terakhir:** Senin, 07 Desember 2026 pukul 05.55.28
+🕒 **Update otomatis terakhir:** Senin, 07 Desember 2026 pukul 10.56.30
 
 ---
 
@@ -10,12 +10,13 @@
 
 | Parameter | Detail |
 | --- | --- |
-| 📊 **Magnitudo** | M 5.3 |
-| 📍 **Wilayah** | 74 km BaratLaut ROTENDAO-NTT |
-| 🕒 **Waktu** | 07 Des 2026, 00:33:58 WIB |
-| 🧭 **Koordinat** | -10.36,122.57 |
-| 📏 **Kedalaman** | 28 km |
-| 🌊 **Potensi** | Tidak berpotensi tsunami |
+| 📊 **Magnitudo** | M 4.3 |
+| 📍 **Wilayah** | Pusat gempa berada di laut 21 km Barat Daya PulauNumfor |
+| 🕒 **Waktu** | 07 Des 2026, 07:49:06 WIB |
+| 🧭 **Koordinat** | -1.05,134.64 |
+| 📏 **Kedalaman** | 11 km |
+| 🌊 **Potensi** | Gempa ini dirasakan untuk diteruskan pada masyarakat |
+| 📡 **Dirasakan** | II Kab. Biak Numfor |
 | 🔗 **Sumber** | [BMKG — InfoGempa Realtime](https://www.bmkg.go.id/gempabumi) |
 
 ### 🗺️ Peta Guncangan (Shakemap)
@@ -28,6 +29,7 @@
 
 | Waktu | Magnitudo | Wilayah | Kedalaman | Potensi |
 | --- | --- | --- | --- | --- |
+| 07 Des 2026 07:49:06 WIB | **M 4.3** | Pusat gempa berada di laut 21 km Barat Daya PulauNumfor | 11 km | Gempa ini dirasakan untuk diteruskan pada masyarakat |
 | 07 Des 2026 00:33:58 WIB | **M 5.3** | 74 km BaratLaut ROTENDAO-NTT | 28 km | Tidak berpotensi tsunami |
 | 06 Des 2026 13:03:18 WIB | **M 5.1** | Pusat gempa berada di laut 89 km timur laut Bangkalan | 595 km | Gempa ini dirasakan untuk diteruskan pada masyarakat |
 | 05 Des 2026 18:50:26 WIB | **M 3.9** | Pusat gempa berada di laut 65 km utara Ruteng-Manggarai | 3 km | Gempa ini dirasakan untuk diteruskan pada masyarakat |
@@ -42,7 +44,6 @@
 | 29 Nov 2026 22:18:57 WIB | **M 5.1** | 32 km Tenggara BOLAANGUKI-BOLSEL-SULUT | 10 km | Tidak berpotensi tsunami |
 | 29 Nov 2026 08:30:49 WIB | **M 5.2** | 111 km Tenggara MELONGUANE-SULUT | 10 km | Tidak berpotensi tsunami |
 | 29 Nov 2026 04:03:26 WIB | **M 5.1** | 114 km Tenggara MELONGUANE-SULUT | 10 km | Tidak berpotensi tsunami |
-| 28 Nov 2026 15:30:40 WIB | **M 4.6** | Pusat gempa berada di laut 125 km barat Jantho-Aceh Besar | 11 km | Gempa ini dirasakan untuk diteruskan pada masyarakat |
 
 ---
 
