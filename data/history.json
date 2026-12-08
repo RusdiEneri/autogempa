@@ -1,5 +1,18 @@
 [
   {
+    "id": "08 Des 2026 12:56:01 WIB",
+    "tanggal": "08 Des 2026",
+    "jam": "12:56:01 WIB",
+    "magnitude": 5.4,
+    "wilayah": "71 km TimurLaut MALUKUBRTDAYA",
+    "potensi": "Tidak berpotensi tsunami",
+    "kedalaman": "150 km",
+    "koordinat": "-7.62,128.15",
+    "dirasakan": null,
+    "shakemap": "20261208125837.mmi.jpg",
+    "detectedAt": "2026-12-08T14:56:31.329Z"
+  },
+  {
     "id": "08 Des 2026 08:03:46 WIB",
     "tanggal": "08 Des 2026",
     "jam": "08:03:46 WIB",
@@ -180,18 +193,5 @@
     "dirasakan": "II - III Kab. Sumbawa Barat, II - III Kab. Sumbawa",
     "shakemap": "20261130083906.mmi.jpg",
     "detectedAt": "2026-11-30T03:47:41.062Z"
-  },
-  {
-    "id": "29 Nov 2026 22:18:57 WIB",
-    "tanggal": "29 Nov 2026",
-    "jam": "22:18:57 WIB",
-    "magnitude": 5.1,
-    "wilayah": "32 km Tenggara BOLAANGUKI-BOLSEL-SULUT",
-    "potensi": "Tidak berpotensi tsunami",
-    "kedalaman": "10 km",
-    "koordinat": "0.10,124.09",
-    "dirasakan": null,
-    "shakemap": "20261129222145.mmi.jpg",
-    "detectedAt": "2026-11-29T16:36:52.557Z"
   }
 ]
