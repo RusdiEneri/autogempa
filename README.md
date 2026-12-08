@@ -2,7 +2,7 @@
 
 > Monitor gempa bumi real-time untuk wilayah Indonesia. Data diambil otomatis dari **BMKG** setiap 5 menit oleh GitHub Actions, lalu ditampilkan lengkap di README ini beserta peta guncangannya (shakemap).
 
-🕒 **Update otomatis terakhir:** Senin, 07 Desember 2026 pukul 21.37.34
+🕒 **Update otomatis terakhir:** Selasa, 08 Desember 2026 pukul 10.46.30
 
 ---
 
@@ -10,13 +10,13 @@
 
 | Parameter | Detail |
 | --- | --- |
-| 📊 **Magnitudo** | M 4.7 |
-| 📍 **Wilayah** | Pusat gempa berada di 77 km Selatan Bone Bolango |
-| 🕒 **Waktu** | 07 Des 2026, 14:10:25 WIB |
-| 🧭 **Koordinat** | -0.16,123.12 |
-| 📏 **Kedalaman** | 95 km |
+| 📊 **Magnitudo** | M 5.3 |
+| 📍 **Wilayah** | Pusat gempa berada di laut 31 km barat laut Pulau Panjang |
+| 🕒 **Waktu** | 08 Des 2026, 08:03:46 WIB |
+| 🧭 **Koordinat** | -8.26,116.69 |
+| 📏 **Kedalaman** | 10 km |
 | 🌊 **Potensi** | Gempa ini dirasakan untuk diteruskan pada masyarakat |
-| 📡 **Dirasakan** | II Kota Gorontalo, II Bone Bolango |
+| 📡 **Dirasakan** | III Kab. Lombok Utara, III Kab. Lombok Timur, III Kota Mataram, III Kab. Lombok Barat, III Kab. Sumbawa Barat, III Kab. Sumbawa, II-III Kab. Lombok Tengah, II-III Bima |
 | 🔗 **Sumber** | [BMKG — InfoGempa Realtime](https://www.bmkg.go.id/gempabumi) |
 
 ### 🗺️ Peta Guncangan (Shakemap)
@@ -29,6 +29,7 @@
 
 | Waktu | Magnitudo | Wilayah | Kedalaman | Potensi |
 | --- | --- | --- | --- | --- |
+| 08 Des 2026 08:03:46 WIB | **M 5.3** | Pusat gempa berada di laut 31 km barat laut Pulau Panjang | 10 km | Gempa ini dirasakan untuk diteruskan pada masyarakat |
 | 07 Des 2026 14:10:25 WIB | **M 4.7** | Pusat gempa berada di 77 km Selatan Bone Bolango | 95 km | Gempa ini dirasakan untuk diteruskan pada masyarakat |
 | 07 Des 2026 07:49:06 WIB | **M 4.3** | Pusat gempa berada di laut 21 km Barat Daya PulauNumfor | 11 km | Gempa ini dirasakan untuk diteruskan pada masyarakat |
 | 07 Des 2026 00:33:58 WIB | **M 5.3** | 74 km BaratLaut ROTENDAO-NTT | 28 km | Tidak berpotensi tsunami |
@@ -43,7 +44,6 @@
 | 30 Nov 2026 19:28:04 WIB | **M 4.1** | Pusat gempa berada di darat 19 km barat laut Tanggamus | 4 km | Gempa ini dirasakan untuk diteruskan pada masyarakat |
 | 30 Nov 2026 08:39:06 WIB | **M 4.3** | Pusat gempa berada di laut 98 km tenggara Sumbawa Barat | 10 km | Gempa ini dirasakan untuk diteruskan pada masyarakat |
 | 29 Nov 2026 22:18:57 WIB | **M 5.1** | 32 km Tenggara BOLAANGUKI-BOLSEL-SULUT | 10 km | Tidak berpotensi tsunami |
-| 29 Nov 2026 08:30:49 WIB | **M 5.2** | 111 km Tenggara MELONGUANE-SULUT | 10 km | Tidak berpotensi tsunami |
 
 ---
 

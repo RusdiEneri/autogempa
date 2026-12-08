@@ -1,5 +1,18 @@
 [
   {
+    "id": "08 Des 2026 08:03:46 WIB",
+    "tanggal": "08 Des 2026",
+    "jam": "08:03:46 WIB",
+    "magnitude": 5.3,
+    "wilayah": "Pusat gempa berada di laut 31 km barat laut Pulau Panjang",
+    "potensi": "Gempa ini dirasakan untuk diteruskan pada masyarakat",
+    "kedalaman": "10 km",
+    "koordinat": "-8.26,116.69",
+    "dirasakan": "III Kab. Lombok Utara, III Kab. Lombok Timur, III Kota Mataram, III Kab. Lombok Barat, III Kab. Sumbawa Barat, III Kab. Sumbawa, II-III Kab. Lombok Tengah, II-III Bima",
+    "shakemap": "20261208080346.mmi.jpg",
+    "detectedAt": "2026-12-08T03:46:30.014Z"
+  },
+  {
     "id": "07 Des 2026 14:10:25 WIB",
     "tanggal": "07 Des 2026",
     "jam": "14:10:25 WIB",
@@ -180,18 +193,5 @@
     "dirasakan": null,
     "shakemap": "20261129222145.mmi.jpg",
     "detectedAt": "2026-11-29T16:36:52.557Z"
-  },
-  {
-    "id": "29 Nov 2026 08:30:49 WIB",
-    "tanggal": "29 Nov 2026",
-    "jam": "08:30:49 WIB",
-    "magnitude": 5.2,
-    "wilayah": "111 km Tenggara MELONGUANE-SULUT",
-    "potensi": "Tidak berpotensi tsunami",
-    "kedalaman": "10 km",
-    "koordinat": "3.00,126.76",
-    "dirasakan": null,
-    "shakemap": "20261129083332.mmi.jpg",
-    "detectedAt": "2026-11-29T07:54:09.808Z"
   }
 ]
