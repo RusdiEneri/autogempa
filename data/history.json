@@ -1,5 +1,18 @@
 [
   {
+    "id": "08 Des 2026 23:27:39 WIB",
+    "tanggal": "08 Des 2026",
+    "jam": "23:27:39 WIB",
+    "magnitude": 2.6,
+    "wilayah": "Pusat gempa berada di laut 18 km Barat Laut Lombok Barat",
+    "potensi": "Gempa ini dirasakan untuk diteruskan pada masyarakat",
+    "kedalaman": "14 km",
+    "koordinat": "-8.55,116.04",
+    "dirasakan": "II Mataram, II Kab. Lombok Tengah",
+    "shakemap": "20261208232739.mmi.jpg",
+    "detectedAt": "2026-12-09T01:07:48.330Z"
+  },
+  {
     "id": "08 Des 2026 12:56:01 WIB",
     "tanggal": "08 Des 2026",
     "jam": "12:56:01 WIB",
@@ -180,18 +193,5 @@
     "dirasakan": "II - III Tanggamus",
     "shakemap": "20261130192804.mmi.jpg",
     "detectedAt": "2026-11-30T14:34:38.986Z"
-  },
-  {
-    "id": "30 Nov 2026 08:39:06 WIB",
-    "tanggal": "30 Nov 2026",
-    "jam": "08:39:06 WIB",
-    "magnitude": 4.3,
-    "wilayah": "Pusat gempa berada di laut 98 km tenggara Sumbawa Barat",
-    "potensi": "Gempa ini dirasakan untuk diteruskan pada masyarakat",
-    "kedalaman": "10 km",
-    "koordinat": "-9.54,117.26",
-    "dirasakan": "II - III Kab. Sumbawa Barat, II - III Kab. Sumbawa",
-    "shakemap": "20261130083906.mmi.jpg",
-    "detectedAt": "2026-11-30T03:47:41.062Z"
   }
 ]
