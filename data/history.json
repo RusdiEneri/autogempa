@@ -1,5 +1,18 @@
 [
   {
+    "id": "10 Des 2026 18:55:11 WIB",
+    "tanggal": "10 Des 2026",
+    "jam": "18:55:11 WIB",
+    "magnitude": 3.5,
+    "wilayah": "Pusat gempa berada di darat 15 km Utara Tanggamus",
+    "potensi": "Gempa ini dirasakan untuk diteruskan pada masyarakat",
+    "kedalaman": "2 km",
+    "koordinat": "-5.35,104.65",
+    "dirasakan": "III Tanggamus",
+    "shakemap": "20261210185511.mmi.jpg",
+    "detectedAt": "2026-12-10T18:54:50.529Z"
+  },
+  {
     "id": "10 Des 2026 09:56:47 WIB",
     "tanggal": "10 Des 2026",
     "jam": "09:56:47 WIB",
@@ -180,18 +193,5 @@
     "dirasakan": "III Kota Padang, III Padang Panjang, III Bukittinggi, III Pasaman, III Bonjol, III Painan",
     "shakemap": "20261202201744.mmi.jpg",
     "detectedAt": "2026-12-02T18:27:19.617Z"
-  },
-  {
-    "id": "02 Des 2026 04:46:19 WIB",
-    "tanggal": "02 Des 2026",
-    "jam": "04:46:19 WIB",
-    "magnitude": 3.2,
-    "wilayah": "Pusat gempa berada di laut 20 km barat laut Lombok Barat",
-    "potensi": "Gempa ini dirasakan untuk diteruskan pada masyarakat",
-    "kedalaman": "12 km",
-    "koordinat": "-8.53,116.04",
-    "dirasakan": "III Kota Mataram , III Kab. Lombok Barat",
-    "shakemap": "20261202044619.mmi.jpg",
-    "detectedAt": "2026-12-01T23:34:12.089Z"
   }
 ]
