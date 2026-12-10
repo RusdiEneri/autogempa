@@ -2,7 +2,7 @@
 
 > Monitor gempa bumi real-time untuk wilayah Indonesia. Data diambil otomatis dari **BMKG** setiap 5 menit oleh GitHub Actions, lalu ditampilkan lengkap di README ini beserta peta guncangannya (shakemap).
 
-🕒 **Update otomatis terakhir:** Rabu, 09 Desember 2026 pukul 19.40.22
+🕒 **Update otomatis terakhir:** Kamis, 10 Desember 2026 pukul 10.39.11
 
 ---
 
@@ -11,12 +11,12 @@
 | Parameter | Detail |
 | --- | --- |
 | 📊 **Magnitudo** | M 4.6 |
-| 📍 **Wilayah** | Pusat gempa berada di laut 82 km Selatan Tanggamus |
-| 🕒 **Waktu** | 09 Des 2026, 19:03:12 WIB |
-| 🧭 **Koordinat** | -6.20,104.83 |
-| 📏 **Kedalaman** | 8 km |
+| 📍 **Wilayah** | Pusat gempa berada di darat 11 km timur laut Jantho, Aceh Besar |
+| 🕒 **Waktu** | 10 Des 2026, 09:56:47 WIB |
+| 🧭 **Koordinat** | 5.30,95.69 |
+| 📏 **Kedalaman** | 12 km |
 | 🌊 **Potensi** | Gempa ini dirasakan untuk diteruskan pada masyarakat |
-| 📡 **Dirasakan** | II Bandar Lampung, II Pesawaran |
+| 📡 **Dirasakan** | IV Banda Aceh, IV Aceh Besar, III Aceh Jaya, III Sigli, III Pidie Jaya |
 | 🔗 **Sumber** | [BMKG — InfoGempa Realtime](https://www.bmkg.go.id/gempabumi) |
 
 ### 🗺️ Peta Guncangan (Shakemap)
@@ -29,6 +29,7 @@
 
 | Waktu | Magnitudo | Wilayah | Kedalaman | Potensi |
 | --- | --- | --- | --- | --- |
+| 10 Des 2026 09:56:47 WIB | **M 4.6** | Pusat gempa berada di darat 11 km timur laut Jantho, Aceh Besar | 12 km | Gempa ini dirasakan untuk diteruskan pada masyarakat |
 | 09 Des 2026 19:03:12 WIB | **M 4.6** | Pusat gempa berada di laut 82 km Selatan Tanggamus | 8 km | Gempa ini dirasakan untuk diteruskan pada masyarakat |
 | 08 Des 2026 23:27:39 WIB | **M 2.6** | Pusat gempa berada di laut 18 km Barat Laut Lombok Barat | 14 km | Gempa ini dirasakan untuk diteruskan pada masyarakat |
 | 08 Des 2026 12:56:01 WIB | **M 5.4** | 71 km TimurLaut MALUKUBRTDAYA | 150 km | Tidak berpotensi tsunami |
@@ -43,7 +44,6 @@
 | 03 Des 2026 19:03:16 WIB | **M 4.4** | Pusat gempa berada di laut 66 km selatan Kuta Selatan | 20 km | Gempa ini dirasakan untuk diteruskan pada masyarakat |
 | 02 Des 2026 20:17:44 WIB | **M 5.5** | Pusat gempa berada di laut 50 km barat Pariaman | 55 km | Gempa ini dirasakan untuk diteruskan pada masyarakat |
 | 02 Des 2026 04:46:19 WIB | **M 3.2** | Pusat gempa berada di laut 20 km barat laut Lombok Barat | 12 km | Gempa ini dirasakan untuk diteruskan pada masyarakat |
-| 01 Des 2026 05:18:01 WIB | **M 4.1** | Pusat gempa berada di darat 33 timur Kota Jayapura | 16 km | Gempa ini dirasakan untuk diteruskan pada masyarakat |
 
 ---
 

@@ -1,5 +1,18 @@
 [
   {
+    "id": "10 Des 2026 09:56:47 WIB",
+    "tanggal": "10 Des 2026",
+    "jam": "09:56:47 WIB",
+    "magnitude": 4.6,
+    "wilayah": "Pusat gempa berada di darat 11 km timur laut Jantho, Aceh Besar",
+    "potensi": "Gempa ini dirasakan untuk diteruskan pada masyarakat",
+    "kedalaman": "12 km",
+    "koordinat": "5.30,95.69",
+    "dirasakan": "IV Banda Aceh, IV Aceh Besar, III Aceh Jaya, III Sigli, III Pidie Jaya",
+    "shakemap": "20261210095647.mmi.jpg",
+    "detectedAt": "2026-12-10T03:39:10.962Z"
+  },
+  {
     "id": "09 Des 2026 19:03:12 WIB",
     "tanggal": "09 Des 2026",
     "jam": "19:03:12 WIB",
@@ -180,18 +193,5 @@
     "dirasakan": "III Kota Mataram , III Kab. Lombok Barat",
     "shakemap": "20261202044619.mmi.jpg",
     "detectedAt": "2026-12-01T23:34:12.089Z"
-  },
-  {
-    "id": "01 Des 2026 05:18:01 WIB",
-    "tanggal": "01 Des 2026",
-    "jam": "05:18:01 WIB",
-    "magnitude": 4.1,
-    "wilayah": "Pusat gempa berada di darat 33 timur Kota Jayapura",
-    "potensi": "Gempa ini dirasakan untuk diteruskan pada masyarakat",
-    "kedalaman": "16 km",
-    "koordinat": "-2.61,140.99",
-    "dirasakan": "II - III Kota Jayapura",
-    "shakemap": "20261201051801.mmi.jpg",
-    "detectedAt": "2026-12-01T04:58:52.610Z"
   }
 ]
