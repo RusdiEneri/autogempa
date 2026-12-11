@@ -1,5 +1,18 @@
 [
   {
+    "id": "11 Des 2026 15:26:07 WIB",
+    "tanggal": "11 Des 2026",
+    "jam": "15:26:07 WIB",
+    "magnitude": 3.8,
+    "wilayah": "Pusat gempa berada di darat 7 km barat Bener Meriah",
+    "potensi": "Gempa ini dirasakan untuk diteruskan pada masyarakat",
+    "kedalaman": "3 km",
+    "koordinat": "4.72,96.80",
+    "dirasakan": "III-IV Bener Meriah, III-IV Aceh Tengah",
+    "shakemap": "20261211152607.mmi.jpg",
+    "detectedAt": "2026-12-11T09:31:32.235Z"
+  },
+  {
     "id": "10 Des 2026 18:55:11 WIB",
     "tanggal": "10 Des 2026",
     "jam": "18:55:11 WIB",
@@ -180,18 +193,5 @@
     "dirasakan": "II Kuta, II Denpasar",
     "shakemap": "20261203190316.mmi.jpg",
     "detectedAt": "2026-12-03T19:48:51.144Z"
-  },
-  {
-    "id": "02 Des 2026 20:17:44 WIB",
-    "tanggal": "02 Des 2026",
-    "jam": "20:17:44 WIB",
-    "magnitude": 5.5,
-    "wilayah": "Pusat gempa berada di laut 50 km barat Pariaman",
-    "potensi": "Gempa ini dirasakan untuk diteruskan pada masyarakat",
-    "kedalaman": "55 km",
-    "koordinat": "-0.76,99.71",
-    "dirasakan": "III Kota Padang, III Padang Panjang, III Bukittinggi, III Pasaman, III Bonjol, III Painan",
-    "shakemap": "20261202201744.mmi.jpg",
-    "detectedAt": "2026-12-02T18:27:19.617Z"
   }
 ]
