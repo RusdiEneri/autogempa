@@ -1,5 +1,18 @@
 [
   {
+    "id": "12 Des 2026 18:20:37 WIB",
+    "tanggal": "12 Des 2026",
+    "jam": "18:20:37 WIB",
+    "magnitude": 5.4,
+    "wilayah": "111 km Tenggara MELONGUANE-SULUT",
+    "potensi": "Tidak berpotensi tsunami",
+    "kedalaman": "10 km",
+    "koordinat": "3.00,126.81",
+    "dirasakan": null,
+    "shakemap": "20261212182316.mmi.jpg",
+    "detectedAt": "2026-12-12T17:24:07.649Z"
+  },
+  {
     "id": "12 Des 2026 09:05:55 WIB",
     "tanggal": "12 Des 2026",
     "jam": "09:05:55 WIB",
@@ -180,18 +193,5 @@
     "dirasakan": "II - III Kota Bengkulu",
     "shakemap": "20261204170759.mmi.jpg",
     "detectedAt": "2026-12-04T18:53:05.073Z"
-  },
-  {
-    "id": "04 Des 2026 09:18:12 WIB",
-    "tanggal": "04 Des 2026",
-    "jam": "09:18:12 WIB",
-    "magnitude": 3,
-    "wilayah": "Pusat gempa berada di laut 20 km barat laut Lombok Barat",
-    "potensi": "Gempa ini dirasakan untuk diteruskan pada masyarakat",
-    "kedalaman": "14 km",
-    "koordinat": "-8.52,116.06",
-    "dirasakan": "III Mataram, II - III Kab. Lombok Barat",
-    "shakemap": "20261204091812.mmi.jpg",
-    "detectedAt": "2026-12-04T10:00:20.422Z"
   }
 ]
