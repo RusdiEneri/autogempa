@@ -1,5 +1,18 @@
 [
   {
+    "id": "12 Des 2026 09:05:55 WIB",
+    "tanggal": "12 Des 2026",
+    "jam": "09:05:55 WIB",
+    "magnitude": 3.8,
+    "wilayah": "Pusat gempa berada di laut 39 km utara Dompu",
+    "potensi": "Gempa ini dirasakan untuk diteruskan pada masyarakat",
+    "kedalaman": "10 km",
+    "koordinat": "-8.18,118.47",
+    "dirasakan": "III Bima",
+    "shakemap": "20261212090555.mmi.jpg",
+    "detectedAt": "2026-12-12T02:46:42.859Z"
+  },
+  {
     "id": "11 Des 2026 15:26:07 WIB",
     "tanggal": "11 Des 2026",
     "jam": "15:26:07 WIB",
@@ -180,18 +193,5 @@
     "dirasakan": "III Mataram, II - III Kab. Lombok Barat",
     "shakemap": "20261204091812.mmi.jpg",
     "detectedAt": "2026-12-04T10:00:20.422Z"
-  },
-  {
-    "id": "03 Des 2026 19:03:16 WIB",
-    "tanggal": "03 Des 2026",
-    "jam": "19:03:16 WIB",
-    "magnitude": 4.4,
-    "wilayah": "Pusat gempa berada di laut 66 km selatan Kuta Selatan",
-    "potensi": "Gempa ini dirasakan untuk diteruskan pada masyarakat",
-    "kedalaman": "20 km",
-    "koordinat": "-9.39,115.20",
-    "dirasakan": "II Kuta, II Denpasar",
-    "shakemap": "20261203190316.mmi.jpg",
-    "detectedAt": "2026-12-03T19:48:51.144Z"
   }
 ]
