@@ -2,7 +2,7 @@
 
 > Monitor gempa bumi real-time untuk wilayah Indonesia. Data diambil otomatis dari **BMKG** setiap 5 menit oleh GitHub Actions, lalu ditampilkan lengkap di README ini beserta peta guncangannya (shakemap).
 
-🕒 **Update otomatis terakhir:** Minggu, 13 Desember 2026 pukul 00.24.07
+🕒 **Update otomatis terakhir:** Rabu, 16 Desember 2026 pukul 10.11.37
 
 ---
 
@@ -10,17 +10,18 @@
 
 | Parameter | Detail |
 | --- | --- |
-| 📊 **Magnitudo** | M 5.4 |
-| 📍 **Wilayah** | 111 km Tenggara MELONGUANE-SULUT |
-| 🕒 **Waktu** | 12 Des 2026, 18:20:37 WIB |
-| 🧭 **Koordinat** | 3.00,126.81 |
-| 📏 **Kedalaman** | 10 km |
-| 🌊 **Potensi** | Tidak berpotensi tsunami |
+| 📊 **Magnitudo** | M 3.8 |
+| 📍 **Wilayah** | Pusat gempa berada di laut 33 km utara Ruteng Manggarai NTT |
+| 🕒 **Waktu** | 16 Des 2026, 07:47:27 WIB |
+| 🧭 **Koordinat** | -8.33,120.39 |
+| 📏 **Kedalaman** | 9 km |
+| 🌊 **Potensi** | Gempa ini dirasakan untuk diteruskan pada masyarakat |
+| 📡 **Dirasakan** | III Kab. Manggarai |
 | 🔗 **Sumber** | [BMKG — InfoGempa Realtime](https://www.bmkg.go.id/gempabumi) |
 
 ### 🗺️ Peta Guncangan (Shakemap)
 
-![Peta Guncangan (Shakemap) BMKG](https://data.bmkg.go.id/DataMKG/TEWS/20261212182316.mmi.jpg)
+![Peta Guncangan (Shakemap) BMKG](https://data.bmkg.go.id/DataMKG/TEWS/20261216074727.mmi.jpg)
 
 ---
 
@@ -28,6 +29,7 @@
 
 | Waktu | Magnitudo | Wilayah | Kedalaman | Potensi |
 | --- | --- | --- | --- | --- |
+| 16 Des 2026 07:47:27 WIB | **M 3.8** | Pusat gempa berada di laut 33 km utara Ruteng Manggarai NTT | 9 km | Gempa ini dirasakan untuk diteruskan pada masyarakat |
 | 12 Des 2026 18:20:37 WIB | **M 5.4** | 111 km Tenggara MELONGUANE-SULUT | 10 km | Tidak berpotensi tsunami |
 | 12 Des 2026 09:05:55 WIB | **M 3.8** | Pusat gempa berada di laut 39 km utara Dompu | 10 km | Gempa ini dirasakan untuk diteruskan pada masyarakat |
 | 11 Des 2026 15:26:07 WIB | **M 3.8** | Pusat gempa berada di darat 7 km barat Bener Meriah | 3 km | Gempa ini dirasakan untuk diteruskan pada masyarakat |
@@ -42,7 +44,6 @@
 | 07 Des 2026 00:33:58 WIB | **M 5.3** | 74 km BaratLaut ROTENDAO-NTT | 28 km | Tidak berpotensi tsunami |
 | 06 Des 2026 13:03:18 WIB | **M 5.1** | Pusat gempa berada di laut 89 km timur laut Bangkalan | 595 km | Gempa ini dirasakan untuk diteruskan pada masyarakat |
 | 05 Des 2026 18:50:26 WIB | **M 3.9** | Pusat gempa berada di laut 65 km utara Ruteng-Manggarai | 3 km | Gempa ini dirasakan untuk diteruskan pada masyarakat |
-| 04 Des 2026 17:07:59 WIB | **M 4.4** | Pusat gempa berada di laut 73 km barat Seluma | 25 km | Gempa ini dirasakan untuk diteruskan pada masyarakat |
 
 ---
 

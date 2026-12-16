@@ -1,5 +1,18 @@
 [
   {
+    "id": "16 Des 2026 07:47:27 WIB",
+    "tanggal": "16 Des 2026",
+    "jam": "07:47:27 WIB",
+    "magnitude": 3.8,
+    "wilayah": "Pusat gempa berada di laut 33 km utara Ruteng Manggarai NTT",
+    "potensi": "Gempa ini dirasakan untuk diteruskan pada masyarakat",
+    "kedalaman": "9 km",
+    "koordinat": "-8.33,120.39",
+    "dirasakan": "III Kab. Manggarai",
+    "shakemap": "20261216074727.mmi.jpg",
+    "detectedAt": "2026-12-16T03:11:37.228Z"
+  },
+  {
     "id": "12 Des 2026 18:20:37 WIB",
     "tanggal": "12 Des 2026",
     "jam": "18:20:37 WIB",
@@ -180,18 +193,5 @@
     "dirasakan": "II Kab. Manggarai",
     "shakemap": "20261205185026.mmi.jpg",
     "detectedAt": "2026-12-05T18:20:37.384Z"
-  },
-  {
-    "id": "04 Des 2026 17:07:59 WIB",
-    "tanggal": "04 Des 2026",
-    "jam": "17:07:59 WIB",
-    "magnitude": 4.4,
-    "wilayah": "Pusat gempa berada di laut 73 km barat Seluma",
-    "potensi": "Gempa ini dirasakan untuk diteruskan pada masyarakat",
-    "kedalaman": "25 km",
-    "koordinat": "-4.32,101.96",
-    "dirasakan": "II - III Kota Bengkulu",
-    "shakemap": "20261204170759.mmi.jpg",
-    "detectedAt": "2026-12-04T18:53:05.073Z"
   }
 ]
