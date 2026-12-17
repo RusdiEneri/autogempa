@@ -1,5 +1,18 @@
 [
   {
+    "id": "17 Des 2026 09:48:19 WIB",
+    "tanggal": "17 Des 2026",
+    "jam": "09:48:19 WIB",
+    "magnitude": 2.8,
+    "wilayah": "Pusat gempa berada di darat 9 km Barat Daya Kolaka Timur",
+    "potensi": "Gempa ini dirasakan untuk diteruskan pada masyarakat",
+    "kedalaman": "10 km",
+    "koordinat": "-4.07,121.81",
+    "dirasakan": "II - III Kolaka Timur",
+    "shakemap": "20261217094819.mmi.jpg",
+    "detectedAt": "2026-12-17T08:44:47.240Z"
+  },
+  {
     "id": "16 Des 2026 07:47:27 WIB",
     "tanggal": "16 Des 2026",
     "jam": "07:47:27 WIB",
@@ -180,18 +193,5 @@
     "dirasakan": "III Kab. Badung, II Kota Denpasar",
     "shakemap": "20261206130318.mmi.jpg",
     "detectedAt": "2026-12-06T07:47:46.519Z"
-  },
-  {
-    "id": "05 Des 2026 18:50:26 WIB",
-    "tanggal": "05 Des 2026",
-    "jam": "18:50:26 WIB",
-    "magnitude": 3.9,
-    "wilayah": "Pusat gempa berada di laut 65 km utara Ruteng-Manggarai",
-    "potensi": "Gempa ini dirasakan untuk diteruskan pada masyarakat",
-    "kedalaman": "3 km",
-    "koordinat": "-8.07,120.67",
-    "dirasakan": "II Kab. Manggarai",
-    "shakemap": "20261205185026.mmi.jpg",
-    "detectedAt": "2026-12-05T18:20:37.384Z"
   }
 ]
