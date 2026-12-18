@@ -2,7 +2,7 @@
 
 > Monitor gempa bumi real-time untuk wilayah Indonesia. Data diambil otomatis dari **BMKG** setiap 5 menit oleh GitHub Actions, lalu ditampilkan lengkap di README ini beserta peta guncangannya (shakemap).
 
-🕒 **Update otomatis terakhir:** Kamis, 17 Desember 2026 pukul 15.44.47
+🕒 **Update otomatis terakhir:** Jumat, 18 Desember 2026 pukul 15.18.15
 
 ---
 
@@ -10,18 +10,18 @@
 
 | Parameter | Detail |
 | --- | --- |
-| 📊 **Magnitudo** | M 2.8 |
-| 📍 **Wilayah** | Pusat gempa berada di darat 9 km Barat Daya Kolaka Timur |
-| 🕒 **Waktu** | 17 Des 2026, 09:48:19 WIB |
-| 🧭 **Koordinat** | -4.07,121.81 |
-| 📏 **Kedalaman** | 10 km |
+| 📊 **Magnitudo** | M 6.8 |
+| 📍 **Wilayah** | Pusat gempa berada di laut 103 km barat laut Saburaijua |
+| 🕒 **Waktu** | 18 Des 2026, 14:06:49 WIB |
+| 🧭 **Koordinat** | -9.74,121.39 |
+| 📏 **Kedalaman** | 98 km |
 | 🌊 **Potensi** | Gempa ini dirasakan untuk diteruskan pada masyarakat |
-| 📡 **Dirasakan** | II - III Kolaka Timur |
+| 📡 **Dirasakan** | IV-V Saburaijua, IV Kab. Sumba Timur, III-IV Kab. Bima, III-IV Kota Bima, III-IV Kab. Sumbawa, III-IV Kab. Sumbawa Barat, III-IV Kab. Lombok Timur, III-IV Kab. Lombok Utara, III-IV Kota Mataram, III-IV Kab. Lombok Tengah, III-IV Kab. Ende, III Kab. Manggarai Barat, III Kab. Manggarai, III Kab. Sikka, III Kab. Rote, III Kab. Lembata, III Kab. Kupang, III Kota Kupang, II-III Kab. Sumba Barat Daya, II-III Denpasar, II Kab. Timor Tengah Selatan |
 | 🔗 **Sumber** | [BMKG — InfoGempa Realtime](https://www.bmkg.go.id/gempabumi) |
 
 ### 🗺️ Peta Guncangan (Shakemap)
 
-![Peta Guncangan (Shakemap) BMKG](https://data.bmkg.go.id/DataMKG/TEWS/20261217094819.mmi.jpg)
+![Peta Guncangan (Shakemap) BMKG](https://data.bmkg.go.id/DataMKG/TEWS/20261218140649.mmi.jpg)
 
 ---
 
@@ -29,6 +29,7 @@
 
 | Waktu | Magnitudo | Wilayah | Kedalaman | Potensi |
 | --- | --- | --- | --- | --- |
+| 18 Des 2026 14:06:49 WIB | **M 6.8** | Pusat gempa berada di laut 103 km barat laut Saburaijua | 98 km | Gempa ini dirasakan untuk diteruskan pada masyarakat |
 | 17 Des 2026 09:48:19 WIB | **M 2.8** | Pusat gempa berada di darat 9 km Barat Daya Kolaka Timur | 10 km | Gempa ini dirasakan untuk diteruskan pada masyarakat |
 | 16 Des 2026 07:47:27 WIB | **M 3.8** | Pusat gempa berada di laut 33 km utara Ruteng Manggarai NTT | 9 km | Gempa ini dirasakan untuk diteruskan pada masyarakat |
 | 12 Des 2026 18:20:37 WIB | **M 5.4** | 111 km Tenggara MELONGUANE-SULUT | 10 km | Tidak berpotensi tsunami |
@@ -43,7 +44,6 @@
 | 07 Des 2026 14:10:25 WIB | **M 4.7** | Pusat gempa berada di 77 km Selatan Bone Bolango | 95 km | Gempa ini dirasakan untuk diteruskan pada masyarakat |
 | 07 Des 2026 07:49:06 WIB | **M 4.3** | Pusat gempa berada di laut 21 km Barat Daya PulauNumfor | 11 km | Gempa ini dirasakan untuk diteruskan pada masyarakat |
 | 07 Des 2026 00:33:58 WIB | **M 5.3** | 74 km BaratLaut ROTENDAO-NTT | 28 km | Tidak berpotensi tsunami |
-| 06 Des 2026 13:03:18 WIB | **M 5.1** | Pusat gempa berada di laut 89 km timur laut Bangkalan | 595 km | Gempa ini dirasakan untuk diteruskan pada masyarakat |
 
 ---
 

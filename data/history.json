@@ -1,5 +1,18 @@
 [
   {
+    "id": "18 Des 2026 14:06:49 WIB",
+    "tanggal": "18 Des 2026",
+    "jam": "14:06:49 WIB",
+    "magnitude": 6.8,
+    "wilayah": "Pusat gempa berada di laut 103 km barat laut Saburaijua",
+    "potensi": "Gempa ini dirasakan untuk diteruskan pada masyarakat",
+    "kedalaman": "98 km",
+    "koordinat": "-9.74,121.39",
+    "dirasakan": "IV-V Saburaijua, IV Kab. Sumba Timur, III-IV Kab. Bima, III-IV Kota Bima, III-IV Kab. Sumbawa, III-IV Kab. Sumbawa Barat, III-IV Kab. Lombok Timur, III-IV Kab. Lombok Utara, III-IV Kota Mataram, III-IV Kab. Lombok Tengah, III-IV Kab. Ende, III Kab. Manggarai Barat, III Kab. Manggarai, III Kab. Sikka, III Kab. Rote, III Kab. Lembata, III Kab. Kupang, III Kota Kupang, II-III Kab. Sumba Barat Daya, II-III Denpasar, II Kab. Timor Tengah Selatan",
+    "shakemap": "20261218140649.mmi.jpg",
+    "detectedAt": "2026-12-18T08:18:14.985Z"
+  },
+  {
     "id": "17 Des 2026 09:48:19 WIB",
     "tanggal": "17 Des 2026",
     "jam": "09:48:19 WIB",
@@ -180,18 +193,5 @@
     "dirasakan": null,
     "shakemap": "20261207003648.mmi.jpg",
     "detectedAt": "2026-12-06T22:55:28.539Z"
-  },
-  {
-    "id": "06 Des 2026 13:03:18 WIB",
-    "tanggal": "06 Des 2026",
-    "jam": "13:03:18 WIB",
-    "magnitude": 5.1,
-    "wilayah": "Pusat gempa berada di laut 89 km timur laut Bangkalan",
-    "potensi": "Gempa ini dirasakan untuk diteruskan pada masyarakat",
-    "kedalaman": "595 km",
-    "koordinat": "-6.25,113.07",
-    "dirasakan": "III Kab. Badung, II Kota Denpasar",
-    "shakemap": "20261206130318.mmi.jpg",
-    "detectedAt": "2026-12-06T07:47:46.519Z"
   }
 ]
