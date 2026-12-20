@@ -2,7 +2,7 @@
 
 > Monitor gempa bumi real-time untuk wilayah Indonesia. Data diambil otomatis dari **BMKG** setiap 5 menit oleh GitHub Actions, lalu ditampilkan lengkap di README ini beserta peta guncangannya (shakemap).
 
-🕒 **Update otomatis terakhir:** Sabtu, 19 Desember 2026 pukul 14.37.48
+🕒 **Update otomatis terakhir:** Minggu, 20 Desember 2026 pukul 14.59.44
 
 ---
 
@@ -10,18 +10,18 @@
 
 | Parameter | Detail |
 | --- | --- |
-| 📊 **Magnitudo** | M 5.9 |
-| 📍 **Wilayah** | Pusat gempa berada di laut 201 km barat daya Seram Bagian Timur |
-| 🕒 **Waktu** | 19 Des 2026, 13:03:03 WIB |
-| 🧭 **Koordinat** | -4.92,130.44 |
-| 📏 **Kedalaman** | 15 km |
+| 📊 **Magnitudo** | M 3.8 |
+| 📍 **Wilayah** | Pusat gempa berada di laut 30 km timur Morowali |
+| 🕒 **Waktu** | 20 Des 2026, 13:45:43 WIB |
+| 🧭 **Koordinat** | -2.75,122.17 |
+| 📏 **Kedalaman** | 5 km |
 | 🌊 **Potensi** | Gempa ini dirasakan untuk diteruskan pada masyarakat |
-| 📡 **Dirasakan** | II-III Banda |
+| 📡 **Dirasakan** | III Morowali |
 | 🔗 **Sumber** | [BMKG — InfoGempa Realtime](https://www.bmkg.go.id/gempabumi) |
 
 ### 🗺️ Peta Guncangan (Shakemap)
 
-![Peta Guncangan (Shakemap) BMKG](https://data.bmkg.go.id/DataMKG/TEWS/20261219130303.mmi.jpg)
+![Peta Guncangan (Shakemap) BMKG](https://data.bmkg.go.id/DataMKG/TEWS/20261220134543.mmi.jpg)
 
 ---
 
@@ -29,6 +29,7 @@
 
 | Waktu | Magnitudo | Wilayah | Kedalaman | Potensi |
 | --- | --- | --- | --- | --- |
+| 20 Des 2026 13:45:43 WIB | **M 3.8** | Pusat gempa berada di laut 30 km timur Morowali | 5 km | Gempa ini dirasakan untuk diteruskan pada masyarakat |
 | 19 Des 2026 13:03:03 WIB | **M 5.9** | Pusat gempa berada di laut 201 km barat daya Seram Bagian Timur | 15 km | Gempa ini dirasakan untuk diteruskan pada masyarakat |
 | 18 Des 2026 18:39:42 WIB | **M 3.1** | Pusat gempa berada di darat 18 km selatan Bantul | 11 km | Gempa ini dirasakan untuk diteruskan pada masyarakat |
 | 18 Des 2026 14:06:49 WIB | **M 6.8** | Pusat gempa berada di laut 103 km barat laut Saburaijua | 98 km | Gempa ini dirasakan untuk diteruskan pada masyarakat |
@@ -43,7 +44,6 @@
 | 08 Des 2026 23:27:39 WIB | **M 2.6** | Pusat gempa berada di laut 18 km Barat Laut Lombok Barat | 14 km | Gempa ini dirasakan untuk diteruskan pada masyarakat |
 | 08 Des 2026 12:56:01 WIB | **M 5.4** | 71 km TimurLaut MALUKUBRTDAYA | 150 km | Tidak berpotensi tsunami |
 | 08 Des 2026 08:03:46 WIB | **M 5.3** | Pusat gempa berada di laut 31 km barat laut Pulau Panjang | 10 km | Gempa ini dirasakan untuk diteruskan pada masyarakat |
-| 07 Des 2026 14:10:25 WIB | **M 4.7** | Pusat gempa berada di 77 km Selatan Bone Bolango | 95 km | Gempa ini dirasakan untuk diteruskan pada masyarakat |
 
 ---
 
