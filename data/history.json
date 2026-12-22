@@ -1,5 +1,18 @@
 [
   {
+    "id": "22 Des 2026 16:30:16 WIB",
+    "tanggal": "22 Des 2026",
+    "jam": "16:30:16 WIB",
+    "magnitude": 5.1,
+    "wilayah": "Pusat gempa berada di laut 87 km Barat Daya Tanggamus",
+    "potensi": "Gempa ini dirasakan untuk diteruskan pada masyarakat",
+    "kedalaman": "18 km",
+    "koordinat": "-6.18,104.31",
+    "dirasakan": "III Bengkunat, III Pematang Sawah, III Lemong, II - III Liwa, II Semaka",
+    "shakemap": "20261222163016.mmi.jpg",
+    "detectedAt": "2026-12-22T10:42:43.936Z"
+  },
+  {
     "id": "22 Des 2026 09:21:26 WIB",
     "tanggal": "22 Des 2026",
     "jam": "09:21:26 WIB",
@@ -180,18 +193,5 @@
     "dirasakan": "II Mataram, II Kab. Lombok Tengah",
     "shakemap": "20261208232739.mmi.jpg",
     "detectedAt": "2026-12-09T01:07:48.330Z"
-  },
-  {
-    "id": "08 Des 2026 12:56:01 WIB",
-    "tanggal": "08 Des 2026",
-    "jam": "12:56:01 WIB",
-    "magnitude": 5.4,
-    "wilayah": "71 km TimurLaut MALUKUBRTDAYA",
-    "potensi": "Tidak berpotensi tsunami",
-    "kedalaman": "150 km",
-    "koordinat": "-7.62,128.15",
-    "dirasakan": null,
-    "shakemap": "20261208125837.mmi.jpg",
-    "detectedAt": "2026-12-08T14:56:31.329Z"
   }
 ]
