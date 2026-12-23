@@ -1,5 +1,18 @@
 [
   {
+    "id": "23 Des 2026 05:52:10 WIB",
+    "tanggal": "23 Des 2026",
+    "jam": "05:52:10 WIB",
+    "magnitude": 3,
+    "wilayah": "Pusat gempa berada di darat 5 km Barat Daya Kab. Cianjur",
+    "potensi": "Gempa ini dirasakan untuk diteruskan pada masyarakat",
+    "kedalaman": "9 km",
+    "koordinat": "-6.83,107.09",
+    "dirasakan": "II - III Warungkondang, II Cilaku, II Cipanas, III Cianjur",
+    "shakemap": "20261223055210.mmi.jpg",
+    "detectedAt": "2026-12-23T02:43:56.225Z"
+  },
+  {
     "id": "22 Des 2026 16:30:16 WIB",
     "tanggal": "22 Des 2026",
     "jam": "16:30:16 WIB",
@@ -180,18 +193,5 @@
     "dirasakan": "II Bandar Lampung, II Pesawaran",
     "shakemap": "20261209190312.mmi.jpg",
     "detectedAt": "2026-12-09T12:40:22.476Z"
-  },
-  {
-    "id": "08 Des 2026 23:27:39 WIB",
-    "tanggal": "08 Des 2026",
-    "jam": "23:27:39 WIB",
-    "magnitude": 2.6,
-    "wilayah": "Pusat gempa berada di laut 18 km Barat Laut Lombok Barat",
-    "potensi": "Gempa ini dirasakan untuk diteruskan pada masyarakat",
-    "kedalaman": "14 km",
-    "koordinat": "-8.55,116.04",
-    "dirasakan": "II Mataram, II Kab. Lombok Tengah",
-    "shakemap": "20261208232739.mmi.jpg",
-    "detectedAt": "2026-12-09T01:07:48.330Z"
   }
 ]
