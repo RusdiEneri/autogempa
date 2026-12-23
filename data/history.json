@@ -1,5 +1,18 @@
 [
   {
+    "id": "23 Des 2026 20:28:36 WIB",
+    "tanggal": "23 Des 2026",
+    "jam": "20:28:36 WIB",
+    "magnitude": 2.9,
+    "wilayah": "Pusat gempa berada di darat 13 km barat Bukittinggi",
+    "potensi": "Gempa ini dirasakan untuk diteruskan pada masyarakat",
+    "kedalaman": "9 km",
+    "koordinat": "-0.31,100.25",
+    "dirasakan": "II Bukittinggi",
+    "shakemap": "20261223202836.mmi.jpg",
+    "detectedAt": "2026-12-23T16:31:35.655Z"
+  },
+  {
     "id": "23 Des 2026 05:52:10 WIB",
     "tanggal": "23 Des 2026",
     "jam": "05:52:10 WIB",
@@ -180,18 +193,5 @@
     "dirasakan": "IV Banda Aceh, IV Aceh Besar, III Aceh Jaya, III Sigli, III Pidie Jaya",
     "shakemap": "20261210095647.mmi.jpg",
     "detectedAt": "2026-12-10T03:39:10.962Z"
-  },
-  {
-    "id": "09 Des 2026 19:03:12 WIB",
-    "tanggal": "09 Des 2026",
-    "jam": "19:03:12 WIB",
-    "magnitude": 4.6,
-    "wilayah": "Pusat gempa berada di laut 82 km Selatan Tanggamus",
-    "potensi": "Gempa ini dirasakan untuk diteruskan pada masyarakat",
-    "kedalaman": "8 km",
-    "koordinat": "-6.20,104.83",
-    "dirasakan": "II Bandar Lampung, II Pesawaran",
-    "shakemap": "20261209190312.mmi.jpg",
-    "detectedAt": "2026-12-09T12:40:22.476Z"
   }
 ]
