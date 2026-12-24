@@ -1,5 +1,18 @@
 [
   {
+    "id": "24 Des 2026 21:37:10 WIB",
+    "tanggal": "24 Des 2026",
+    "jam": "21:37:10 WIB",
+    "magnitude": 5.6,
+    "wilayah": "114 km BaratLaut PULAUKARATUNG-SULUT",
+    "potensi": "Tidak berpotensi tsunami",
+    "kedalaman": "53 km",
+    "koordinat": "5.62,126.52",
+    "dirasakan": null,
+    "shakemap": "20261224213953.mmi.jpg",
+    "detectedAt": "2026-12-24T15:10:49.894Z"
+  },
+  {
     "id": "23 Des 2026 20:28:36 WIB",
     "tanggal": "23 Des 2026",
     "jam": "20:28:36 WIB",
@@ -180,18 +193,5 @@
     "dirasakan": "III Tanggamus",
     "shakemap": "20261210185511.mmi.jpg",
     "detectedAt": "2026-12-10T18:54:50.529Z"
-  },
-  {
-    "id": "10 Des 2026 09:56:47 WIB",
-    "tanggal": "10 Des 2026",
-    "jam": "09:56:47 WIB",
-    "magnitude": 4.6,
-    "wilayah": "Pusat gempa berada di darat 11 km timur laut Jantho, Aceh Besar",
-    "potensi": "Gempa ini dirasakan untuk diteruskan pada masyarakat",
-    "kedalaman": "12 km",
-    "koordinat": "5.30,95.69",
-    "dirasakan": "IV Banda Aceh, IV Aceh Besar, III Aceh Jaya, III Sigli, III Pidie Jaya",
-    "shakemap": "20261210095647.mmi.jpg",
-    "detectedAt": "2026-12-10T03:39:10.962Z"
   }
 ]

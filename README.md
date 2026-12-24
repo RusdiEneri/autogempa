@@ -2,7 +2,7 @@
 
 > Monitor gempa bumi real-time untuk wilayah Indonesia. Data diambil otomatis dari **BMKG** setiap 5 menit oleh GitHub Actions, lalu ditampilkan lengkap di README ini beserta peta guncangannya (shakemap).
 
-🕒 **Update otomatis terakhir:** Rabu, 23 Desember 2026 pukul 23.31.35
+🕒 **Update otomatis terakhir:** Kamis, 24 Desember 2026 pukul 22.10.49
 
 ---
 
@@ -10,18 +10,17 @@
 
 | Parameter | Detail |
 | --- | --- |
-| 📊 **Magnitudo** | M 2.9 |
-| 📍 **Wilayah** | Pusat gempa berada di darat 13 km barat Bukittinggi |
-| 🕒 **Waktu** | 23 Des 2026, 20:28:36 WIB |
-| 🧭 **Koordinat** | -0.31,100.25 |
-| 📏 **Kedalaman** | 9 km |
-| 🌊 **Potensi** | Gempa ini dirasakan untuk diteruskan pada masyarakat |
-| 📡 **Dirasakan** | II Bukittinggi |
+| 📊 **Magnitudo** | M 5.6 |
+| 📍 **Wilayah** | 114 km BaratLaut PULAUKARATUNG-SULUT |
+| 🕒 **Waktu** | 24 Des 2026, 21:37:10 WIB |
+| 🧭 **Koordinat** | 5.62,126.52 |
+| 📏 **Kedalaman** | 53 km |
+| 🌊 **Potensi** | Tidak berpotensi tsunami |
 | 🔗 **Sumber** | [BMKG — InfoGempa Realtime](https://www.bmkg.go.id/gempabumi) |
 
 ### 🗺️ Peta Guncangan (Shakemap)
 
-![Peta Guncangan (Shakemap) BMKG](https://data.bmkg.go.id/DataMKG/TEWS/20261223202836.mmi.jpg)
+![Peta Guncangan (Shakemap) BMKG](https://data.bmkg.go.id/DataMKG/TEWS/20261224213953.mmi.jpg)
 
 ---
 
@@ -29,6 +28,7 @@
 
 | Waktu | Magnitudo | Wilayah | Kedalaman | Potensi |
 | --- | --- | --- | --- | --- |
+| 24 Des 2026 21:37:10 WIB | **M 5.6** | 114 km BaratLaut PULAUKARATUNG-SULUT | 53 km | Tidak berpotensi tsunami |
 | 23 Des 2026 20:28:36 WIB | **M 2.9** | Pusat gempa berada di darat 13 km barat Bukittinggi | 9 km | Gempa ini dirasakan untuk diteruskan pada masyarakat |
 | 23 Des 2026 05:52:10 WIB | **M 3** | Pusat gempa berada di darat 5 km Barat Daya Kab. Cianjur | 9 km | Gempa ini dirasakan untuk diteruskan pada masyarakat |
 | 22 Des 2026 16:30:16 WIB | **M 5.1** | Pusat gempa berada di laut 87 km Barat Daya Tanggamus | 18 km | Gempa ini dirasakan untuk diteruskan pada masyarakat |
@@ -43,7 +43,6 @@
 | 12 Des 2026 09:05:55 WIB | **M 3.8** | Pusat gempa berada di laut 39 km utara Dompu | 10 km | Gempa ini dirasakan untuk diteruskan pada masyarakat |
 | 11 Des 2026 15:26:07 WIB | **M 3.8** | Pusat gempa berada di darat 7 km barat Bener Meriah | 3 km | Gempa ini dirasakan untuk diteruskan pada masyarakat |
 | 10 Des 2026 18:55:11 WIB | **M 3.5** | Pusat gempa berada di darat 15 km Utara Tanggamus | 2 km | Gempa ini dirasakan untuk diteruskan pada masyarakat |
-| 10 Des 2026 09:56:47 WIB | **M 4.6** | Pusat gempa berada di darat 11 km timur laut Jantho, Aceh Besar | 12 km | Gempa ini dirasakan untuk diteruskan pada masyarakat |
 
 ---
 
