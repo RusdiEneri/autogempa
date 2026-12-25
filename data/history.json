@@ -1,5 +1,18 @@
 [
   {
+    "id": "24 Des 2026 21:22:38 WIB",
+    "tanggal": "24 Des 2026",
+    "jam": "21:22:38 WIB",
+    "magnitude": 5.4,
+    "wilayah": "Pusat gempa berada di laut 99 km BaratDaya Kep-Mentawai",
+    "potensi": "Gempa ini dirasakan untuk diteruskan pada masyarakat",
+    "kedalaman": "10 km",
+    "koordinat": "-2.28,98.71",
+    "dirasakan": "III-IV Siberut Selatan",
+    "shakemap": "20261224212238.mmi.jpg",
+    "detectedAt": "2026-12-25T00:43:09.907Z"
+  },
+  {
     "id": "24 Des 2026 21:37:10 WIB",
     "tanggal": "24 Des 2026",
     "jam": "21:37:10 WIB",
@@ -180,18 +193,5 @@
     "dirasakan": "III-IV Bener Meriah, III-IV Aceh Tengah",
     "shakemap": "20261211152607.mmi.jpg",
     "detectedAt": "2026-12-11T09:31:32.235Z"
-  },
-  {
-    "id": "10 Des 2026 18:55:11 WIB",
-    "tanggal": "10 Des 2026",
-    "jam": "18:55:11 WIB",
-    "magnitude": 3.5,
-    "wilayah": "Pusat gempa berada di darat 15 km Utara Tanggamus",
-    "potensi": "Gempa ini dirasakan untuk diteruskan pada masyarakat",
-    "kedalaman": "2 km",
-    "koordinat": "-5.35,104.65",
-    "dirasakan": "III Tanggamus",
-    "shakemap": "20261210185511.mmi.jpg",
-    "detectedAt": "2026-12-10T18:54:50.529Z"
   }
 ]
