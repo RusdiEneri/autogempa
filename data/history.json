@@ -1,5 +1,18 @@
 [
   {
+    "id": "26 Des 2026 04:52:21 WIB",
+    "tanggal": "26 Des 2026",
+    "jam": "04:52:21 WIB",
+    "magnitude": 5.9,
+    "wilayah": "Pusat gempa berada di laut 104 km Barat Laut Toli-Toli",
+    "potensi": "Gempa ini dirasakan untuk diteruskan pada masyarakat",
+    "kedalaman": "10 km",
+    "koordinat": "0.97,119.82",
+    "dirasakan": "IV Toli-Toli, IV Dampelas",
+    "shakemap": "20261226045221.mmi.jpg",
+    "detectedAt": "2026-12-25T23:52:53.322Z"
+  },
+  {
     "id": "24 Des 2026 21:22:38 WIB",
     "tanggal": "24 Des 2026",
     "jam": "21:22:38 WIB",
@@ -180,18 +193,5 @@
     "dirasakan": "III Bima",
     "shakemap": "20261212090555.mmi.jpg",
     "detectedAt": "2026-12-12T02:46:42.859Z"
-  },
-  {
-    "id": "11 Des 2026 15:26:07 WIB",
-    "tanggal": "11 Des 2026",
-    "jam": "15:26:07 WIB",
-    "magnitude": 3.8,
-    "wilayah": "Pusat gempa berada di darat 7 km barat Bener Meriah",
-    "potensi": "Gempa ini dirasakan untuk diteruskan pada masyarakat",
-    "kedalaman": "3 km",
-    "koordinat": "4.72,96.80",
-    "dirasakan": "III-IV Bener Meriah, III-IV Aceh Tengah",
-    "shakemap": "20261211152607.mmi.jpg",
-    "detectedAt": "2026-12-11T09:31:32.235Z"
   }
 ]
