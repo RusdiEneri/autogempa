@@ -1,5 +1,18 @@
 [
   {
+    "id": "27 Des 2026 04:08:33 WIB",
+    "tanggal": "27 Des 2026",
+    "jam": "04:08:33 WIB",
+    "magnitude": 5.6,
+    "wilayah": "136 km TimurLaut LARANTUKA-NTT",
+    "potensi": "Tidak berpotensi tsunami",
+    "kedalaman": "679 km",
+    "koordinat": "-7.19,123.47",
+    "dirasakan": null,
+    "shakemap": "20261227041131.mmi.jpg",
+    "detectedAt": "2026-12-26T23:49:45.396Z"
+  },
+  {
     "id": "26 Des 2026 04:52:21 WIB",
     "tanggal": "26 Des 2026",
     "jam": "04:52:21 WIB",
@@ -180,18 +193,5 @@
     "dirasakan": null,
     "shakemap": "20261212182316.mmi.jpg",
     "detectedAt": "2026-12-12T17:24:07.649Z"
-  },
-  {
-    "id": "12 Des 2026 09:05:55 WIB",
-    "tanggal": "12 Des 2026",
-    "jam": "09:05:55 WIB",
-    "magnitude": 3.8,
-    "wilayah": "Pusat gempa berada di laut 39 km utara Dompu",
-    "potensi": "Gempa ini dirasakan untuk diteruskan pada masyarakat",
-    "kedalaman": "10 km",
-    "koordinat": "-8.18,118.47",
-    "dirasakan": "III Bima",
-    "shakemap": "20261212090555.mmi.jpg",
-    "detectedAt": "2026-12-12T02:46:42.859Z"
   }
 ]
