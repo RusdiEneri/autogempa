@@ -66,8 +66,17 @@ export async function downloadShakemap(gempa) {
       },
     });
 
+    const contentType = String(res.headers?.["content-type"] || "").toLowerCase();
+    const buffer = Buffer.from(res.data);
+
+    if (!contentType.startsWith("image/") || buffer.length === 0) {
+      throw new Error(
+        `Respons shakemap bukan gambar (content-type: ${contentType || "kosong"}, size: ${buffer.length})`
+      );
+    }
+
     fs.mkdirSync(ASSETS_DIR, { recursive: true });
-    fs.writeFileSync(SHAKEMAP_PATH, Buffer.from(res.data));
+    fs.writeFileSync(SHAKEMAP_PATH, buffer);
     console.log("🗺️ Shakemap disimpan ke assets/shakemap.jpg");
     return "assets/shakemap.jpg";
   } catch (err) {

@@ -18,12 +18,15 @@ async function checkGempa() {
   const shakemapExists = fs.existsSync("assets/shakemap.jpg");
 
   let readmeHasShakemap = false;
+  let readmeHasLegacyUrl = false;
   let readmeMatchesId = false;
 
   if (readmeExists) {
     try {
       const readmeContent = fs.readFileSync("README.md", "utf8");
-      readmeHasShakemap = readmeContent.includes("assets/shakemap.jpg");
+      // Cocokkan syntax gambar markdown agar tidak tertipu teks dokumentasi di bawah README
+      readmeHasShakemap = readmeContent.includes("](assets/shakemap.jpg)");
+      readmeHasLegacyUrl = readmeContent.includes("data.bmkg.go.id");
       readmeMatchesId =
         readmeContent.includes(gempa.tanggal) &&
         readmeContent.includes(gempa.jam);
@@ -34,12 +37,13 @@ async function checkGempa() {
 
   // ─── Kasus: Gempa sama dengan yang sudah tercatat ───────────────────────────
   if (gempa.id === lastId) {
-    // ✅ Self-healing:
-    // 1. README belum ada atau belum memuat data gempa aktif saat ini
-    // 2. ATAU shakemap baru tersedia di BMKG, namun file lokal belum ada / README belum memuat shakemap
+    // Self-healing:
+    // 1. README belum ada, belum memuat gempa aktif, atau masih merujuk domain lama BMKG
+    // 2. ATAU shakemap baru tersedia di BMKG, namun file lokal belum ada / belum terpasang sebagai gambar di README
     const needsReadmeRefresh =
       !readmeExists ||
       !readmeMatchesId ||
+      readmeHasLegacyUrl ||
       (Boolean(gempa.shakemap) && (!shakemapExists || !readmeHasShakemap));
 
     if (needsReadmeRefresh) {
