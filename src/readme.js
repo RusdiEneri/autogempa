@@ -1,6 +1,7 @@
 import fs from "fs";
 import path from "path";
 import axios from "axios";
+import { BMKG_HEADERS, buildShakemapUrl } from "./fetchGempa.js";
 
 const README_PATH = path.resolve("README.md");
 const ASSETS_DIR = path.resolve("assets");
@@ -52,13 +53,17 @@ export async function downloadShakemap(gempa) {
     return null;
   }
 
-  const remoteUrl = `https://data.bmkg.go.id/DataMKG/TEWS/${gempa.shakemap}`;
+  const remoteUrl = gempa.shakemapUrl || buildShakemapUrl(gempa.shakemap);
+  if (!remoteUrl) return null;
 
   try {
     const res = await axios.get(remoteUrl, {
       responseType: "arraybuffer",
       timeout: 20000,
-      headers: { "User-Agent": "Mozilla/5.0 (compatible; GempaMonitor/1.0)" },
+      headers: {
+        ...BMKG_HEADERS,
+        Accept: "image/jpeg,image/*,*/*",
+      },
     });
 
     fs.mkdirSync(ASSETS_DIR, { recursive: true });
@@ -150,7 +155,7 @@ ${historyRows}
 ## 🛠️ Cara Kerja Repository Ini
 
 - Workflow \`.github/workflows/bmkg.yml\` berjalan otomatis setiap **5 menit**.
-- \`src/index.js\` mengambil data dari \`https://data.bmkg.go.id/DataMKG/TEWS/autogempa.json\`.
+- \`src/index.js\` mengambil data dari \`https://cdn.bmkg.go.id/datagempa.json?t=<timestamp>\`.
 - Jika terdeteksi gempa **baru**:
   - \`README.md\` di-generate ulang (info detail + shakemap),
   - gambar shakemap disimpan ke \`assets/shakemap.jpg\`,

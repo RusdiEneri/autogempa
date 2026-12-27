@@ -2,8 +2,16 @@ name: BMKG Monitor
 
 on:
   schedule:
+    # Minimum cron GitHub Actions adalah 5 menit; loop di dalam job
+    # melakukan pengecekan tiap 60 detik selama jendela 5 menit.
     - cron: "*/5 * * * *"
   workflow_dispatch:
+    inputs:
+      checks:
+        description: "Jumlah pengecekan dalam 1 run (1-5, interval 60 detik)"
+        required: false
+        default: "1"
+        type: string
   push:
     paths:
       - ".github/workflows/bmkg.yml"
@@ -18,119 +26,140 @@ concurrency:
 jobs:
   run-monitor:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 7
 
     steps:
       - name: Checkout repo
         uses: actions/checkout@v4
         with:
-          fetch-depth: 0
+          ref: main
+          fetch-depth: 1
           token: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Setup Git & SSH Signing
-        run: |
-          set -euo pipefail
-
-          git config --global user.name "RusdiEneri"
-          git config --global user.email "nuruddinrusydiilham@gmail.com"
-          git config --global pull.rebase true
-
-          # Simpan Private SSH Key dari GitHub Secrets ke file
-          mkdir -p ~/.ssh
-          echo "${{ secrets.COMMIT_SIGNING_KEY }}" > ~/.ssh/commit_signing_key
-          chmod 600 ~/.ssh/commit_signing_key
-
-          # Konfigurasi Git agar menggunakan format SSH untuk commit signing
-          git config --global gpg.format ssh
-          git config --global user.signingkey ~/.ssh/commit_signing_key
-          git config --global commit.gpgsign true
-
-          # Setup remote origin untuk push
-          git remote set-url origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
-
-          git fetch origin main
-          git checkout main
-          git reset --hard origin/main
-
-      - name: Prepare data & assets directory
-        run: |
-          mkdir -p data assets
-          echo "Isi repository:"
-          ls -la
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: "20"
+          cache: "npm"
+          cache-dependency-path: package-lock.json
 
       - name: Install dependencies
         run: |
           if [ -f package-lock.json ]; then
-            npm ci
+            npm ci --prefer-offline --no-audit --no-fund
           else
-            npm install
+            npm install --no-audit --no-fund
           fi
 
-      - name: Run BMKG Monitor
+      - name: Run BMKG Monitor (cek tiap 1 menit)
         env:
           WEBHOOK_URL: ${{ secrets.WEBHOOK_URL }}
           MIN_MAGNITUDE: ${{ secrets.MIN_MAGNITUDE }}
-        run: |
-          node src/index.js
-
-      - name: Check for changes
-        id: changes
+          COMMIT_SIGNING_KEY: ${{ secrets.COMMIT_SIGNING_KEY }}
+          MAX_CHECKS: ${{ github.event_name == 'schedule' && '5' || inputs.checks || '1' }}
+          INTERVAL_SECONDS: "60"
         run: |
           set -euo pipefail
 
-          git add -A data assets 2>/dev/null || true
-          if [ -f README.md ]; then git add README.md; fi
-
-          echo "Status perubahan:"
-          git status --short
-
-          if git diff --cached --quiet; then
-            echo "changed=false" >> "$GITHUB_OUTPUT"
-            echo "✅ Tidak ada perubahan."
-          else
-            echo "changed=true" >> "$GITHUB_OUTPUT"
-            echo "📝 Ada perubahan baru (README / shakemap / data)."
-            git diff --cached --stat
+          # Clamp MAX_CHECKS ke rentang 1..5 agar selesai sebelum jadwal berikutnya
+          if ! [[ "$MAX_CHECKS" =~ ^[0-9]+$ ]] || [ "$MAX_CHECKS" -lt 1 ]; then
+            MAX_CHECKS=1
+          elif [ "$MAX_CHECKS" -gt 5 ]; then
+            MAX_CHECKS=5
           fi
 
-      - name: Commit and push changes
-        if: steps.changes.outputs.changed == 'true'
-        run: |
-          set -euo pipefail
+          git_configured=false
 
-          TIMESTAMP=$(TZ=Asia/Jakarta date +"%Y-%m-%d %H:%M:%S WIB")
-          
-          # Commit akan otomatis ter-sign karena commit.gpgsign = true
-          git commit -m "docs: update info gempa & README - $TIMESTAMP [skip ci]"
-
-          for attempt in 1 2 3 4 5; do
-            echo "Push attempt $attempt..."
-
-            # Sinkronkan branch dengan commit terbaru
-            if git pull --rebase origin main; then
-              if git push origin HEAD:main; then
-                echo "✅ Push berhasil."
-                exit 0
-              fi
-            else
-              echo "⚠️ Rebase gagal."
-              git rebase --abort || true
+          setup_git_signing() {
+            if [ "$git_configured" = true ]; then
+              return 0
             fi
 
-            echo "Push gagal, mencoba lagi dalam 10 detik..."
-            sleep 10
+            if [ -z "${COMMIT_SIGNING_KEY:-}" ]; then
+              echo "❌ Secret COMMIT_SIGNING_KEY kosong, tidak bisa membuat signed commit."
+              return 1
+            fi
+
+            git config --global user.name "RusdiEneri"
+            git config --global user.email "nuruddinrusydiilham@gmail.com"
+            git config --global pull.rebase true
+
+            mkdir -p ~/.ssh
+            printf '%s\n' "$COMMIT_SIGNING_KEY" > ~/.ssh/commit_signing_key
+            chmod 600 ~/.ssh/commit_signing_key
+
+            git config --global gpg.format ssh
+            git config --global user.signingkey ~/.ssh/commit_signing_key
+            git config --global commit.gpgsign true
+
+            git_configured=true
+          }
+
+          commit_and_push_if_changed() {
+            git add -A data assets 2>/dev/null || true
+            if [ -f README.md ]; then git add README.md; fi
+
+            if git diff --cached --quiet; then
+              echo "ℹ️ Tidak ada perubahan file."
+              return 0
+            fi
+
+            echo "📝 Ada perubahan baru (README / shakemap / data):"
+            git diff --cached --stat
+
+            setup_git_signing
+
+            local ts
+            ts=$(TZ=Asia/Jakarta date +"%Y-%m-%d %H:%M:%S WIB")
+            git commit -m "docs: update info gempa & README - $ts [skip ci]"
+
+            for attempt in 1 2 3 4 5; do
+              echo "Push attempt $attempt..."
+              if git pull --rebase origin main && git push origin HEAD:main; then
+                echo "✅ Push berhasil."
+                return 0
+              fi
+              echo "⚠️ Pull/rebase/push gagal."
+              git rebase --abort 2>/dev/null || true
+              echo "Mencoba lagi dalam 10 detik..."
+              sleep 10
+            done
+
+            echo "❌ Push gagal setelah 5 percobaan."
+            return 1
+          }
+
+          mkdir -p data assets
+          success_count=0
+
+          for ((i = 1; i <= MAX_CHECKS; i++)); do
+            start_ts=$(date +%s)
+            echo "=== Check $i/$MAX_CHECKS ($(TZ=Asia/Jakarta date +'%H:%M:%S WIB')) ==="
+
+            if node src/index.js; then
+              success_count=$((success_count + 1))
+            else
+              echo "⚠️ Check #$i gagal, lanjut ke percobaan berikutnya."
+            fi
+
+            # Commit & push langsung saat ada perubahan agar tidak menunggu loop selesai
+            commit_and_push_if_changed
+
+            if [ "$i" -lt "$MAX_CHECKS" ]; then
+              elapsed=$(( $(date +%s) - start_ts ))
+              wait_secs=$(( INTERVAL_SECONDS - elapsed ))
+              if [ "$wait_secs" -gt 0 ]; then
+                echo "⏳ Menunggu ${wait_secs} detik sebelum check berikutnya..."
+                sleep "$wait_secs"
+              fi
+            fi
           done
 
-          echo "❌ Push gagal setelah 5 percobaan."
-          exit 1
+          if [ "$success_count" -eq 0 ]; then
+            echo "❌ Semua check gagal."
+            exit 1
+          fi
 
-      - name: No changes
-        if: steps.changes.outputs.changed == 'false'
-        run: |
-          echo "✅ Tidak ada gempa baru / tidak ada perubahan file."
-          echo "Tidak membuat commit."
+      - name: Cleanup SSH signing key
+        if: always()
+        run: rm -f ~/.ssh/commit_signing_key
