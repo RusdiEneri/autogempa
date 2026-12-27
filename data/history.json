@@ -1,5 +1,18 @@
 [
   {
+    "id": "27 Des 2026 09:30:33 WIB",
+    "tanggal": "27 Des 2026",
+    "jam": "09:30:33 WIB",
+    "magnitude": 5.4,
+    "wilayah": "80 km BaratLaut PULAUKARATUNG-SULUT",
+    "potensi": "Tidak berpotensi tsunami",
+    "kedalaman": "10 km",
+    "koordinat": "5.17,126.48",
+    "dirasakan": null,
+    "shakemap": "20261227093317.mmi.jpg",
+    "detectedAt": "2026-12-27T02:54:37.752Z"
+  },
+  {
     "id": "27 Des 2026 04:08:33 WIB",
     "tanggal": "27 Des 2026",
     "jam": "04:08:33 WIB",
@@ -180,18 +193,5 @@
     "dirasakan": "III Kab. Manggarai",
     "shakemap": "20261216074727.mmi.jpg",
     "detectedAt": "2026-12-16T03:11:37.228Z"
-  },
-  {
-    "id": "12 Des 2026 18:20:37 WIB",
-    "tanggal": "12 Des 2026",
-    "jam": "18:20:37 WIB",
-    "magnitude": 5.4,
-    "wilayah": "111 km Tenggara MELONGUANE-SULUT",
-    "potensi": "Tidak berpotensi tsunami",
-    "kedalaman": "10 km",
-    "koordinat": "3.00,126.81",
-    "dirasakan": null,
-    "shakemap": "20261212182316.mmi.jpg",
-    "detectedAt": "2026-12-12T17:24:07.649Z"
   }
 ]

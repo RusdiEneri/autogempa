@@ -2,7 +2,7 @@
 
 > Monitor gempa bumi real-time untuk wilayah Indonesia. Data diambil otomatis dari **BMKG** setiap 5 menit oleh GitHub Actions, lalu ditampilkan lengkap di README ini beserta peta guncangannya (shakemap).
 
-🕒 **Update otomatis terakhir:** Minggu, 27 Desember 2026 pukul 06.49.45
+🕒 **Update otomatis terakhir:** Minggu, 27 Desember 2026 pukul 09.54.37
 
 ---
 
@@ -10,17 +10,17 @@
 
 | Parameter | Detail |
 | --- | --- |
-| 📊 **Magnitudo** | M 5.6 |
-| 📍 **Wilayah** | 136 km TimurLaut LARANTUKA-NTT |
-| 🕒 **Waktu** | 27 Des 2026, 04:08:33 WIB |
-| 🧭 **Koordinat** | -7.19,123.47 |
-| 📏 **Kedalaman** | 679 km |
+| 📊 **Magnitudo** | M 5.4 |
+| 📍 **Wilayah** | 80 km BaratLaut PULAUKARATUNG-SULUT |
+| 🕒 **Waktu** | 27 Des 2026, 09:30:33 WIB |
+| 🧭 **Koordinat** | 5.17,126.48 |
+| 📏 **Kedalaman** | 10 km |
 | 🌊 **Potensi** | Tidak berpotensi tsunami |
 | 🔗 **Sumber** | [BMKG — InfoGempa Realtime](https://www.bmkg.go.id/gempabumi) |
 
 ### 🗺️ Peta Guncangan (Shakemap)
 
-![Peta Guncangan (Shakemap) BMKG](https://data.bmkg.go.id/DataMKG/TEWS/20261227041131.mmi.jpg)
+![Peta Guncangan (Shakemap) BMKG](https://data.bmkg.go.id/DataMKG/TEWS/20261227093317.mmi.jpg)
 
 ---
 
@@ -28,6 +28,7 @@
 
 | Waktu | Magnitudo | Wilayah | Kedalaman | Potensi |
 | --- | --- | --- | --- | --- |
+| 27 Des 2026 09:30:33 WIB | **M 5.4** | 80 km BaratLaut PULAUKARATUNG-SULUT | 10 km | Tidak berpotensi tsunami |
 | 27 Des 2026 04:08:33 WIB | **M 5.6** | 136 km TimurLaut LARANTUKA-NTT | 679 km | Tidak berpotensi tsunami |
 | 26 Des 2026 04:52:21 WIB | **M 5.9** | Pusat gempa berada di laut 104 km Barat Laut Toli-Toli | 10 km | Gempa ini dirasakan untuk diteruskan pada masyarakat |
 | 24 Des 2026 21:22:38 WIB | **M 5.4** | Pusat gempa berada di laut 99 km BaratDaya Kep-Mentawai | 10 km | Gempa ini dirasakan untuk diteruskan pada masyarakat |
@@ -42,7 +43,6 @@
 | 18 Des 2026 14:06:49 WIB | **M 6.8** | Pusat gempa berada di laut 103 km barat laut Saburaijua | 98 km | Gempa ini dirasakan untuk diteruskan pada masyarakat |
 | 17 Des 2026 09:48:19 WIB | **M 2.8** | Pusat gempa berada di darat 9 km Barat Daya Kolaka Timur | 10 km | Gempa ini dirasakan untuk diteruskan pada masyarakat |
 | 16 Des 2026 07:47:27 WIB | **M 3.8** | Pusat gempa berada di laut 33 km utara Ruteng Manggarai NTT | 9 km | Gempa ini dirasakan untuk diteruskan pada masyarakat |
-| 12 Des 2026 18:20:37 WIB | **M 5.4** | 111 km Tenggara MELONGUANE-SULUT | 10 km | Tidak berpotensi tsunami |
 
 ---
 
