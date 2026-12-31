@@ -10,12 +10,47 @@ import { pushHistory, updateReadme } from "./readme.js";
 
 function writeStatus(status) {
   fs.mkdirSync(dataPath("."), { recursive: true });
-  fs.writeFileSync(dataPath("status.json"), JSON.stringify(status, null, 2));
+  const filename = dataPath("status.json");
+  const temporary = `${filename}.tmp`;
+  fs.writeFileSync(temporary, `${JSON.stringify(status, null, 2)}\n`);
+  fs.renameSync(temporary, filename);
 }
 
-export async function checkGempa({
+export async function checkGempa(options = {}) {
+  const { read = readState, now = Date.now, report = writeStatus } = options;
+  let state;
+  let status;
+  try {
+    state = read();
+    const readmeOnly =
+      options.readmeOnly ?? process.env.MONITOR_README_ONLY === "true";
+    status = await processEvents({
+      ...options,
+      state: readmeOnly ? structuredClone(state) : state,
+      ...(readmeOnly ? { write: () => {}, webhookEnabled: false } : {}),
+    });
+  } catch (error) {
+    status = {
+      checked_at: new Date(now()).toISOString(),
+      ok: false,
+      degraded: false,
+      error: state ? "Checkpoint gagal disimpan" : "Checkpoint gagal dibaca",
+      pending: state?.pending?.length ?? null,
+      last_id: state?.last_id ?? null,
+    };
+    report(status);
+    throw error;
+  }
+  const { failure, ...summary } = status;
+  report(summary);
+  console.log(JSON.stringify(summary));
+  if (failure) throw failure;
+  return summary;
+}
+
+async function processEvents({
+  state,
   fetch = fetchEvents,
-  read = readState,
   write = writeState,
   notify = sendToDiscord,
   render = updateReadme,
@@ -25,9 +60,7 @@ export async function checkGempa({
   now = Date.now,
   recoveryWindow = RECOVERY_WINDOW,
   deliveryBudgetMs = 20000,
-  report = writeStatus,
-} = {}) {
-  const state = read();
+}) {
   state.pending ||= [];
   const seen = new Set(state.seen_ids || [state.last_id].filter(Boolean));
   const previousTime =
@@ -39,6 +72,8 @@ export async function checkGempa({
         })
       : NaN);
   let failure;
+  let diagnostic = null;
+  let failedFeeds = [];
   let persistenceError;
   const persist = () => {
     try {
@@ -56,6 +91,7 @@ export async function checkGempa({
     if (!result) throw new Error("Gagal mengambil data BMKG.");
     const batch = Array.isArray(result.events) ? result.events : [result];
     degraded = Boolean(result.degraded);
+    failedFeeds = result.failedFeeds || [];
     const sorted = [
       ...new Map(batch.map((event) => [event.id, event])).values(),
     ].sort((a, b) => eventTime(a) - eventTime(b));
@@ -105,6 +141,8 @@ export async function checkGempa({
     }
   } catch (error) {
     failure = error;
+    failedFeeds = error.failedFeeds || failedFeeds;
+    diagnostic = "BMKG tidak dapat diakses";
   }
 
   if (persistenceError) throw persistenceError;
@@ -114,7 +152,16 @@ export async function checkGempa({
   if (webhookEnabled) {
     while (state.pending.length && now() < deadline) {
       const event = state.pending[0];
-      if (!(await notify(event, { budgetMs: Math.max(1, deadline - now()) }))) {
+      let delivered = false;
+      try {
+        delivered = await notify(event, {
+          budgetMs: Math.max(1, deadline - now()),
+        });
+      } catch {
+        delivered = false;
+      }
+      if (!delivered) {
+        diagnostic ||= "Webhook gagal";
         failure ||= new Error(
           "Webhook gagal; notifikasi tetap dalam antrean untuk pemeriksaan berikutnya.",
         );
@@ -128,6 +175,7 @@ export async function checkGempa({
     try {
       remember(event);
     } catch (error) {
+      diagnostic ||= "Riwayat gagal disimpan";
       failure ||= error;
     }
   }
@@ -149,10 +197,22 @@ export async function checkGempa({
         persist();
       }
     } catch (error) {
+      diagnostic ||= "README gagal diperbarui";
       failure ||= error;
     }
   }
-  const status = {
+  if (degraded) {
+    diagnostic ||= "Sebagian feed BMKG gagal";
+    failure ||= new Error(
+      "Sebagian feed BMKG gagal; data yang tersedia sudah diproses, pemulihan belum lengkap.",
+    );
+  }
+  if (webhookEnabled && state.pending.length)
+    diagnostic ||= "Antrean belum habis";
+  return {
+    failure,
+    error: diagnostic,
+    failed_feeds: failedFeeds,
     checked_at: new Date(now()).toISOString(),
     ok:
       !failure && !degraded && (!webhookEnabled || state.pending.length === 0),
@@ -161,14 +221,6 @@ export async function checkGempa({
     pending: state.pending.length,
     detected: detected.length,
   };
-  report(status);
-  console.log(JSON.stringify(status));
-  if (failure) throw failure;
-  if (degraded)
-    throw new Error(
-      "Sebagian feed BMKG gagal; data yang tersedia sudah diproses, pemulihan belum lengkap.",
-    );
-  return status;
 }
 
 if (

@@ -12,16 +12,6 @@ on:
         default: "1"
         type: choice
         options: ["1", "2", "3", "4", "5"]
-  push:
-    branches: [main]
-    paths:
-      - ".github/workflows/bmkg.yml"
-      - "src/**"
-      - "test/**"
-      - "Dockerfile"
-      - "docker-compose.yml"
-      - "package.json"
-      - "package-lock.json"
 
 permissions:
   contents: write
@@ -58,6 +48,7 @@ jobs:
           WEBHOOK_URL: ${{ vars.MONITOR_MODE != 'server' && secrets.WEBHOOK_URL || '' }}
           DATA_DIR: data
           OUTPUT_DIR: .
+          MONITOR_README_ONLY: ${{ vars.MONITOR_MODE == 'server' }}
           MIN_MAGNITUDE: ${{ secrets.MIN_MAGNITUDE }}
           COMMIT_SIGNING_KEY: ${{ secrets.COMMIT_SIGNING_KEY }}
           MAX_CHECKS: ${{ vars.MONITOR_MODE == 'server' && '1' || github.event_name == 'schedule' && '5' || inputs.checks || '1' }}
@@ -137,7 +128,9 @@ jobs:
           {
             echo "## BMKG monitor"
             echo "Pemeriksaan berhasil: $successes. Gagal: $failures."
-            echo "Interval target: 60 detik selama job aktif. Jadwal Actions dapat terlambat."
+            echo "Jadwal Actions: tiap 5 menit, waktu mulai dapat terlambat."
+            echo "Pemeriksaan per job: $MAX_CHECKS. Interval target saat job aktif: 60 detik."
+            echo "Mode README saja: $MONITOR_README_ONLY. Failover Discord memerlukan perpindahan checkpoint manual."
           } >> "$GITHUB_STEP_SUMMARY"
           if ((successes == 0 || failures > 0)); then
             echo "::error::Ada pemeriksaan gagal; periksa sumber BMKG atau webhook pada log."
@@ -152,6 +145,7 @@ jobs:
           path: |
             data/last.json
             data/history.json
+            data/status.json
           retention-days: 3
 
       - name: Cleanup SSH signing key

@@ -54,6 +54,25 @@ function harness(initial) {
   };
 }
 
+test("failed checks report a safe diagnostic status", async () => {
+  const h = harness({ last_id: a.id, pending: [] });
+  let status;
+  await assert.rejects(
+    checkGempa({
+      ...h.options,
+      fetch: async () => {
+        throw new Error("BMKG tidak dapat diakses");
+      },
+      report: (value) => {
+        status = value;
+      },
+    }),
+    /BMKG tidak dapat diakses/,
+  );
+  assert.equal(status.ok, false);
+  assert.equal(status.error, "BMKG tidak dapat diakses");
+});
+
 test("multiple events between polls are queued oldest first and not sent twice", async () => {
   const h = harness({ last_id: a.id, pending: [] });
   const fetch = async () => ({ events: [c, a, b, c], degraded: false });

@@ -176,20 +176,29 @@ export function normalizeGempa(payload) {
   return gempa;
 }
 
+const cooldowns = new WeakMap();
+
 export async function fetchGempa({
   get = axios.get,
   wait = sleep,
   now = Date.now,
   budgetMs = 20000,
 } = {}) {
+  const deniedUntil = cooldowns.get(get) ?? new Map();
+  cooldowns.set(get, deniedUntil);
   const deadline = now() + budgetMs;
-  let candidates = [...BMKG_DATA_URLS];
+  let candidates = BMKG_DATA_URLS.filter(
+    (url) => !(deniedUntil.get(url) > now()),
+  );
+  if (!candidates.length) candidates = [...BMKG_DATA_URLS];
+  const failures = new Set();
   for (let round = 0; round < 2 && candidates.length; round++) {
     const retry = [];
     let delay = 500;
     for (const url of candidates) {
       const remaining = deadline - now();
       if (remaining <= 0) break;
+      let received = false;
       try {
         const response = await get(url, {
           timeout: Math.min(6000, remaining),
@@ -197,15 +206,22 @@ export async function fetchGempa({
           headers: BMKG_HEADERS,
           maxContentLength: 1024 * 1024,
         });
+        received = true;
         const gempa = normalizeGempa(response.data);
+        deniedUntil.delete(url);
         console.log(`Sumber BMKG: ${url}`);
         return gempa;
       } catch (err) {
         const status = err.response?.status;
+        if (status === 403) deniedUntil.set(url, now() + 300000);
         console.warn(
           `Fetch BMKG ${new URL(url).host}: ${status || err.code || "payload tidak valid"}`,
         );
-        if (!status || status === 429 || status >= 500) retry.push(url);
+        failures.add(
+          status ? `HTTP ${status}` : received ? "payload" : "jaringan",
+        );
+        if (!received && (!status || status === 429 || status >= 500))
+          retry.push(url);
         if (status === 429) {
           const raw = err.response.headers?.["retry-after"];
           const seconds = Number(raw);
@@ -222,6 +238,6 @@ export async function fetchGempa({
     else break;
   }
   throw new Error(
-    "Semua sumber BMKG gagal; checkpoint tidak diubah. HTTP 403 memerlukan pemeriksaan akses BMKG, bukan retry tanpa batas.",
+    `Semua sumber BMKG gagal; checkpoint tidak diubah. ${[...failures].join(", ") || "Batas waktu habis"}.`,
   );
 }

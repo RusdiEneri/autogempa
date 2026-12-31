@@ -4,10 +4,13 @@ AutoGempa menyediakan daemon dengan target pemeriksaan 60 detik. Daemon harus be
 
 ## Pilih satu pengirim Discord
 
-- Sebelum ada server, biarkan repository variable `MONITOR_MODE` kosong. GitHub Actions tetap menjadi pengirim cadangan dengan jadwal yang bisa terlambat.
+- Sebelum ada server, biarkan repository variable `MONITOR_MODE` kosong. GitHub Actions tetap melakukan lima pemeriksaan dengan target interval 60 detik selama job berjalan. Jadwal job lima-menitan dapat terlambat, sehingga tetap ada kemungkinan jeda antarjob.
 - Saat berpindah ke server, ubah **Settings > Secrets and variables > Actions > Variables > MONITOR_MODE** menjadi `server`. Pada mode ini Actions hanya memproses data/README, satu pemeriksaan per job, tanpa mengirim Discord.
+- Workflow tidak berjalan pada `push`, sehingga perubahan kode tidak mengirim alert atau mengubah checkpoint secara tidak sengaja.
 - Tunggu job Actions yang masih mengirim Discord selesai sebelum memulai daemon. Jangan menjalankan dua server dengan webhook yang sama.
 - File lock hanya melindungi proses yang berbagi `DATA_DIR`. Dua host atau dua volume berbeda tidak mempunyai deduplikasi bersama.
+
+Status `status.json` mencatat kategori kegagalan di `error` dan sumber yang gagal di `failed_feeds`. Daemon mengutamakan sumber lain selama lima menit setelah HTTP 403. Jika semua sumber ditolak, monitor tetap mencoba pada pemeriksaan berikutnya.
 
 ## Docker Compose
 
@@ -45,6 +48,8 @@ docker compose ps
 docker compose exec autogempa npm run health
 docker compose exec autogempa cat /var/lib/autogempa/data/status.json
 ```
+
+`status.json` memuat `error` dan `failed_feeds` untuk membedakan masalah pengambilan data, antrean Discord, dan penyimpanan. Periksa log untuk kode HTTP. Pada daemon, endpoint daftar yang menolak akses dengan HTTP 403 diistirahatkan selama lima menit bila ada alternatif.
 
 Healthcheck gagal jika pemeriksaan terakhir gagal, feed hanya tersedia sebagian, antrean Discord belum habis, atau status sudah lebih tua dari tiga interval. Docker Compose tidak otomatis me-restart container hanya karena status `unhealthy`; gunakan monitoring eksternal dan periksa log. Proses daemon akan mencoba kembali pada slot berikutnya saat kegagalan jaringan biasa. `restart: unless-stopped` memulai ulang container jika proses keluar dan setelah Docker daemon kembali berjalan.
 
@@ -98,7 +103,14 @@ Antrean FIFO dikirim dengan anggaran waktu agar polling tidak menumpuk. Backlog 
 
 Daemon tidak membutuhkan kredensial GitHub dan tidak melakukan commit dari server. Hasil lokalnya berada di `OUTPUT_DIR`. Workflow Actions secara independen membaca feed BMKG dan memperbarui README/history GitHub menggunakan signed commit. Ini bukan backup identik outbox server: cadangkan volume persisten sendiri ke penyimpanan tepercaya, sebaiknya saat daemon berhenti. Artefak Actions saat gagal hanya berisi checkpoint Actions.
 
-Server dengan `MONITOR_MODE=server` yang mati tidak otomatis membuat Actions mengirim lagi. Untuk failover manual: hentikan daemon, tunggu proses benar-benar berhenti, pindahkan checkpoint terbaru ke jalur pengirim cadangan secara terkontrol, baru kosongkan `MONITOR_MODE`. Jangan mengaktifkan dua pengirim sebagai pengganti shared database.
+### Pindah kembali ke GitHub Actions
+
+Failover Discord bersifat manual. Saat `MONITOR_MODE=server`, Actions tetap memperbarui README dan riwayat, tetapi tidak mengirim Discord atau memajukan checkpoint pengiriman `data/last.json`.
+
+1. Hentikan daemon dan pastikan tidak ada proses yang masih mengirim Discord. Untuk Docker, gunakan `docker compose stop autogempa`.
+2. Ekspor `last.json` terbaru dari penyimpanan daemon. Untuk Docker, gunakan `docker compose cp autogempa:/var/lib/autogempa/data/last.json ./data/last.json` dari clone yang sudah diperbarui. Untuk PM2, salin `runtime/data/last.json`. Jangan salin `status.json` atau file lock.
+3. Commit dan pastikan checkpoint pengiriman yang baru sudah berada di `main`. Tetap gunakan `MONITOR_MODE=server` sampai tahap ini selesai. Bila checkpoint terbaru tidak tersedia, tinjau pesan Discord terakhir dan backup sebelum mengaktifkan pengirim cadangan. Checkpoint lama dapat menyebabkan gempa terkirim ulang.
+4. Pastikan secret `WEBHOOK_URL` tersedia, lalu kosongkan `MONITOR_MODE`. Jalankan **BMKG Monitor > Run workflow** dengan satu pemeriksaan untuk memverifikasi perpindahan. Jangan memulai daemon kembali sebelum menjalankan prosedur perpindahan ke server.
 
 ## Verifikasi setelah startup
 

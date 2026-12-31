@@ -33,14 +33,20 @@ export function normalizeList(payload) {
   return events;
 }
 
+const cooldowns = new WeakMap();
+
 export async function fetchEvents({
   get = axios.get,
   latest = fetchGempa,
+  now = Date.now,
 } = {}) {
+  const deniedUntil = cooldowns.get(get) ?? new Map();
+  cooldowns.set(get, deniedUntil);
   const results = await Promise.allSettled([
-    latest({ get }),
+    latest({ get, now }),
     ...LIST_FEEDS.map(async (urls) => {
-      for (const url of urls) {
+      const available = urls.filter((url) => !(deniedUntil.get(url) > now()));
+      for (const url of available.length ? available : urls) {
         try {
           const response = await get(url, {
             timeout: 5000,
@@ -48,8 +54,12 @@ export async function fetchEvents({
             maxContentLength: 1024 * 1024,
             headers: BMKG_HEADERS,
           });
-          return normalizeList(response.data);
+          const list = normalizeList(response.data);
+          deniedUntil.delete(url);
+          return list;
         } catch (error) {
+          if (error.response?.status === 403)
+            deniedUntil.set(url, now() + 300000);
           console.warn(
             `Feed daftar ${new URL(url).pathname}: ${error.response?.status || error.code || "payload gagal"}`,
           );
@@ -68,13 +78,18 @@ export async function fetchEvents({
       events.set(event.id, { ...events.get(event.id), ...event });
     }
   }
-  if (!events.size)
-    throw new Error("Semua sumber BMKG gagal; checkpoint tidak diubah.");
-  const errors = results.filter(
-    (result) => result.status === "rejected",
-  ).length;
+  const failedFeeds = ["terbaru", "m5", "dirasakan"].filter(
+    (_, index) => results[index].status === "rejected",
+  );
+  if (!events.size) {
+    throw Object.assign(
+      new Error("Semua sumber BMKG gagal; checkpoint tidak diubah."),
+      { failedFeeds },
+    );
+  }
   return {
     events: [...events.values()].sort((a, b) => eventTime(a) - eventTime(b)),
-    degraded: errors > 0,
+    degraded: failedFeeds.length > 0,
+    failedFeeds,
   };
 }
