@@ -190,6 +190,7 @@ async function processEvents({
         ? fs.readFileSync(outputPath("README.md"), "utf8")
         : "";
       if (
+        detected.length > 0 ||
         state.rendered !== JSON.stringify(newest) ||
         !readme.includes(newest.tanggal) ||
         !readme.includes(newest.jam) ||
@@ -212,7 +213,12 @@ async function processEvents({
       "Sebagian feed BMKG gagal; data yang tersedia sudah diproses, pemulihan belum lengkap.",
     );
   }
-  if (!readmeOnly && state.pending.length) diagnostic ||= "Antrean belum habis";
+  if (!readmeOnly && state.pending.length) {
+    diagnostic ||= "Antrean belum habis";
+    failure ||= new Error(
+      "Antrean belum habis; dilanjutkan pada pemeriksaan berikutnya.",
+    );
+  }
   return {
     failure,
     error: diagnostic,

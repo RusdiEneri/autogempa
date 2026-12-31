@@ -33,9 +33,11 @@
 
 **Interfaces:** Existing `checkGempa(options = {})` persists pending events before delivery and renders independently of webhook failure.
 
-- [ ] Run `npm test`; require all tests to pass, including missing-webhook, README-only isolation, and retry cases.
-- [ ] Run `actionlint .github/workflows/bmkg.yml .github/workflows/ci.yml`; require exit code zero.
-- [ ] Obtain an independent review of `origin/main..HEAD`, focused on the five failure modes above; resolve blockers with regression tests before deployment.
+- [x] Run `npm test`; require all tests to pass, including missing-webhook, README-only isolation, and retry cases.
+- [x] Run `actionlint .github/workflows/bmkg.yml .github/workflows/ci.yml`; require exit code zero.
+- [x] Obtain an independent review of `origin/main..HEAD`, focused on the five failure modes above; resolve blockers with regression tests before deployment.
+
+Review repair pass: add regression coverage for delivery-budget exhaustion, stale README-only feed responses, late history recovery, and failed-run checkpoint reconciliation. `src/index.js` now rejects unfinished delivery and renders on recovered history; `src/readme.js` retains the newest history event as the publication head. `src/checkpointGuard.js` and the workflow block sending after unconfirmed checkpoint publication. A completed publication marker permits ordinary network retries. Update `DEPLOYMENT.md` with the manual recovery procedure.
 
 ### Task 2: Promote the verified branch
 

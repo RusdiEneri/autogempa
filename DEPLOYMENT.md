@@ -99,6 +99,18 @@ Feed daftar bukan arsip seluruh gempa. Event di luar cakupan M5+/dirasakan, even
 
 Antrean FIFO dikirim dengan anggaran waktu agar polling tidak menumpuk. Backlog yang belum selesai dilanjutkan pada pemeriksaan berikutnya; kegagalan pesan pertama menahan urutan pesan selanjutnya. Pantau `pending` dan log HTTP Discord. Exactly-once tidak dijamin: timeout setelah pesan diterima atau kegagalan disk setelah konfirmasi masih bisa menghasilkan duplikasi.
 
+## Pemulihan checkpoint Actions
+
+Workflow memeriksa hasil run sebelumnya sebelum mengirim Discord. Kegagalan jaringan biasa tetap dapat dicoba lagi otomatis jika langkah **Verify checkpoint publication** membuktikan semua perubahan checkpoint sudah dipush. Jika publikasi checkpoint tidak terkonfirmasi, workflow menahan pengiriman berikutnya agar pesan yang sudah diterima Discord tidak langsung dikirim ulang dari state lama.
+
+1. Buka run gagal terakhir dan unduh artifact `bmkg-checkpoint-<run-id>` sebelum kedaluwarsa (3 hari). Jangan menjalankan ulang pengirim sebelum memeriksa state.
+2. Bandingkan `last.json` dari artifact dengan `data/last.json` pada `main`, riwayat gempa, dan pesan Discord. Pertahankan event yang belum terkirim; jangan menimpa checkpoint yang lebih baru atau mengosongkan seluruh antrean.
+3. Commit hasil rekonsiliasi ke `main`. Jika artifact tidak tersedia, verifikasi pesan Discord sebelum memutuskan event mana yang masih harus dikirim.
+4. Jalankan **BMKG Monitor > Run workflow**, pilih satu pemeriksaan, lalu isi `reconciled_run` dengan ID run gagal terakhir yang ditunjukkan guard. Input ini adalah konfirmasi operator, bukan pemulihan otomatis. Untuk percobaan ulang run yang sama, guard juga memerlukan ID run tersebut.
+5. Pastikan langkah publikasi checkpoint sukses, antrean habis, dan README memuat event terbaru. Setelah run sukses, jadwal berikutnya kembali berjalan tanpa input rekonsiliasi.
+
+GitHub cron tetap dapat tertunda atau dilewati. Keberhasilan satu run tidak membuktikan interval pemeriksaan berikutnya tepat lima menit. Actions membutuhkan secret `WEBHOOK_URL` saat menjadi pengirim Discord; secret tersebut sengaja tidak diteruskan pada `MONITOR_MODE=server`.
+
 ## README GitHub dan backup
 
 Daemon tidak membutuhkan kredensial GitHub dan tidak melakukan commit dari server. Hasil lokalnya berada di `OUTPUT_DIR`. Workflow Actions secara independen membaca feed BMKG dan memperbarui README/history GitHub menggunakan signed commit. Ini bukan backup identik outbox server: cadangkan volume persisten sendiri ke penyimpanan tepercaya, sebaiknya saat daemon berhenti. Artefak Actions saat gagal hanya berisi checkpoint Actions.

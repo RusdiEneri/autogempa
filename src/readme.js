@@ -187,8 +187,8 @@ ${historyRows}
 - **Fitur Self-Healing**: jika BMKG merilis parameter gempa lebih dulu dan gambar shakemap menyusul beberapa menit kemudian, sistem otomatis mengunduh shakemap susulan dan memperbarui \`README.md\` tanpa menduplikasi notifikasi.
 - Notifikasi **Discord** tetap dikirim jika magnitudo ≥ \`MIN_MAGNITUDE\`.
 - Antrean notifikasi berada di \`data/last.json\`. Item baru dihapus setelah Discord merespons sukses, sehingga kegagalan kirim dapat dicoba lagi pada pemeriksaan berikutnya.
-- GitHub Actions membutuhkan secrets \`WEBHOOK_URL\` (opsional), \`MIN_MAGNITUDE\` (default \`0\`), dan \`COMMIT_SIGNING_KEY\` (wajib untuk signed commit). Pastikan token workflow boleh menulis ke \`main\`.
-- Jika push checkpoint gagal, job berhenti dan menyimpan artifact checkpoint selama 3 hari. Periksa artifact dan commit remote sebelum menjalankan ulang; pengiriman Discord dan push Git tidak bisa dijadikan satu transaksi.
+- GitHub Actions membutuhkan secrets \`WEBHOOK_URL\` (wajib saat mengirim Discord), \`MIN_MAGNITUDE\` (default \`0\`), dan \`COMMIT_SIGNING_KEY\` (wajib untuk signed commit). Pastikan token workflow boleh menulis ke \`main\`.
+- Jika publikasi checkpoint tidak terkonfirmasi, workflow menahan pengiriman berikutnya. Periksa artifact checkpoint (tersedia 3 hari), commit remote, dan pesan Discord sebelum mengisi \`reconciled_run\`. Lihat [prosedur pemulihan](DEPLOYMENT.md#pemulihan-checkpoint-actions). Pengiriman Discord dan push Git tidak bisa dijadikan satu transaksi.
 - Discord tidak menyediakan jaminan exactly-once pada alur ini. Timeout setelah pesan diterima atau runner berhenti sebelum checkpoint tersimpan masih dapat menyebabkan duplikasi.
 - Jalankan \`npm ci\` lalu \`npm test\` untuk pengujian tanpa mengirim webhook produksi.
 
@@ -208,6 +208,7 @@ _README ini dibuat otomatis oleh GitHub Actions - jangan edit manual._
 
 export async function updateReadme(gempa) {
   const history = pushHistory(gempa);
+  if (eventTime(history[0]) > eventTime(gempa)) gempa = history[0];
   const imagePath = await downloadShakemap(gempa);
   const previous = fs.existsSync(README_PATH())
     ? fs.readFileSync(README_PATH(), "utf8")

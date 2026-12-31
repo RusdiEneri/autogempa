@@ -12,9 +12,15 @@ on:
         default: "1"
         type: choice
         options: ["1", "2", "3", "4", "5"]
+      reconciled_run:
+        description: "ID run gagal terakhir, hanya setelah checkpoint direkonsiliasi"
+        required: false
+        default: ""
+        type: string
 
 permissions:
   contents: write
+  actions: read
 
 concurrency:
   group: bmkg-monitor-main
@@ -43,7 +49,15 @@ jobs:
       - name: Test
         run: npm test
 
+      - name: Verify previous delivery checkpoint
+        if: vars.MONITOR_MODE != 'server'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          RECONCILED_RUN_ID: ${{ inputs.reconciled_run || '' }}
+        run: node src/checkpointGuard.js
+
       - name: Run BMKG Monitor
+        id: monitor
         env:
           WEBHOOK_URL: ${{ vars.MONITOR_MODE != 'server' && secrets.WEBHOOK_URL || '' }}
           DATA_DIR: data
@@ -132,10 +146,15 @@ jobs:
             echo "Pemeriksaan per job: $MAX_CHECKS. Interval target saat job aktif: 60 detik."
             echo "Mode README saja: $MONITOR_README_ONLY. Failover Discord memerlukan perpindahan checkpoint manual."
           } >> "$GITHUB_STEP_SUMMARY"
+          echo "checkpoint_published=true" >> "$GITHUB_OUTPUT"
           if ((successes == 0 || failures > 0)); then
             echo "::error::Ada pemeriksaan gagal; periksa sumber BMKG atau webhook pada log."
             exit 1
           fi
+
+      - name: Verify checkpoint publication
+        if: always() && steps.monitor.outputs.checkpoint_published == 'true'
+        run: echo "Semua pemeriksaan yang dijalankan sudah memublikasikan checkpoint."
 
       - name: Preserve checkpoint on failure
         if: failure()

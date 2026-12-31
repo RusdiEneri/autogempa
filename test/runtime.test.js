@@ -322,6 +322,92 @@ test("missing webhook is unhealthy before the first qualifying earthquake", asyn
   assert.equal(status.pending, 0);
 });
 
+test("delivery budget exhaustion fails while preserving the unsent queue", async () => {
+  const h = harness({ last_id: a.id, pending: [b, c] });
+  let clock = eventTime(c) + 1000;
+  const start = clock;
+  await assert.rejects(
+    checkGempa({
+      ...h.options,
+      now: () => clock,
+      deliveryBudgetMs: 10,
+      notify: async () => {
+        clock = start + 11;
+        return true;
+      },
+      fetch: async () => c,
+    }),
+    /Antrean belum habis/,
+  );
+  assert.deepEqual(h.state().pending.map((event) => event.id), [c.id]);
+});
+
+test("README-only polling never moves the published event backwards", async () => {
+  const root = path.join(os.tmpdir(), "opencode");
+  fs.mkdirSync(root, { recursive: true });
+  const dir = fs.mkdtempSync(path.join(root, "autogempa-publish-"));
+  const oldData = process.env.DATA_DIR;
+  const oldOutput = process.env.OUTPUT_DIR;
+  process.env.DATA_DIR = dir;
+  process.env.OUTPUT_DIR = dir;
+  try {
+    writeState({ last_id: a.id, pending: [] });
+    const before = fs.readFileSync(path.join(dir, "last.json"), "utf8");
+    const options = {
+      readmeOnly: true,
+      now: () => eventTime(c) + 1000,
+      report: () => {},
+    };
+    await checkGempa({ ...options, fetch: async () => c });
+    await checkGempa({ ...options, fetch: async () => b });
+    const markdown = fs.readFileSync(path.join(dir, "README.md"), "utf8");
+    assert.match(markdown, /\| 🕒 \*\*Waktu\*\* \| 31 Des 2026, 09:02:00 WIB/);
+    assert.equal(fs.readFileSync(path.join(dir, "last.json"), "utf8"), before);
+  } finally {
+    if (oldData === undefined) delete process.env.DATA_DIR;
+    else process.env.DATA_DIR = oldData;
+    if (oldOutput === undefined) delete process.env.OUTPUT_DIR;
+    else process.env.OUTPUT_DIR = oldOutput;
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("late recovery updates the README history without replacing the latest event", async () => {
+  const root = path.join(os.tmpdir(), "opencode");
+  fs.mkdirSync(root, { recursive: true });
+  const dir = fs.mkdtempSync(path.join(root, "autogempa-history-"));
+  const oldData = process.env.DATA_DIR;
+  const oldOutput = process.env.OUTPUT_DIR;
+  process.env.DATA_DIR = dir;
+  process.env.OUTPUT_DIR = dir;
+  try {
+    const options = {
+      webhookEnabled: true,
+      notify: async () => true,
+      now: () => eventTime(c) + 1000,
+      report: () => {},
+    };
+    writeState({
+      last_id: a.id,
+      last_event_time: eventTime(a),
+      scan_since: eventTime(a),
+      seen_ids: [a.id],
+      pending: [],
+    });
+    await checkGempa({ ...options, fetch: async () => c });
+    await checkGempa({ ...options, fetch: async () => ({ events: [b, c] }) });
+    const markdown = fs.readFileSync(path.join(dir, "README.md"), "utf8");
+    assert.match(markdown, /\*\*Waktu\*\* \| 31 Des 2026, 09:02:00 WIB/);
+    assert.match(markdown, /\| 31 Des 2026 09:01:00 WIB \|/);
+  } finally {
+    if (oldData === undefined) delete process.env.DATA_DIR;
+    else process.env.DATA_DIR = oldData;
+    if (oldOutput === undefined) delete process.env.OUTPUT_DIR;
+    else process.env.OUTPUT_DIR = oldOutput;
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
 test("README-only ignores the delivery queue even with an active webhook", async () => {
   const h = harness({ last_id: a.id, pending: [a] });
   const status = await checkGempa({
