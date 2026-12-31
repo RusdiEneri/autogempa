@@ -1,5 +1,25 @@
 [
   {
+    "id": "31 Des 2026 09:16:57 WIB",
+    "eventid": null,
+    "tanggal": "31 Des 2026",
+    "jam": "09:16:57 WIB",
+    "sent": "2026-12-31T02:16:57+00:00",
+    "magnitude": 6.8,
+    "wilayah": "Pusat gempa berada di laut 178 km Tenggara Trenggalek",
+    "potensi": "Gempa ini dirasakan untuk diteruskan pada masyarakat",
+    "kedalaman": "10 km",
+    "koordinat": "-9.69,111.77",
+    "lintang": "9.69 LS",
+    "bujur": "111.77 BT",
+    "subject": null,
+    "instruction": null,
+    "dirasakan": "IV Blitar, IV Malang, IV Madiun, III-IV Nganjuk, III-IV Tulungagung, III-IV Trenggalek, III-IV Pacitan, III-IV Ngawi, III-IV Jember, III Banyuwangi, III Sleman, III Bantul, III Kota Denpasar, III Kuta, III Kuta Selatan, III Kab. Gianyar, III Karangasem, II-III Wonosobo, II-III Purbalingga, II-III Cilacap, II-III Purwokerto, II-III Banjarnegara, II-III Temanggung, II-III Wonogiri",
+    "shakemap": "20261231091657.mmi.jpg",
+    "shakemapUrl": "https://cdn.bmkg.go.id/20261231091657.mmi.jpg",
+    "detectedAt": "2026-12-31T03:23:22.513Z"
+  },
+  {
     "id": "27 Des 2026 09:30:33 WIB",
     "tanggal": "27 Des 2026",
     "jam": "09:30:33 WIB",
@@ -180,18 +200,5 @@
     "dirasakan": "II - III Kolaka Timur",
     "shakemap": "20261217094819.mmi.jpg",
     "detectedAt": "2026-12-17T08:44:47.240Z"
-  },
-  {
-    "id": "16 Des 2026 07:47:27 WIB",
-    "tanggal": "16 Des 2026",
-    "jam": "07:47:27 WIB",
-    "magnitude": 3.8,
-    "wilayah": "Pusat gempa berada di laut 33 km utara Ruteng Manggarai NTT",
-    "potensi": "Gempa ini dirasakan untuk diteruskan pada masyarakat",
-    "kedalaman": "9 km",
-    "koordinat": "-8.33,120.39",
-    "dirasakan": "III Kab. Manggarai",
-    "shakemap": "20261216074727.mmi.jpg",
-    "detectedAt": "2026-12-16T03:11:37.228Z"
   }
 ]

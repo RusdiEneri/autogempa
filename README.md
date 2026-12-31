@@ -2,25 +2,26 @@
 
 > Monitor gempa bumi untuk wilayah Indonesia. Saat job GitHub Actions aktif, pemeriksaan data **BMKG** ditargetkan setiap **60 detik**. Jadwal job berjalan tiap 5 menit dan dapat terlambat karena antrean GitHub.
 
-🕒 **Update otomatis terakhir:** Minggu, 27 Desember 2026 pukul 09.54.37
+**Update otomatis terakhir:** Kamis, 31 Desember 2026 pukul 10.23.22
 
 ---
 
-## 🚨 Gempa Terkini
+## Gempa Terkini
 
 | Parameter | Detail |
 | --- | --- |
-| 📊 **Magnitudo** | M 5.4 |
-| 📍 **Wilayah** | 80 km BaratLaut PULAUKARATUNG-SULUT |
-| 🕒 **Waktu** | 27 Des 2026, 09:30:33 WIB |
-| 🧭 **Koordinat** | 5.17,126.48 |
+| 📊 **Magnitudo** | M 6.8 |
+| 📍 **Wilayah** | Pusat gempa berada di laut 178 km Tenggara Trenggalek |
+| 🕒 **Waktu** | 31 Des 2026, 09:16:57 WIB |
+| 🧭 **Koordinat** | -9.69,111.77 |
 | 📏 **Kedalaman** | 10 km |
-| 🌊 **Potensi** | Tidak berpotensi tsunami |
+| 🌊 **Potensi** | Gempa ini dirasakan untuk diteruskan pada masyarakat |
+| 📡 **Dirasakan** | IV Blitar, IV Malang, IV Madiun, III-IV Nganjuk, III-IV Tulungagung, III-IV Trenggalek, III-IV Pacitan, III-IV Ngawi, III-IV Jember, III Banyuwangi, III Sleman, III Bantul, III Kota Denpasar, III Kuta, III Kuta Selatan, III Kab. Gianyar, III Karangasem, II-III Wonosobo, II-III Purbalingga, II-III Cilacap, II-III Purwokerto, II-III Banjarnegara, II-III Temanggung, II-III Wonogiri |
 | 🔗 **Sumber** | [BMKG - InfoGempa Realtime](https://www.bmkg.go.id/gempabumi) |
 
-### 🗺️ Peta Guncangan (Shakemap)
+### Peta Guncangan (Shakemap) BMKG
 
-![Peta Guncangan (Shakemap) BMKG](https://data.bmkg.go.id/DataMKG/TEWS/20261227093317.mmi.jpg)
+![Peta Guncangan (Shakemap) BMKG](assets/shakemap.jpg)
 
 ---
 
@@ -28,6 +29,7 @@
 
 | Waktu | Magnitudo | Wilayah | Kedalaman | Potensi |
 | --- | --- | --- | --- | --- |
+| 31 Des 2026 09:16:57 WIB | **M 6.8** | Pusat gempa berada di laut 178 km Tenggara Trenggalek | 10 km | Gempa ini dirasakan untuk diteruskan pada masyarakat |
 | 27 Des 2026 09:30:33 WIB | **M 5.4** | 80 km BaratLaut PULAUKARATUNG-SULUT | 10 km | Tidak berpotensi tsunami |
 | 27 Des 2026 04:08:33 WIB | **M 5.6** | 136 km TimurLaut LARANTUKA-NTT | 679 km | Tidak berpotensi tsunami |
 | 26 Des 2026 04:52:21 WIB | **M 5.9** | Pusat gempa berada di laut 104 km Barat Laut Toli-Toli | 10 km | Gempa ini dirasakan untuk diteruskan pada masyarakat |
@@ -42,7 +44,6 @@
 | 18 Des 2026 18:39:42 WIB | **M 3.1** | Pusat gempa berada di darat 18 km selatan Bantul | 11 km | Gempa ini dirasakan untuk diteruskan pada masyarakat |
 | 18 Des 2026 14:06:49 WIB | **M 6.8** | Pusat gempa berada di laut 103 km barat laut Saburaijua | 98 km | Gempa ini dirasakan untuk diteruskan pada masyarakat |
 | 17 Des 2026 09:48:19 WIB | **M 2.8** | Pusat gempa berada di darat 9 km Barat Daya Kolaka Timur | 10 km | Gempa ini dirasakan untuk diteruskan pada masyarakat |
-| 16 Des 2026 07:47:27 WIB | **M 3.8** | Pusat gempa berada di laut 33 km utara Ruteng Manggarai NTT | 9 km | Gempa ini dirasakan untuk diteruskan pada masyarakat |
 
 ---
 
