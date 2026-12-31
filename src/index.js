@@ -27,7 +27,8 @@ export async function checkGempa(options = {}) {
     status = await processEvents({
       ...options,
       state: readmeOnly ? structuredClone(state) : state,
-      ...(readmeOnly ? { write: () => {}, webhookEnabled: false } : {}),
+      readmeOnly,
+      ...(readmeOnly ? { write: () => {} } : {}),
     });
   } catch (error) {
     status = {
@@ -56,6 +57,7 @@ async function processEvents({
   render = updateReadme,
   remember = pushHistory,
   threshold = MIN_MAGNITUDE,
+  readmeOnly,
   webhookEnabled = Boolean(WEBHOOK_URL),
   now = Date.now,
   recoveryWindow = RECOVERY_WINDOW,
@@ -112,7 +114,7 @@ async function processEvents({
         seen.add(event.id);
         detected.push(event);
         if (
-          webhookEnabled &&
+          !readmeOnly &&
           event.magnitude >= threshold &&
           !state.pending.some((item) => item.id === event.id)
         ) {
@@ -149,7 +151,10 @@ async function processEvents({
 
   // Setiap konfirmasi disimpan sebelum pesan berikutnya untuk memperkecil duplikasi saat restart.
   const deadline = now() + deliveryBudgetMs;
-  if (webhookEnabled) {
+  if (!readmeOnly && !webhookEnabled) {
+    diagnostic ||= "WEBHOOK_URL tidak diisi";
+    failure ||= new Error("WEBHOOK_URL tidak diisi");
+  } else if (!readmeOnly) {
     while (state.pending.length && now() < deadline) {
       const event = state.pending[0];
       let delivered = false;
@@ -207,15 +212,13 @@ async function processEvents({
       "Sebagian feed BMKG gagal; data yang tersedia sudah diproses, pemulihan belum lengkap.",
     );
   }
-  if (webhookEnabled && state.pending.length)
-    diagnostic ||= "Antrean belum habis";
+  if (!readmeOnly && state.pending.length) diagnostic ||= "Antrean belum habis";
   return {
     failure,
     error: diagnostic,
     failed_feeds: failedFeeds,
     checked_at: new Date(now()).toISOString(),
-    ok:
-      !failure && !degraded && (!webhookEnabled || state.pending.length === 0),
+    ok: !failure && !degraded && (readmeOnly || state.pending.length === 0),
     degraded,
     last_id: state.last_id,
     pending: state.pending.length,

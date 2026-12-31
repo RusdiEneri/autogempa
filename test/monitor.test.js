@@ -304,7 +304,18 @@ test("stale fallback data cannot rewind the last event or send an old alert", as
 test("magnitude filter and disabled webhook still update earthquake data", async () => {
   for (const overrides of [{ threshold: 7 }, { webhookEnabled: false }]) {
     const dep = dependencies();
-    await checkGempa({ ...dep.options, ...overrides });
+    const poll = checkGempa({
+      ...dep.options,
+      ...overrides,
+      readmeOnly: false,
+    });
+    if (overrides.webhookEnabled === false)
+      await assert.rejects(poll, /WEBHOOK_URL/);
+    else await poll;
+    assert.equal(
+      dep.state().pending.length,
+      overrides.webhookEnabled === false ? 1 : 0,
+    );
     assert.equal(dep.state().last_id, gempa.id);
     assert.equal(dep.notifications.length, 0);
     assert.equal(dep.renders.length, 1);

@@ -267,3 +267,70 @@ test("lock excludes another writer and custom data directory survives reopen", a
     fs.rmSync(directory, { recursive: true, force: true });
   }
 });
+
+test("missing webhook retains eligible alerts across polls and drains once on recovery", async () => {
+  const h = harness({ last_id: a.id, pending: [] });
+  const options = {
+    ...h.options,
+    readmeOnly: false,
+    threshold: 5,
+    fetch: async () => ({ events: [c, { ...a, magnitude: 4 }, b, b] }),
+  };
+  let status;
+  for (let poll = 0; poll < 2; poll++) {
+    await assert.rejects(
+      checkGempa({
+        ...options,
+        webhookEnabled: false,
+        report: (value) => {
+          status = value;
+        },
+      }),
+      /WEBHOOK_URL/,
+    );
+    assert.equal(status.ok, false);
+    assert.equal(status.pending, 2);
+    assert.deepEqual(
+      h.state().pending.map((item) => item.id),
+      [b.id, c.id],
+    );
+    assert.deepEqual(h.sent, []);
+  }
+  const restored = await checkGempa({ ...options, fetch: async () => c });
+  assert.equal(restored.ok, true);
+  assert.deepEqual(h.state().pending, []);
+  await checkGempa(options);
+  assert.deepEqual(h.sent, [b.id, c.id]);
+});
+
+test("missing webhook is unhealthy before the first qualifying earthquake", async () => {
+  const h = harness({ last_id: a.id, pending: [] });
+  let status;
+  await assert.rejects(
+    checkGempa({
+      ...h.options,
+      webhookEnabled: false,
+      readmeOnly: false,
+      fetch: async () => a,
+      report: (value) => {
+        status = value;
+      },
+    }),
+    /WEBHOOK_URL/,
+  );
+  assert.equal(status.ok, false);
+  assert.equal(status.pending, 0);
+});
+
+test("README-only ignores the delivery queue even with an active webhook", async () => {
+  const h = harness({ last_id: a.id, pending: [a] });
+  const status = await checkGempa({
+    ...h.options,
+    readmeOnly: true,
+    fetch: async () => b,
+  });
+  assert.equal(status.ok, true);
+  assert.equal(status.pending, 1);
+  assert.deepEqual(h.state(), { last_id: a.id, pending: [a] });
+  assert.deepEqual(h.sent, []);
+});
