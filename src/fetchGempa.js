@@ -1,15 +1,17 @@
 import axios from "axios";
 
 export const BMKG_CDN_BASE_URL = "https://cdn.bmkg.go.id";
-export const BMKG_DATA_URL = `${BMKG_CDN_BASE_URL}/datagempa.json`;
-
+export const BMKG_DATA_URL = "https://www.bmkg.go.id/publik/gempa";
+export const BMKG_DATA_URLS = [
+  BMKG_DATA_URL,
+  "https://data.bmkg.go.id/DataMKG/TEWS/autogempa.json",
+  `${BMKG_CDN_BASE_URL}/datagempa.json`,
+];
 export const BMKG_HEADERS = {
-  "User-Agent":
-    "Mozilla/5.0 (compatible; GempaMonitor/1.0; +https://github.com/)",
+  "User-Agent": "AutoGempa/2.0 (+https://github.com/RusdiEneri/autogempa)",
   Accept: "application/json",
-  Referer: "https://www.bmkg.go.id/",
+  "Cache-Control": "no-cache",
 };
-
 const BULAN_ID = [
   "Jan",
   "Feb",
@@ -24,177 +26,202 @@ const BULAN_ID = [
   "Nov",
   "Des",
 ];
-
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-
-function sanitizeText(value) {
+const text = (value) => {
   const cleaned = String(value ?? "").trim();
-  if (!cleaned || cleaned === "-" || cleaned.toLowerCase() === "none") {
-    return null;
-  }
-  return cleaned;
-}
+  return !cleaned || cleaned === "-" || cleaned.toLowerCase() === "none"
+    ? null
+    : cleaned;
+};
 
 export function buildShakemapUrl(shakemap) {
-  const cleaned = sanitizeText(shakemap)?.replace(/^\/+/, "");
-  if (!cleaned) return null;
-  return `${BMKG_CDN_BASE_URL}/${cleaned}`;
+  const filename = text(shakemap)?.replace(/^\/+/, "");
+  if (!filename || !/^\d{14}\.mmi\.jpg$/i.test(filename)) return null;
+  return `${BMKG_CDN_BASE_URL}/${filename}`;
 }
 
-function formatTanggal(rawDate) {
-  const cleaned = sanitizeText(rawDate);
-  if (!cleaned) return "-";
-
-  // Format datagempa.json: "27-12-26" (DD-MM-YY) atau "27-12-2026" (DD-MM-YYYY)
-  const numericMatch = cleaned.match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{2}|\d{4})$/);
-  if (numericMatch) {
-    const day = numericMatch[1].padStart(2, "0");
-    const monthIdx = Number.parseInt(numericMatch[2], 10) - 1;
-    const rawYear = Number.parseInt(numericMatch[3], 10);
-    const year = rawYear < 100 ? 2000 + rawYear : rawYear;
-    if (monthIdx >= 0 && monthIdx < 12) {
-      return `${day} ${BULAN_ID[monthIdx]} ${year}`;
-    }
-  }
-
-  // Format alternatif: "27-Des-26"
-  const textMatch = cleaned.match(
-    /^(\d{1,2})[-/\s]([A-Za-z]{3})[-/\s](\d{2}|\d{4})$/
+function formatTanggal(value) {
+  const raw = text(value);
+  const match = raw?.match(
+    /^(\d{1,2})[-/\s](\d{1,2}|[A-Za-z]{3})[-/\s](\d{2}|\d{4})$/,
   );
-  if (textMatch) {
-    const day = textMatch[1].padStart(2, "0");
-    const month =
-      textMatch[2].charAt(0).toUpperCase() +
-      textMatch[2].slice(1).toLowerCase();
-    const rawYear = Number.parseInt(textMatch[3], 10);
-    const year = rawYear < 100 ? 2000 + rawYear : rawYear;
-    return `${day} ${month} ${year}`;
-  }
-
-  return cleaned;
-}
-
-function parseSignedCoord(raw, negativeDir) {
-  const match = String(raw ?? "")
-    .trim()
-    .match(/^(-?\d+(?:\.\d+)?)\s*([A-Za-z]+)?$/);
-  if (!match) return null;
-  const num = Number.parseFloat(match[1]);
-  if (!Number.isFinite(num)) return null;
-  const dir = match[2]?.toUpperCase();
-  if (dir === negativeDir) return String(-Math.abs(num));
-  return String(num);
-}
-
-function normalizeCoordinates(info) {
-  // Format datagempa.json: point.coordinates = "longitude,latitude" (contoh: "126.48,5.17")
-  const rawPoint = sanitizeText(info.point?.coordinates);
-  if (rawPoint && rawPoint.includes(",")) {
-    const [rawLon, rawLat] = rawPoint.split(",").map((s) => s.trim());
-    const lon = Number.parseFloat(rawLon);
-    const lat = Number.parseFloat(rawLat);
-    if (Number.isFinite(lat) && Number.isFinite(lon)) {
-      return `${rawLat},${rawLon}`;
-    }
-  }
-
-  const lat = parseSignedCoord(info.latitude, "LS");
-  const lon = parseSignedCoord(info.longitude, "BB");
-  if (lat !== null && lon !== null) {
-    return `${lat},${lon}`;
-  }
-
-  return rawPoint || "-";
-}
-
-function normalizeDepth(rawDepth) {
-  const cleaned = sanitizeText(rawDepth);
-  if (!cleaned) return "-";
-  return cleaned.replace(/\bKm\b/g, "km");
-}
-
-export async function fetchGempa() {
-  const maxRetries = 3;
-
-  for (let attempt = 0; attempt <= maxRetries; attempt++) {
-    try {
-      const url = `${BMKG_DATA_URL}?t=${Date.now()}`;
-      const res = await axios.get(url, {
-        timeout: 15000,
-        headers: BMKG_HEADERS,
-      });
-
-      const payload = res.data;
-      const info = payload?.info;
-
-      if (!info) {
-        throw new Error("Data gempa BMKG (info) tidak ditemukan");
-      }
-
-      const tanggal = formatTanggal(info.date);
-      const jam = sanitizeText(info.time) || "-";
-      const validShakemap = sanitizeText(info.shakemap)?.replace(/^\/+/, "") || null;
-      const shakemapUrl = buildShakemapUrl(validShakemap);
-      const validDirasakan = sanitizeText(info.felt);
-
-      return {
-        id: `${tanggal} ${jam}`,
-        eventid: sanitizeText(info.eventid),
-        tanggal,
-        jam,
-        sent: sanitizeText(payload.sent),
-        magnitude: Number.parseFloat(info.magnitude) || 0,
-        wilayah: sanitizeText(info.area) || "-",
-        potensi: sanitizeText(info.potential) || "-",
-        kedalaman: normalizeDepth(info.depth),
-        koordinat: normalizeCoordinates(info),
-        lintang: sanitizeText(info.latitude),
-        bujur: sanitizeText(info.longitude),
-        subject: sanitizeText(info.subject),
-        instruction: sanitizeText(info.instruction),
-        dirasakan: validDirasakan,
-        shakemap: validShakemap,
-        shakemapUrl,
-      };
-    } catch (err) {
-      const status = err.response?.status;
-
-      // Retry untuk: timeout/network error (no status), 429, 5xx server error
-      const isRetryable =
-        !status || // timeout, ECONNRESET, DNS error, dll
-        status === 429 || // Rate limit
-        status >= 500; // 500, 502, 503, 504 BMKG server issues
-
-      // Jika error tidak bisa di-retry atau sudah habis percobaan → menyerah
-      if (!isRetryable || attempt === maxRetries) {
-        console.error(
-          "Gagal fetch BMKG:",
-          status || err.code || "",
-          err.message
-        );
-        return null;
-      }
-
-      // Ambil Retry-After dari BMKG jika tersedia (hanya relevan saat 429)
-      const retryAfterRaw = err.response?.headers?.["retry-after"];
-      const retryAfterSecs = Number(retryAfterRaw);
-
-      let delay;
-
-      if (!Number.isNaN(retryAfterSecs) && retryAfterSecs > 0) {
-        delay = retryAfterSecs * 1000;
-      } else {
-        // Exponential backoff: 2s → 4s → 8s
-        delay = 2000 * 2 ** attempt;
-      }
-
-      console.warn(
-        `Fetch BMKG gagal (${status || err.message}). Retry ${attempt + 1}/${maxRetries} dalam ${delay}ms...`
+  if (!match) throw new Error("Tanggal gempa tidak valid");
+  const month = /^\d+$/.test(match[2])
+    ? Number(match[2]) - 1
+    : BULAN_ID.findIndex(
+        (name) => name.toLowerCase() === match[2].toLowerCase(),
       );
-
-      await sleep(delay);
-    }
+  const year =
+    Number(match[3]) < 100 ? 2000 + Number(match[3]) : Number(match[3]);
+  const day = Number(match[1]);
+  const date = new Date(Date.UTC(year, month, day));
+  if (
+    month < 0 ||
+    month > 11 ||
+    date.getUTCDate() !== day ||
+    date.getUTCMonth() !== month
+  ) {
+    throw new Error("Tanggal gempa tidak valid");
   }
+  return `${String(day).padStart(2, "0")} ${BULAN_ID[month]} ${year}`;
+}
 
-  return null;
+function signedCoord(value, negative) {
+  const match = text(value)?.match(/^(-?\d+(?:\.\d+)?)\s*([A-Za-z]+)?$/);
+  if (!match) return NaN;
+  return match[2]?.toUpperCase() === negative
+    ? -Math.abs(Number(match[1]))
+    : Number(match[1]);
+}
+
+export function eventTime(gempa) {
+  const date = String(gempa.tanggal).match(/^(\d{2}) ([A-Za-z]{3}) (\d{4})$/);
+  const time = String(gempa.jam).match(
+    /^(\d{2}):(\d{2}):(\d{2})\s*(WIB|WITA|WIT)?$/i,
+  );
+  if (!date || !time) return NaN;
+  const month = BULAN_ID.indexOf(date[2]);
+  if (
+    month < 0 ||
+    Number(time[1]) > 23 ||
+    Number(time[2]) > 59 ||
+    Number(time[3]) > 59
+  )
+    return NaN;
+  const offset = { WIB: 7, WITA: 8, WIT: 9 }[time[4]?.toUpperCase() || "WIB"];
+  return Date.UTC(
+    Number(date[3]),
+    month,
+    Number(date[1]),
+    Number(time[1]) - offset,
+    Number(time[2]),
+    Number(time[3]),
+  );
+}
+
+export function normalizeGempa(payload) {
+  const standard = payload?.Infogempa?.gempa;
+  const info = standard || payload?.info;
+  if (!info || Array.isArray(info) || typeof info !== "object")
+    throw new Error("Payload gempa tidak dikenali");
+  const tanggal = formatTanggal(standard ? info.Tanggal : info.date);
+  let jam = text(standard ? info.Jam : info.time)?.toUpperCase();
+  if (jam && /^\d{2}:\d{2}:\d{2}$/.test(jam)) jam += " WIB";
+  const magnitudeRaw = text(standard ? info.Magnitude : info.magnitude);
+  const magnitude = Number(magnitudeRaw?.replace(",", "."));
+  const wilayah = text(standard ? info.Wilayah : info.area);
+  if (
+    !magnitudeRaw ||
+    !Number.isFinite(magnitude) ||
+    magnitude < 0 ||
+    magnitude > 10 ||
+    !wilayah
+  ) {
+    throw new Error("Parameter gempa tidak lengkap atau tidak valid");
+  }
+  let lat, lon;
+  const rawCoordinates = text(
+    standard ? info.Coordinates : info.point?.coordinates,
+  );
+  if (rawCoordinates) {
+    const parts = rawCoordinates.split(",").map((part) => part.trim());
+    if (
+      parts.length !== 2 ||
+      parts.some((part) => !/^-?\d+(?:\.\d+)?$/.test(part))
+    ) {
+      throw new Error("Koordinat gempa tidak valid");
+    }
+    // Feed publik memakai lat,lon; feed CDN memakai lon,lat.
+    if (standard) [lat, lon] = parts.map(Number);
+    else [lon, lat] = parts.map(Number);
+  } else {
+    lat = signedCoord(standard ? info.Lintang : info.latitude, "LS");
+    lon = signedCoord(standard ? info.Bujur : info.longitude, "BB");
+  }
+  if (
+    !Number.isFinite(lat) ||
+    !Number.isFinite(lon) ||
+    Math.abs(lat) > 90 ||
+    Math.abs(lon) > 180
+  ) {
+    throw new Error("Koordinat gempa tidak valid");
+  }
+  const shakemap =
+    text(standard ? info.Shakemap : info.shakemap)?.replace(/^\/+/, "") || null;
+  const shakemapUrl = buildShakemapUrl(shakemap);
+  const gempa = {
+    id: `${tanggal} ${jam}`,
+    eventid: text(info.eventid),
+    tanggal,
+    jam,
+    sent: text(standard ? info.DateTime : payload.sent),
+    magnitude,
+    wilayah,
+    potensi: text(standard ? info.Potensi : info.potential) || "-",
+    kedalaman: (text(standard ? info.Kedalaman : info.depth) || "-").replace(
+      /\bKm\b/g,
+      "km",
+    ),
+    koordinat: `${lat},${lon}`,
+    lintang: text(standard ? info.Lintang : info.latitude),
+    bujur: text(standard ? info.Bujur : info.longitude),
+    subject: text(info.subject),
+    instruction: text(info.instruction),
+    dirasakan: text(standard ? info.Dirasakan : info.felt),
+    shakemap: shakemapUrl ? shakemap : null,
+    shakemapUrl,
+  };
+  if (!Number.isFinite(eventTime(gempa)))
+    throw new Error("Waktu gempa tidak valid");
+  return gempa;
+}
+
+export async function fetchGempa({
+  get = axios.get,
+  wait = sleep,
+  now = Date.now,
+  budgetMs = 20000,
+} = {}) {
+  const deadline = now() + budgetMs;
+  let candidates = [...BMKG_DATA_URLS];
+  for (let round = 0; round < 2 && candidates.length; round++) {
+    const retry = [];
+    let delay = 500;
+    for (const url of candidates) {
+      const remaining = deadline - now();
+      if (remaining <= 0) break;
+      try {
+        const response = await get(url, {
+          timeout: Math.min(6000, remaining),
+          signal: AbortSignal.timeout(remaining),
+          headers: BMKG_HEADERS,
+          maxContentLength: 1024 * 1024,
+        });
+        const gempa = normalizeGempa(response.data);
+        console.log(`Sumber BMKG: ${url}`);
+        return gempa;
+      } catch (err) {
+        const status = err.response?.status;
+        console.warn(
+          `Fetch BMKG ${new URL(url).host}: ${status || err.code || "payload tidak valid"}`,
+        );
+        if (!status || status === 429 || status >= 500) retry.push(url);
+        if (status === 429) {
+          const raw = err.response.headers?.["retry-after"];
+          const seconds = Number(raw);
+          const retryMs = Number.isFinite(seconds)
+            ? seconds * 1000
+            : Date.parse(raw) - now();
+          delay = Math.max(delay, Number.isFinite(retryMs) ? retryMs : 1000);
+        }
+      }
+    }
+    candidates = retry;
+    if (round === 0 && candidates.length && delay < deadline - now())
+      await wait(delay);
+    else break;
+  }
+  throw new Error(
+    "Semua sumber BMKG gagal; checkpoint tidak diubah. HTTP 403 memerlukan pemeriksaan akses BMKG, bukan retry tanpa batas.",
+  );
 }

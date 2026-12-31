@@ -1,102 +1,113 @@
-import fs from "fs";
-import { MIN_MAGNITUDE } from "./config.js";
-import { fetchGempa } from "./fetchGempa.js";
-import { readLast, writeLast } from "./storage.js";
+import fs from "node:fs";
+import { pathToFileURL } from "node:url";
+import { MIN_MAGNITUDE, WEBHOOK_URL } from "./config.js";
+import { eventTime, fetchGempa } from "./fetchGempa.js";
+import { readState, writeState } from "./storage.js";
 import { sendToDiscord } from "./notifier.js";
 import { updateReadme } from "./readme.js";
 
-async function checkGempa() {
-  const gempa = await fetchGempa();
-
-  if (!gempa) {
-    console.log("Gagal mengambil data BMKG.");
-    return;
-  }
-
-  const lastId = readLast();
-  const readmeExists = fs.existsSync("README.md");
-  const shakemapExists = fs.existsSync("assets/shakemap.jpg");
-
-  let readmeHasShakemap = false;
-  let readmeHasLegacyUrl = false;
-  let readmeMatchesId = false;
-
-  if (readmeExists) {
-    try {
-      const readmeContent = fs.readFileSync("README.md", "utf8");
-      // Cocokkan syntax gambar markdown agar tidak tertipu teks dokumentasi di bawah README
-      readmeHasShakemap = readmeContent.includes("](assets/shakemap.jpg)");
-      readmeHasLegacyUrl = readmeContent.includes("data.bmkg.go.id");
-      readmeMatchesId =
-        readmeContent.includes(gempa.tanggal) &&
-        readmeContent.includes(gempa.jam);
-    } catch {
-      readmeMatchesId = false;
-    }
-  }
-
-  // ─── Kasus: Gempa sama dengan yang sudah tercatat ───────────────────────────
-  if (gempa.id === lastId) {
-    // Self-healing:
-    // 1. README belum ada, belum memuat gempa aktif, atau masih merujuk domain lama BMKG
-    // 2. ATAU shakemap baru tersedia di BMKG, namun file lokal belum ada / belum terpasang sebagai gambar di README
-    const needsReadmeRefresh =
-      !readmeExists ||
-      !readmeMatchesId ||
-      readmeHasLegacyUrl ||
-      (Boolean(gempa.shakemap) && (!shakemapExists || !readmeHasShakemap));
-
-    if (needsReadmeRefresh) {
-      console.log(
-        "Gempa sama, namun README/shakemap perlu diperbarui (self-healing)."
-      );
-      try {
-        await updateReadme(gempa);
-      } catch (err) {
-        console.error("Gagal update README (self-healing):", err.message);
-      }
-      return;
-    }
-
-    console.log("Tidak ada gempa baru.");
-    return;
-  }
-
-  // ─── Kasus: Gempa BARU terdeteksi ──────────────────────────────────────────
-
-  // 1. Perbarui README, riwayat, dan unduh shakemap
+export async function checkGempa({
+  fetch = fetchGempa,
+  read = readState,
+  write = writeState,
+  notify = sendToDiscord,
+  render = updateReadme,
+  threshold = MIN_MAGNITUDE,
+  webhookEnabled = Boolean(WEBHOOK_URL),
+} = {}) {
+  const state = read();
+  let failure;
+  let gempa;
   try {
-    await updateReadme(gempa);
+    gempa = await fetch();
+    if (!gempa) throw new Error("Gagal mengambil data BMKG.");
   } catch (err) {
-    console.error("Gagal update README (monitor tetap lanjut):", err.message);
+    failure = err;
   }
 
-  // 2. Catat ID gempa baru sebelum mengirim notifikasi
-  //    (mencegah notif duplikat jika proses terhenti di tengah jalan)
-  writeLast(gempa.id);
-
-  // 3. Kirim notifikasi Discord jika magnitude memenuhi threshold
-  if (gempa.magnitude < MIN_MAGNITUDE) {
-    console.log(
-      `Gempa M${gempa.magnitude} di bawah threshold ${MIN_MAGNITUDE}, notifikasi Discord dilewati.`
-    );
-    return;
+  if (gempa) {
+    const previousTime =
+      state.last_event_time ??
+      (state.last_id
+        ? eventTime({
+            tanggal: state.last_id.split(" ").slice(0, 3).join(" "),
+            jam: state.last_id.split(" ").slice(3).join(" "),
+          })
+        : NaN);
+    const stale =
+      gempa.id !== state.last_id &&
+      Number.isFinite(previousTime) &&
+      eventTime(gempa) <= previousTime;
+    if (stale) {
+      console.warn(
+        "Sumber BMKG mengembalikan gempa lebih lama; checkpoint dipertahankan.",
+      );
+    } else if (gempa.id !== state.last_id) {
+      state.last_id = gempa.id;
+      state.last_event_time = eventTime(gempa);
+      if (
+        webhookEnabled &&
+        gempa.magnitude >= threshold &&
+        !state.pending.some((item) => item.id === gempa.id)
+      ) {
+        state.pending.push(gempa);
+      }
+      write(state);
+      console.log(`Gempa baru: M${gempa.magnitude} - ${gempa.wilayah}`);
+    }
+    if (stale) gempa = null;
   }
 
-  await sendToDiscord(gempa);
+  // Antrean disimpan sebelum pengiriman, lalu dihapus hanya setelah Discord mengonfirmasi.
+  if (webhookEnabled && state.pending.length) {
+    const pending = state.pending[0];
+    if (await notify(pending)) {
+      state.pending.shift();
+      write(state);
+    } else {
+      failure ||= new Error(
+        "Webhook gagal; notifikasi tetap dalam antrean untuk pemeriksaan berikutnya.",
+      );
+    }
+  }
 
-  console.log(
-    `✅ Notifikasi terkirim: M${gempa.magnitude} - ${gempa.wilayah}`
-  );
+  // Notifikasi tidak menunggu unduhan shakemap.
+  if (gempa) {
+    try {
+      const readme = fs.existsSync("README.md")
+        ? fs.readFileSync("README.md", "utf8")
+        : "";
+      const needsRender =
+        state.rendered !== JSON.stringify(gempa) ||
+        !readme.includes(gempa.tanggal) ||
+        !readme.includes(gempa.jam) ||
+        (Boolean(gempa.shakemap) &&
+          (!fs.existsSync("assets/shakemap.jpg") ||
+            !readme.includes("](assets/shakemap.jpg)")));
+      if (needsRender) {
+        await render(gempa);
+        state.rendered = JSON.stringify(gempa);
+        write(state);
+      } else {
+        console.log("Tidak ada perubahan gempa.");
+      }
+    } catch (err) {
+      failure ||= err;
+    }
+  }
+  if (failure) throw failure;
 }
 
-console.log("BMKG Monitor started...");
-
-try {
-  await checkGempa();
-  console.log("BMKG Monitor finished.");
-  process.exit(0);
-} catch (err) {
-  console.error("Fatal error:", err);
-  process.exit(1);
+if (
+  process.argv[1] &&
+  import.meta.url === pathToFileURL(process.argv[1]).href
+) {
+  console.log("BMKG Monitor started...");
+  try {
+    await checkGempa();
+    console.log("BMKG Monitor finished.");
+  } catch (err) {
+    console.error("Monitor gagal:", err.message);
+    process.exitCode = 1;
+  }
 }

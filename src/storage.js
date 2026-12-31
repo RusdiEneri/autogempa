@@ -1,24 +1,38 @@
-import fs from "fs";
-import path from "path";
+import fs from "node:fs";
+import path from "node:path";
 
-const DATA_PATH = path.resolve("data/last.json");
+export function readState() {
+  const filename = path.resolve("data/last.json");
+  if (!fs.existsSync(filename)) return { last_id: null, pending: [] };
+  const state = JSON.parse(fs.readFileSync(filename, "utf8"));
+  if (
+    !state ||
+    typeof state !== "object" ||
+    Array.isArray(state) ||
+    (state.last_id !== undefined &&
+      state.last_id !== null &&
+      typeof state.last_id !== "string") ||
+    (state.pending !== undefined && !Array.isArray(state.pending))
+  ) {
+    throw new Error(
+      "Checkpoint tidak valid; hentikan agar notifikasi lama tidak terkirim ulang.",
+    );
+  }
+  return { ...state, pending: state.pending || [] };
+}
+
+export function writeState(state) {
+  const filename = path.resolve("data/last.json");
+  fs.mkdirSync(path.dirname(filename), { recursive: true });
+  const temporary = `${filename}.tmp`;
+  fs.writeFileSync(temporary, `${JSON.stringify(state, null, 2)}\n`);
+  fs.renameSync(temporary, filename);
+}
 
 export function readLast() {
-  try {
-    if (!fs.existsSync(DATA_PATH)) return null;
-    const raw = fs.readFileSync(DATA_PATH, "utf8").trim();
-    // ✅ Guard: file kosong atau terpotong saat penulisan sebelumnya
-    if (!raw) return null;
-    const data = JSON.parse(raw);
-    return data?.last_id || null;
-  } catch (err) {
-    console.warn("Gagal membaca last.json, dianggap belum ada data:", err.message);
-    return null;
-  }
+  return readState().last_id;
 }
 
 export function writeLast(id) {
-  // ✅ Pastikan folder data/ selalu ada sebelum menulis
-  fs.mkdirSync(path.dirname(DATA_PATH), { recursive: true });
-  fs.writeFileSync(DATA_PATH, JSON.stringify({ last_id: id }, null, 2));
+  writeState({ ...readState(), last_id: id });
 }

@@ -1,6 +1,6 @@
-# 🌍 AutoGempa — Informasi Gempa Terkini Indonesia
+# 🌍 AutoGempa - Informasi Gempa Terkini Indonesia
 
-> Monitor gempa bumi real-time untuk wilayah Indonesia. Data diambil otomatis dari **BMKG** setiap 5 menit oleh GitHub Actions, lalu ditampilkan lengkap di README ini beserta peta guncangannya (shakemap).
+> Monitor gempa bumi untuk wilayah Indonesia. Saat job GitHub Actions aktif, pemeriksaan data **BMKG** ditargetkan setiap **60 detik**. Jadwal job berjalan tiap 5 menit dan dapat terlambat karena antrean GitHub.
 
 🕒 **Update otomatis terakhir:** Minggu, 27 Desember 2026 pukul 09.54.37
 
@@ -16,7 +16,7 @@
 | 🧭 **Koordinat** | 5.17,126.48 |
 | 📏 **Kedalaman** | 10 km |
 | 🌊 **Potensi** | Tidak berpotensi tsunami |
-| 🔗 **Sumber** | [BMKG — InfoGempa Realtime](https://www.bmkg.go.id/gempabumi) |
+| 🔗 **Sumber** | [BMKG - InfoGempa Realtime](https://www.bmkg.go.id/gempabumi) |
 
 ### 🗺️ Peta Guncangan (Shakemap)
 
@@ -48,8 +48,10 @@
 
 ## 🛠️ Cara Kerja Repository Ini
 
-- Workflow `.github/workflows/bmkg.yml` berjalan otomatis setiap **5 menit**.
-- `src/index.js` mengambil data dari `https://data.bmkg.go.id/DataMKG/TEWS/autogempa.json`.
+- Workflow `.github/workflows/bmkg.yml` dijadwalkan tiap **5 menit** dan melakukan hingga 5 pemeriksaan dengan interval target **60 detik**.
+- Sumber utama: `https://www.bmkg.go.id/publik/gempa`, sesuai [dokumentasi BMKG](https://www.bmkg.go.id/data/gempabumi). Jika gagal, monitor mencoba endpoint resmi lama dan CDN dengan batas waktu total.
+- HTTP 403 tidak diulang terus-menerus. Jika semua sumber gagal, pemeriksaan keluar dengan status gagal tanpa mengganti checkpoint gempa.
+- Jadwal GitHub Actions bukan layanan real-time: job dapat tertunda atau dilewati. Untuk interval 60 detik sepanjang waktu, gunakan proses di server yang selalu aktif; loop di Actions hanya berlaku selama job berjalan.
 - Jika terdeteksi gempa **baru**:
   - `README.md` di-generate ulang (info detail + shakemap),
   - gambar shakemap disimpan ke `assets/shakemap.jpg`,
@@ -58,6 +60,11 @@
   - semua di-commit & push otomatis ke branch `main`.
 - **Fitur Self-Healing**: jika BMKG merilis parameter gempa lebih dulu dan gambar shakemap menyusul beberapa menit kemudian, sistem otomatis mengunduh shakemap susulan dan memperbarui `README.md` tanpa menduplikasi notifikasi.
 - Notifikasi **Discord** tetap dikirim jika magnitudo ≥ `MIN_MAGNITUDE`.
+- Antrean notifikasi berada di `data/last.json`. Item baru dihapus setelah Discord merespons sukses, sehingga kegagalan kirim dapat dicoba lagi pada pemeriksaan berikutnya.
+- GitHub Actions membutuhkan secrets `WEBHOOK_URL` (opsional), `MIN_MAGNITUDE` (default `0`), dan `COMMIT_SIGNING_KEY` (wajib untuk signed commit). Pastikan token workflow boleh menulis ke `main`.
+- Jika push checkpoint gagal, job berhenti dan menyimpan artifact checkpoint selama 3 hari. Periksa artifact dan commit remote sebelum menjalankan ulang; pengiriman Discord dan push Git tidak bisa dijadikan satu transaksi.
+- Discord tidak menyediakan jaminan exactly-once pada alur ini. Timeout setelah pesan diterima atau runner berhenti sebelum checkpoint tersimpan masih dapat menyebabkan duplikasi.
+- Jalankan `npm ci` lalu `npm test` untuk pengujian tanpa mengirim webhook produksi.
 
 ---
 
@@ -65,6 +72,6 @@
 
 Dibuat dengan ❤️ oleh [RusdiEneri](https://github.com/RusdiEneri) • Sumber data: [BMKG](https://www.bmkg.go.id/)
 
-_README ini dibuat otomatis oleh GitHub Actions — jangan edit manual._
+_README ini dibuat otomatis oleh GitHub Actions - jangan edit manual._
 
 </div>

@@ -184,7 +184,7 @@ function getAlertProfile(gempa) {
       "🫠 Bumi Goyang Tipis • M {mag}",
     ],
     leadIns: [
-      "Guncangannya ringan sih, tapi lumayan bikin mikir \"tadi truk lewat apa gempa ya?\" 🤔",
+      'Guncangannya ringan sih, tapi lumayan bikin mikir "tadi truk lewat apa gempa ya?" 🤔',
       "Stay chill tapi tetap aware! Info resmi BMKG udah masuk di bawah ini.",
       "Cuma update biar nggak kudet — kalau deket titik pusat mungkin sempet kerasa dikit.",
     ],
@@ -307,32 +307,52 @@ export function buildDiscordPayload(gempa) {
   };
 }
 
-export async function sendToDiscord(gempa) {
-  // Tidak ada webhook yang dikonfigurasi → skip diam-diam
-  if (!WEBHOOK_URL) return false;
-
+export async function sendToDiscord(
+  gempa,
+  { url = WEBHOOK_URL, post = axios.post, now = Date.now, wait = sleep } = {},
+) {
+  if (!url) return false;
   const payload = buildDiscordPayload(gempa);
+  const target = new URL(url);
+  target.searchParams.set("wait", "true");
 
-  const maxRetries = 3;
-  for (let attempt = 0; attempt < maxRetries; attempt++) {
+  // Timeout bisa terjadi setelah pesan diterima; retry langsung hanya untuk 429.
+  const deadline = now() + 20000;
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const remaining = deadline - now();
+    if (remaining <= 0) return false;
     try {
-      await axios.post(WEBHOOK_URL, payload, { timeout: 15000 });
+      await post(target.toString(), payload, {
+        timeout: Math.min(8000, remaining),
+        signal: AbortSignal.timeout(remaining),
+      });
       console.log("Notifikasi terkirim ke Discord.");
       return true;
     } catch (err) {
-      if (err.response?.status === 429 && attempt < maxRetries - 1) {
-        const retryAfter =
-          Number(err.response.headers?.["retry-after"]) ||
-          Number(err.response.data?.retry_after) ||
-          2;
-        console.warn(`⏳ Discord rate-limit. Menunggu ${retryAfter} detik...`);
-        await sleep((retryAfter + 0.5) * 1000);
+      if (err.response?.status === 429 && attempt === 0) {
+        const raw = err.response.headers?.["retry-after"];
+        const seconds = Number(raw);
+        const headerMs =
+          Number.isFinite(seconds) && seconds > 0
+            ? seconds * 1000
+            : Date.parse(raw) - now();
+        const bodyMs = Number(err.response.data?.retry_after) * 1000;
+        const delayMs = Math.max(500, headerMs || bodyMs || 2000) + 250;
+        if (!Number.isFinite(delayMs) || delayMs >= deadline - now()) {
+          console.warn(
+            "Discord masih rate-limit; antrean dicoba pada pemeriksaan berikutnya.",
+          );
+          return false;
+        }
+        await wait(delayMs);
         continue;
       }
-      console.error("Gagal kirim webhook:", err.message);
+      console.error(
+        "Gagal kirim webhook:",
+        err.response?.status || err.code || "network error",
+      );
       return false;
     }
   }
-
   return false;
 }

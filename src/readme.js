@@ -3,10 +3,10 @@ import path from "path";
 import axios from "axios";
 import { BMKG_HEADERS, buildShakemapUrl } from "./fetchGempa.js";
 
-const README_PATH = path.resolve("README.md");
-const ASSETS_DIR = path.resolve("assets");
+const README_PATH = "README.md";
+const ASSETS_DIR = "assets";
 const SHAKEMAP_PATH = path.join(ASSETS_DIR, "shakemap.jpg");
-const HISTORY_PATH = path.resolve("data/history.json");
+const HISTORY_PATH = path.join("data", "history.json");
 const MAX_HISTORY = 15;
 
 /* ================= RIWAYAT GEMPA ================= */
@@ -36,7 +36,8 @@ export function pushHistory(gempa) {
   const filtered = history.filter((h) => h.id !== gempa.id);
   filtered.unshift({ ...gempa, detectedAt });
   const trimmed = filtered.slice(0, MAX_HISTORY);
-  writeHistory(trimmed);
+  if (JSON.stringify(trimmed) !== JSON.stringify(history))
+    writeHistory(trimmed);
   return trimmed;
 }
 
@@ -59,19 +60,23 @@ export async function downloadShakemap(gempa) {
   try {
     const res = await axios.get(remoteUrl, {
       responseType: "arraybuffer",
-      timeout: 20000,
+      timeout: 5000,
+      signal: AbortSignal.timeout(5000),
+      maxContentLength: 5 * 1024 * 1024,
       headers: {
         ...BMKG_HEADERS,
         Accept: "image/jpeg,image/*,*/*",
       },
     });
 
-    const contentType = String(res.headers?.["content-type"] || "").toLowerCase();
+    const contentType = String(
+      res.headers?.["content-type"] || "",
+    ).toLowerCase();
     const buffer = Buffer.from(res.data);
 
     if (!contentType.startsWith("image/") || buffer.length === 0) {
       throw new Error(
-        `Respons shakemap bukan gambar (content-type: ${contentType || "kosong"}, size: ${buffer.length})`
+        `Respons shakemap bukan gambar (content-type: ${contentType || "kosong"}, size: ${buffer.length})`,
       );
     }
 
@@ -93,7 +98,8 @@ export async function downloadShakemap(gempa) {
       return null;
     }
 
-    // Error jaringan / timeout → fallback hotlink ke BMKG
+    // File lokal lama tidak boleh digunakan untuk kejadian gempa yang berbeda.
+    if (fs.existsSync(SHAKEMAP_PATH)) fs.unlinkSync(SHAKEMAP_PATH);
     return remoteUrl;
   }
 }
@@ -123,19 +129,19 @@ export function buildReadme(gempa, history, imagePath) {
   const historyRows = history
     .map(
       (g) =>
-        `| ${escapeMd(g.tanggal)} ${escapeMd(g.jam)} | **M ${g.magnitude}** | ${escapeMd(g.wilayah)} | ${escapeMd(g.kedalaman)} | ${escapeMd(g.potensi)} |`
+        `| ${escapeMd(g.tanggal)} ${escapeMd(g.jam)} | **M ${g.magnitude}** | ${escapeMd(g.wilayah)} | ${escapeMd(g.kedalaman)} | ${escapeMd(g.potensi)} |`,
     )
     .join("\n");
 
-  return `# 🌍 AutoGempa — Informasi Gempa Terkini Indonesia
+  return `# 🌍 AutoGempa - Informasi Gempa Terkini Indonesia
 
-> Monitor gempa bumi real-time untuk wilayah Indonesia. Data diambil otomatis dari **BMKG** setiap 5 menit oleh GitHub Actions, lalu ditampilkan lengkap di README ini beserta peta guncangannya (shakemap).
+> Monitor gempa bumi untuk wilayah Indonesia. Saat job GitHub Actions aktif, pemeriksaan data **BMKG** ditargetkan setiap **60 detik**. Jadwal job berjalan tiap 5 menit dan dapat terlambat karena antrean GitHub.
 
-🕒 **Update otomatis terakhir:** ${nowWIB}
+**Update otomatis terakhir:** ${nowWIB}
 
 ---
 
-## 🚨 Gempa Terkini
+## Gempa Terkini
 
 | Parameter | Detail |
 | --- | --- |
@@ -145,9 +151,9 @@ export function buildReadme(gempa, history, imagePath) {
 | 🧭 **Koordinat** | ${escapeMd(gempa.koordinat)} |
 | 📏 **Kedalaman** | ${escapeMd(gempa.kedalaman)} |
 | 🌊 **Potensi** | ${escapeMd(gempa.potensi)} |
-${dirasakanRow}| 🔗 **Sumber** | [BMKG — InfoGempa Realtime](https://www.bmkg.go.id/gempabumi) |
+${dirasakanRow}| 🔗 **Sumber** | [BMKG - InfoGempa Realtime](https://www.bmkg.go.id/gempabumi) |
 
-### 🗺️ Peta Guncangan (Shakemap)
+### Peta Guncangan (Shakemap) BMKG
 
 ${imageMd}
 
@@ -163,8 +169,10 @@ ${historyRows}
 
 ## 🛠️ Cara Kerja Repository Ini
 
-- Workflow \`.github/workflows/bmkg.yml\` berjalan otomatis setiap **5 menit**.
-- \`src/index.js\` mengambil data dari \`https://cdn.bmkg.go.id/datagempa.json?t=<timestamp>\`.
+- Workflow \`.github/workflows/bmkg.yml\` dijadwalkan tiap **5 menit** dan melakukan hingga 5 pemeriksaan dengan interval target **60 detik**.
+- Sumber utama: \`https://www.bmkg.go.id/publik/gempa\`, sesuai [dokumentasi BMKG](https://www.bmkg.go.id/data/gempabumi). Jika gagal, monitor mencoba endpoint resmi lama dan CDN dengan batas waktu total.
+- HTTP 403 tidak diulang terus-menerus. Jika semua sumber gagal, pemeriksaan keluar dengan status gagal tanpa mengganti checkpoint gempa.
+- Jadwal GitHub Actions bukan layanan real-time: job dapat tertunda atau dilewati. Untuk interval 60 detik sepanjang waktu, gunakan proses di server yang selalu aktif; loop di Actions hanya berlaku selama job berjalan.
 - Jika terdeteksi gempa **baru**:
   - \`README.md\` di-generate ulang (info detail + shakemap),
   - gambar shakemap disimpan ke \`assets/shakemap.jpg\`,
@@ -173,6 +181,11 @@ ${historyRows}
   - semua di-commit & push otomatis ke branch \`main\`.
 - **Fitur Self-Healing**: jika BMKG merilis parameter gempa lebih dulu dan gambar shakemap menyusul beberapa menit kemudian, sistem otomatis mengunduh shakemap susulan dan memperbarui \`README.md\` tanpa menduplikasi notifikasi.
 - Notifikasi **Discord** tetap dikirim jika magnitudo ≥ \`MIN_MAGNITUDE\`.
+- Antrean notifikasi berada di \`data/last.json\`. Item baru dihapus setelah Discord merespons sukses, sehingga kegagalan kirim dapat dicoba lagi pada pemeriksaan berikutnya.
+- GitHub Actions membutuhkan secrets \`WEBHOOK_URL\` (opsional), \`MIN_MAGNITUDE\` (default \`0\`), dan \`COMMIT_SIGNING_KEY\` (wajib untuk signed commit). Pastikan token workflow boleh menulis ke \`main\`.
+- Jika push checkpoint gagal, job berhenti dan menyimpan artifact checkpoint selama 3 hari. Periksa artifact dan commit remote sebelum menjalankan ulang; pengiriman Discord dan push Git tidak bisa dijadikan satu transaksi.
+- Discord tidak menyediakan jaminan exactly-once pada alur ini. Timeout setelah pesan diterima atau runner berhenti sebelum checkpoint tersimpan masih dapat menyebabkan duplikasi.
+- Jalankan \`npm ci\` lalu \`npm test\` untuk pengujian tanpa mengirim webhook produksi.
 
 ---
 
@@ -180,7 +193,7 @@ ${historyRows}
 
 Dibuat dengan ❤️ oleh [RusdiEneri](https://github.com/RusdiEneri) • Sumber data: [BMKG](https://www.bmkg.go.id/)
 
-_README ini dibuat otomatis oleh GitHub Actions — jangan edit manual._
+_README ini dibuat otomatis oleh GitHub Actions - jangan edit manual._
 
 </div>
 `;
@@ -191,7 +204,18 @@ _README ini dibuat otomatis oleh GitHub Actions — jangan edit manual._
 export async function updateReadme(gempa) {
   const history = pushHistory(gempa);
   const imagePath = await downloadShakemap(gempa);
+  const previous = fs.existsSync(README_PATH)
+    ? fs.readFileSync(README_PATH, "utf8")
+    : "";
+  const withoutUpdate = (markdown) =>
+    markdown.replace(/^\*\*Update otomatis terakhir:\*\* .*$/m, "");
+  // Percobaan shakemap yang belum tersedia tidak boleh membuat commit setiap menit.
+  if (
+    withoutUpdate(buildReadme(gempa, history, imagePath)) ===
+    withoutUpdate(previous)
+  )
+    return;
   const markdown = buildReadme(gempa, history, imagePath);
   fs.writeFileSync(README_PATH, markdown, "utf8");
-  console.log("📄 README.md diperbarui.");
+  console.log("README.md diperbarui.");
 }

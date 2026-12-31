@@ -2,163 +2,153 @@ name: BMKG Monitor
 
 on:
   schedule:
-    # Minimum cron GitHub Actions adalah 5 menit; loop di dalam job
-    # melakukan pengecekan tiap 60 detik selama jendela 5 menit.
-    - cron: "*/5 * * * *"
+    # Hindari menit awal jam yang biasanya lebih sibuk di antrean Actions.
+    - cron: "2-59/5 * * * *"
   workflow_dispatch:
     inputs:
       checks:
-        description: "Jumlah pengecekan dalam 1 run (1-5, interval 60 detik)"
+        description: "Jumlah pemeriksaan (1-5, interval 60 detik)"
         required: false
         default: "1"
-        type: string
+        type: choice
+        options: ["1", "2", "3", "4", "5"]
   push:
+    branches: [main]
     paths:
       - ".github/workflows/bmkg.yml"
+      - "src/**"
+      - "test/**"
+      - "package.json"
+      - "package-lock.json"
 
 permissions:
   contents: write
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: bmkg-monitor-main
   cancel-in-progress: false
 
 jobs:
   run-monitor:
     runs-on: ubuntu-latest
     timeout-minutes: 7
-
     steps:
       - name: Checkout repo
         uses: actions/checkout@v4
         with:
           ref: main
           fetch-depth: 1
-          token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: "20"
-          cache: "npm"
-          cache-dependency-path: package-lock.json
+          node-version: "24"
+          cache: npm
 
       - name: Install dependencies
-        run: |
-          if [ -f package-lock.json ]; then
-            npm ci --prefer-offline --no-audit --no-fund
-          else
-            npm install --no-audit --no-fund
-          fi
+        run: npm ci --prefer-offline --no-audit --no-fund
 
-      - name: Run BMKG Monitor (cek tiap 1 menit)
+      - name: Test
+        run: npm test
+
+      - name: Run BMKG Monitor
         env:
           WEBHOOK_URL: ${{ secrets.WEBHOOK_URL }}
           MIN_MAGNITUDE: ${{ secrets.MIN_MAGNITUDE }}
           COMMIT_SIGNING_KEY: ${{ secrets.COMMIT_SIGNING_KEY }}
           MAX_CHECKS: ${{ github.event_name == 'schedule' && '5' || inputs.checks || '1' }}
-          INTERVAL_SECONDS: "60"
+        shell: bash
         run: |
           set -euo pipefail
-
-          # Clamp MAX_CHECKS ke rentang 1..5 agar selesai sebelum jadwal berikutnya
-          if ! [[ "$MAX_CHECKS" =~ ^[0-9]+$ ]] || [ "$MAX_CHECKS" -lt 1 ]; then
-            MAX_CHECKS=1
-          elif [ "$MAX_CHECKS" -gt 5 ]; then
-            MAX_CHECKS=5
+          if ! [[ "$MAX_CHECKS" =~ ^[1-5]$ ]]; then MAX_CHECKS=1; fi
+          if [ -z "${COMMIT_SIGNING_KEY:-}" ]; then
+            echo "::error::Secret COMMIT_SIGNING_KEY wajib diisi untuk signed commit."
+            exit 1
           fi
 
-          git_configured=false
+          git config user.name "RusdiEneri"
+          git config user.email "nuruddinrusydiilham@gmail.com"
+          mkdir -p ~/.ssh
+          umask 077
+          printf '%s\n' "$COMMIT_SIGNING_KEY" > ~/.ssh/commit_signing_key
+          chmod 600 ~/.ssh/commit_signing_key
+          if ! timeout 10s ssh-keygen -y -P '' -f ~/.ssh/commit_signing_key > /dev/null; then
+            rm -f ~/.ssh/commit_signing_key
+            echo "::error::COMMIT_SIGNING_KEY harus berupa private key SSH tanpa passphrase."
+            exit 1
+          fi
+          git config gpg.format ssh
+          git config user.signingkey "$HOME/.ssh/commit_signing_key"
+          git config commit.gpgsign true
+          git config core.sshCommand "ssh -o ConnectTimeout=10 -o BatchMode=yes"
+          trap 'rm -f ~/.ssh/commit_signing_key' EXIT
 
-          setup_git_signing() {
-            if [ "$git_configured" = true ]; then
-              return 0
-            fi
-
-            if [ -z "${COMMIT_SIGNING_KEY:-}" ]; then
-              echo "❌ Secret COMMIT_SIGNING_KEY kosong, tidak bisa membuat signed commit."
-              return 1
-            fi
-
-            git config --global user.name "RusdiEneri"
-            git config --global user.email "nuruddinrusydiilham@gmail.com"
-            git config --global pull.rebase true
-
-            mkdir -p ~/.ssh
-            printf '%s\n' "$COMMIT_SIGNING_KEY" > ~/.ssh/commit_signing_key
-            chmod 600 ~/.ssh/commit_signing_key
-
-            git config --global gpg.format ssh
-            git config --global user.signingkey ~/.ssh/commit_signing_key
-            git config --global commit.gpgsign true
-
-            git_configured=true
-          }
-
-          commit_and_push_if_changed() {
-            git add -A data assets 2>/dev/null || true
-            if [ -f README.md ]; then git add README.md; fi
-
-            if git diff --cached --quiet; then
-              echo "ℹ️ Tidak ada perubahan file."
-              return 0
-            fi
-
-            echo "📝 Ada perubahan baru (README / shakemap / data):"
+          commit_and_push() {
+            git add -A -- data assets README.md || return 1
+            if git diff --cached --quiet; then return 0; fi
             git diff --cached --stat
-
-            setup_git_signing
-
             local ts
-            ts=$(TZ=Asia/Jakarta date +"%Y-%m-%d %H:%M:%S WIB")
-            git commit -m "docs: update info gempa & README - $ts [skip ci]"
-
-            for attempt in 1 2 3 4 5; do
-              echo "Push attempt $attempt..."
-              if git pull --rebase origin main && git push origin HEAD:main; then
-                echo "✅ Push berhasil."
-                return 0
+            ts=$(TZ=Asia/Jakarta date +'%Y-%m-%d %H:%M:%S WIB')
+            timeout 10s git commit -m "docs: update info gempa - $ts [skip ci]" || return 1
+            for attempt in 1 2; do
+              if timeout 15s git push origin HEAD:main; then return 0; fi
+              # Rebase hanya diperlukan bila branch berubah sejak checkout.
+              if ! timeout 15s git fetch origin main; then return 1; fi
+              if ! timeout 15s git -c core.editor=true rebase origin/main; then
+                git rebase --abort || true
+                echo "::error::Konflik dengan main; hentikan agar checkpoint tidak tertimpa."
+                return 1
               fi
-              echo "⚠️ Pull/rebase/push gagal."
-              git rebase --abort 2>/dev/null || true
-              echo "Mencoba lagi dalam 10 detik..."
-              sleep 10
             done
-
-            echo "❌ Push gagal setelah 5 percobaan."
             return 1
           }
 
           mkdir -p data assets
-          success_count=0
-
-          for ((i = 1; i <= MAX_CHECKS; i++)); do
-            start_ts=$(date +%s)
-            echo "=== Check $i/$MAX_CHECKS ($(TZ=Asia/Jakarta date +'%H:%M:%S WIB')) ==="
-
-            if node src/index.js; then
-              success_count=$((success_count + 1))
-            else
-              echo "⚠️ Check #$i gagal, lanjut ke percobaan berikutnya."
+          started=$SECONDS
+          deadline=$((started + 300))
+          successes=0
+          failures=0
+          for ((i = 0; i < MAX_CHECKS; i++)); do
+            target=$((started + i * 60))
+            if ((SECONDS < target)); then sleep "$((target - SECONDS))"; fi
+            remaining=$((deadline - SECONDS - 15))
+            if ((remaining <= 0)); then
+              echo "::warning::Batas waktu polling tercapai; pemeriksaan tersisa dilewati."
+              break
             fi
-
-            # Commit & push langsung saat ada perubahan agar tidak menunggu loop selesai
-            commit_and_push_if_changed
-
-            if [ "$i" -lt "$MAX_CHECKS" ]; then
-              elapsed=$(( $(date +%s) - start_ts ))
-              wait_secs=$(( INTERVAL_SECONDS - elapsed ))
-              if [ "$wait_secs" -gt 0 ]; then
-                echo "⏳ Menunggu ${wait_secs} detik sebelum check berikutnya..."
-                sleep "$wait_secs"
-              fi
+            budget=50
+            if ((remaining < budget)); then budget=$remaining; fi
+            echo "=== Check $((i + 1))/$MAX_CHECKS ($(TZ=Asia/Jakarta date +'%H:%M:%S WIB')) ==="
+            if timeout --kill-after=2s "${budget}s" node src/index.js; then
+              successes=$((successes + 1))
+            else
+              failures=$((failures + 1))
+              echo "::warning::Check $((i + 1)) gagal; checkpoint dan antrean tetap disimpan."
+            fi
+            if ! commit_and_push; then
+              echo "::error::Push checkpoint gagal. Hentikan polling untuk mencegah pengiriman ulang dari state lama."
+              exit 1
             fi
           done
-
-          if [ "$success_count" -eq 0 ]; then
-            echo "❌ Semua check gagal."
+          {
+            echo "## BMKG monitor"
+            echo "Pemeriksaan berhasil: $successes. Gagal: $failures."
+            echo "Interval target: 60 detik selama job aktif. Jadwal Actions dapat terlambat."
+          } >> "$GITHUB_STEP_SUMMARY"
+          if ((successes == 0 || failures > 0)); then
+            echo "::error::Ada pemeriksaan gagal; periksa sumber BMKG atau webhook pada log."
             exit 1
           fi
+
+      - name: Preserve checkpoint on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bmkg-checkpoint-${{ github.run_id }}
+          path: |
+            data/last.json
+            data/history.json
+          retention-days: 3
 
       - name: Cleanup SSH signing key
         if: always()
