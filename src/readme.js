@@ -1,20 +1,21 @@
 import fs from "fs";
 import path from "path";
+import { dataPath, outputPath } from "./paths.js";
 import axios from "axios";
-import { BMKG_HEADERS, buildShakemapUrl } from "./fetchGempa.js";
+import { BMKG_HEADERS, buildShakemapUrl, eventTime } from "./fetchGempa.js";
 
-const README_PATH = "README.md";
-const ASSETS_DIR = "assets";
-const SHAKEMAP_PATH = path.join(ASSETS_DIR, "shakemap.jpg");
-const HISTORY_PATH = path.join("data", "history.json");
+const README_PATH = () => outputPath("README.md");
+const ASSETS_DIR = () => outputPath("assets");
+const SHAKEMAP_PATH = () => outputPath("assets/shakemap.jpg");
+const HISTORY_PATH = () => dataPath("history.json");
 const MAX_HISTORY = 15;
 
 /* ================= RIWAYAT GEMPA ================= */
 
 export function readHistory() {
   try {
-    if (!fs.existsSync(HISTORY_PATH)) return [];
-    const raw = fs.readFileSync(HISTORY_PATH, "utf8").trim();
+    if (!fs.existsSync(HISTORY_PATH())) return [];
+    const raw = fs.readFileSync(HISTORY_PATH(), "utf8").trim();
     if (!raw) return [];
     const data = JSON.parse(raw);
     return Array.isArray(data) ? data : [];
@@ -25,8 +26,8 @@ export function readHistory() {
 }
 
 function writeHistory(history) {
-  fs.mkdirSync(path.dirname(HISTORY_PATH), { recursive: true });
-  fs.writeFileSync(HISTORY_PATH, JSON.stringify(history, null, 2));
+  fs.mkdirSync(path.dirname(HISTORY_PATH()), { recursive: true });
+  fs.writeFileSync(HISTORY_PATH(), JSON.stringify(history, null, 2));
 }
 
 export function pushHistory(gempa) {
@@ -35,7 +36,9 @@ export function pushHistory(gempa) {
   const detectedAt = existing?.detectedAt || new Date().toISOString();
   const filtered = history.filter((h) => h.id !== gempa.id);
   filtered.unshift({ ...gempa, detectedAt });
-  const trimmed = filtered.slice(0, MAX_HISTORY);
+  const trimmed = filtered
+    .sort((a, b) => eventTime(b) - eventTime(a))
+    .slice(0, MAX_HISTORY);
   if (JSON.stringify(trimmed) !== JSON.stringify(history))
     writeHistory(trimmed);
   return trimmed;
@@ -46,9 +49,9 @@ export function pushHistory(gempa) {
 export async function downloadShakemap(gempa) {
   // ✅ Tidak ada shakemap valid → bersihkan shakemap lama jika ada
   if (!gempa.shakemap) {
-    if (fs.existsSync(SHAKEMAP_PATH)) {
+    if (fs.existsSync(SHAKEMAP_PATH())) {
       try {
-        fs.unlinkSync(SHAKEMAP_PATH);
+        fs.unlinkSync(SHAKEMAP_PATH());
       } catch {}
     }
     return null;
@@ -80,8 +83,8 @@ export async function downloadShakemap(gempa) {
       );
     }
 
-    fs.mkdirSync(ASSETS_DIR, { recursive: true });
-    fs.writeFileSync(SHAKEMAP_PATH, buffer);
+    fs.mkdirSync(ASSETS_DIR(), { recursive: true });
+    fs.writeFileSync(SHAKEMAP_PATH(), buffer);
     console.log("🗺️ Shakemap disimpan ke assets/shakemap.jpg");
     return "assets/shakemap.jpg";
   } catch (err) {
@@ -90,16 +93,16 @@ export async function downloadShakemap(gempa) {
     // ✅ Jika 404, shakemap belum ada di server BMKG → bersihkan shakemap lama
     if (err.response?.status === 404) {
       console.warn("Shakemap 404 dari BMKG, dianggap tidak tersedia.");
-      if (fs.existsSync(SHAKEMAP_PATH)) {
+      if (fs.existsSync(SHAKEMAP_PATH())) {
         try {
-          fs.unlinkSync(SHAKEMAP_PATH);
+          fs.unlinkSync(SHAKEMAP_PATH());
         } catch {}
       }
       return null;
     }
 
     // File lokal lama tidak boleh digunakan untuk kejadian gempa yang berbeda.
-    if (fs.existsSync(SHAKEMAP_PATH)) fs.unlinkSync(SHAKEMAP_PATH);
+    if (fs.existsSync(SHAKEMAP_PATH())) fs.unlinkSync(SHAKEMAP_PATH());
     return remoteUrl;
   }
 }
@@ -135,7 +138,7 @@ export function buildReadme(gempa, history, imagePath) {
 
   return `# 🌍 AutoGempa - Informasi Gempa Terkini Indonesia
 
-> Monitor gempa bumi untuk wilayah Indonesia. Saat job GitHub Actions aktif, pemeriksaan data **BMKG** ditargetkan setiap **60 detik**. Jadwal job berjalan tiap 5 menit dan dapat terlambat karena antrean GitHub.
+> Monitor gempa bumi Indonesia dari **BMKG**. Daemon mendukung target polling **60 detik** pada server yang selalu aktif. GitHub Actions memperbarui README sebagai jalur cadangan, bukan jaminan realtime. Lihat [panduan deployment](DEPLOYMENT.md).
 
 **Update otomatis terakhir:** ${nowWIB}
 
@@ -169,7 +172,9 @@ ${historyRows}
 
 ## 🛠️ Cara Kerja Repository Ini
 
-- Workflow \`.github/workflows/bmkg.yml\` dijadwalkan tiap **5 menit** dan melakukan hingga 5 pemeriksaan dengan interval target **60 detik**.
+- Jalankan \`npm start\`, Docker Compose, atau PM2 pada server yang selalu aktif untuk target polling 60 detik. Lihat [DEPLOYMENT.md](DEPLOYMENT.md).
+- Monitor membaca gempa terbaru serta daftar 15 gempa M5+ dan 15 gempa dirasakan untuk recovery event beruntun. Recovery tetap terbatas pada cakupan feed dan jendela waktu yang dikonfigurasi.
+- Workflow \`.github/workflows/bmkg.yml\` dijadwalkan tiap **5 menit**. Set repository variable \`MONITOR_MODE=server\` setelah perpindahan terkontrol ke daemon agar Actions hanya memperbarui README tanpa mengirim Discord.
 - Sumber utama: \`https://www.bmkg.go.id/publik/gempa\`, sesuai [dokumentasi BMKG](https://www.bmkg.go.id/data/gempabumi). Jika gagal, monitor mencoba endpoint resmi lama dan CDN dengan batas waktu total.
 - HTTP 403 tidak diulang terus-menerus. Jika semua sumber gagal, pemeriksaan keluar dengan status gagal tanpa mengganti checkpoint gempa.
 - Jadwal GitHub Actions bukan layanan real-time: job dapat tertunda atau dilewati. Untuk interval 60 detik sepanjang waktu, gunakan proses di server yang selalu aktif; loop di Actions hanya berlaku selama job berjalan.
@@ -204,8 +209,8 @@ _README ini dibuat otomatis oleh GitHub Actions - jangan edit manual._
 export async function updateReadme(gempa) {
   const history = pushHistory(gempa);
   const imagePath = await downloadShakemap(gempa);
-  const previous = fs.existsSync(README_PATH)
-    ? fs.readFileSync(README_PATH, "utf8")
+  const previous = fs.existsSync(README_PATH())
+    ? fs.readFileSync(README_PATH(), "utf8")
     : "";
   const withoutUpdate = (markdown) =>
     markdown.replace(/^\*\*Update otomatis terakhir:\*\* .*$/m, "");
@@ -216,6 +221,7 @@ export async function updateReadme(gempa) {
   )
     return;
   const markdown = buildReadme(gempa, history, imagePath);
-  fs.writeFileSync(README_PATH, markdown, "utf8");
+  fs.mkdirSync(path.dirname(README_PATH()), { recursive: true });
+  fs.writeFileSync(README_PATH(), markdown, "utf8");
   console.log("README.md diperbarui.");
 }

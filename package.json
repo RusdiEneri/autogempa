@@ -5,11 +5,14 @@
   "description": "BMKG earthquake monitor to Discord webhook",
   "main": "src/index.js",
   "scripts": {
-    "start": "node src/index.js",
+    "start": "node src/daemon.js",
+    "once": "node src/index.js",
+    "health": "node src/health.js",
     "test": "node --test"
   },
   "dependencies": {
     "axios": "^1.6.0",
-    "dotenv": "^16.4.0"
+    "dotenv": "^16.4.0",
+    "proper-lockfile": "^4.1.2"
   }
 }

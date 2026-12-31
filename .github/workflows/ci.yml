@@ -1,0 +1,44 @@
+name: Test runtime
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+    paths:
+      - "src/**"
+      - "test/**"
+      - "package*.json"
+      - "Dockerfile"
+      - "docker-compose.yml"
+      - ".dockerignore"
+      - ".github/workflows/ci.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  runtime:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm test
+      - name: Build production image
+        run: docker build -t autogempa:test .
+      - name: Verify persistent storage as non-root user
+        run: |
+          docker run --rm --entrypoint node autogempa:test --input-type=module -e '
+            import fs from "node:fs";
+            import { writeState, readState } from "./src/storage.js";
+            import { outputPath } from "./src/paths.js";
+            if (process.getuid() === 0) throw new Error("Container must run as non-root");
+            writeState({ last_id: "smoke-test", pending: [] });
+            if (readState().last_id !== "smoke-test") throw new Error("State not writable");
+            fs.mkdirSync(outputPath("."), { recursive: true });
+            fs.writeFileSync(outputPath("README.md"), "smoke-test");
+            console.log("Container storage smoke test passed");
+          '

@@ -18,6 +18,8 @@ import { sendToDiscord } from "../src/notifier.js";
 import { readState, writeState } from "../src/storage.js";
 
 delete process.env.WEBHOOK_URL;
+delete process.env.DATA_DIR;
+delete process.env.OUTPUT_DIR;
 const { checkGempa } = await import("../src/index.js");
 
 const standard = {
@@ -77,6 +79,9 @@ function dependencies(initial = { last_id: null, pending: [] }) {
       },
       webhookEnabled: true,
       threshold: 0,
+      now: () => eventTime(gempa) + 60000,
+      report: () => {},
+      remember: () => {},
     },
     state: () => state,
     notifications,
@@ -334,6 +339,8 @@ test(
       last_id: gempa.id,
       pending: [],
       rendered: JSON.stringify(gempa),
+      scan_since: eventTime(gempa),
+      seen_ids: [gempa.id],
     });
     await checkGempa(dep.options);
     assert.equal(dep.renders.length, 0);

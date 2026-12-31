@@ -309,7 +309,13 @@ export function buildDiscordPayload(gempa) {
 
 export async function sendToDiscord(
   gempa,
-  { url = WEBHOOK_URL, post = axios.post, now = Date.now, wait = sleep } = {},
+  {
+    url = WEBHOOK_URL,
+    post = axios.post,
+    now = Date.now,
+    wait = sleep,
+    budgetMs = 20000,
+  } = {},
 ) {
   if (!url) return false;
   const payload = buildDiscordPayload(gempa);
@@ -317,7 +323,7 @@ export async function sendToDiscord(
   target.searchParams.set("wait", "true");
 
   // Timeout bisa terjadi setelah pesan diterima; retry langsung hanya untuk 429.
-  const deadline = now() + 20000;
+  const deadline = now() + Math.min(20000, budgetMs);
   for (let attempt = 0; attempt < 2; attempt++) {
     const remaining = deadline - now();
     if (remaining <= 0) return false;

@@ -18,6 +18,8 @@ on:
       - ".github/workflows/bmkg.yml"
       - "src/**"
       - "test/**"
+      - "Dockerfile"
+      - "docker-compose.yml"
       - "package.json"
       - "package-lock.json"
 
@@ -53,10 +55,12 @@ jobs:
 
       - name: Run BMKG Monitor
         env:
-          WEBHOOK_URL: ${{ secrets.WEBHOOK_URL }}
+          WEBHOOK_URL: ${{ vars.MONITOR_MODE != 'server' && secrets.WEBHOOK_URL || '' }}
+          DATA_DIR: data
+          OUTPUT_DIR: .
           MIN_MAGNITUDE: ${{ secrets.MIN_MAGNITUDE }}
           COMMIT_SIGNING_KEY: ${{ secrets.COMMIT_SIGNING_KEY }}
-          MAX_CHECKS: ${{ github.event_name == 'schedule' && '5' || inputs.checks || '1' }}
+          MAX_CHECKS: ${{ vars.MONITOR_MODE == 'server' && '1' || github.event_name == 'schedule' && '5' || inputs.checks || '1' }}
         shell: bash
         run: |
           set -euo pipefail

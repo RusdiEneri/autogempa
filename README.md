@@ -1,6 +1,6 @@
 # 🌍 AutoGempa - Informasi Gempa Terkini Indonesia
 
-> Monitor gempa bumi untuk wilayah Indonesia. Saat job GitHub Actions aktif, pemeriksaan data **BMKG** ditargetkan setiap **60 detik**. Jadwal job berjalan tiap 5 menit dan dapat terlambat karena antrean GitHub.
+> Monitor gempa bumi Indonesia dari **BMKG**. Daemon mendukung target polling **60 detik** pada server yang selalu aktif. GitHub Actions memperbarui README sebagai jalur cadangan, bukan jaminan realtime. Lihat [panduan deployment](DEPLOYMENT.md).
 
 **Update otomatis terakhir:** Kamis, 31 Desember 2026 pukul 10.23.22
 
@@ -49,7 +49,9 @@
 
 ## 🛠️ Cara Kerja Repository Ini
 
-- Workflow `.github/workflows/bmkg.yml` dijadwalkan tiap **5 menit** dan melakukan hingga 5 pemeriksaan dengan interval target **60 detik**.
+- Jalankan `npm start`, Docker Compose, atau PM2 pada server yang selalu aktif untuk target polling 60 detik. Lihat [DEPLOYMENT.md](DEPLOYMENT.md).
+- Monitor membaca gempa terbaru serta daftar 15 gempa M5+ dan 15 gempa dirasakan untuk recovery event beruntun. Recovery tetap terbatas pada cakupan feed dan jendela waktu yang dikonfigurasi.
+- Workflow `.github/workflows/bmkg.yml` dijadwalkan tiap **5 menit**. Set repository variable `MONITOR_MODE=server` setelah perpindahan terkontrol ke daemon agar Actions hanya memperbarui README tanpa mengirim Discord.
 - Sumber utama: `https://www.bmkg.go.id/publik/gempa`, sesuai [dokumentasi BMKG](https://www.bmkg.go.id/data/gempabumi). Jika gagal, monitor mencoba endpoint resmi lama dan CDN dengan batas waktu total.
 - HTTP 403 tidak diulang terus-menerus. Jika semua sumber gagal, pemeriksaan keluar dengan status gagal tanpa mengganti checkpoint gempa.
 - Jadwal GitHub Actions bukan layanan real-time: job dapat tertunda atau dilewati. Untuk interval 60 detik sepanjang waktu, gunakan proses di server yang selalu aktif; loop di Actions hanya berlaku selama job berjalan.
